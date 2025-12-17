@@ -1,37 +1,18 @@
 import { useState, useEffect } from 'react';
 
-interface Project {
-  id: number;
-  title: string;
-  category: string;
-  image: string;
-}
-
-const projects: Project[] = [
+const projects = [
   {
     id: 1,
-    title: 'Axiom',
-    category: 'Ecommerce Site',
     image: 'https://framerusercontent.com/images/oTsVXvmDN1kciGuDCMd1tX8nw.jpg'
   },
   {
     id: 2,
-    title: 'Quantum',
-    category: '3D / Motion Graphics',
     image: 'https://framerusercontent.com/images/uXaGkwFh6iWdgkKkKyumuHjtaqs.jpg'
   },
   {
     id: 3,
-    title: 'Orbital',
-    category: 'Web App',
     image: 'https://framerusercontent.com/images/ML47oNgBeID0LRhJSC1Hm2rc.jpg'
   },
-  {
-    id: 4,
-    title: 'Infinity',
-    category: 'Branding',
-    image: 'https://framerusercontent.com/images/Uw6398ll6kGi7RkIvGfPB98ktq0.jpg'
-  }
 ];
 
 const HeroSection = () => {
@@ -59,21 +40,25 @@ const HeroSection = () => {
   const heroHeight = 800;
   const scrollProgress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
   
-  const mouseParallaxX = (mousePosition.x - (typeof window !== 'undefined' ? window.innerWidth : 1000) / 2) * 0.02;
-  const mouseParallaxY = (mousePosition.y - (typeof window !== 'undefined' ? window.innerHeight : 800) / 2) * 0.02;
+  const mouseParallaxX = (mousePosition.x - (typeof window !== 'undefined' ? window.innerWidth : 1000) / 2) * 0.015;
+  const mouseParallaxY = (mousePosition.y - (typeof window !== 'undefined' ? window.innerHeight : 800) / 2) * 0.015;
 
   const getCardTransform = (index: number) => {
-    const scrollX = scrollProgress * (index % 2 === 0 ? -500 : 500);
-    const scrollYOffset = scrollProgress * 900;
-    const rotate = scrollProgress * (index % 2 === 0 ? -25 : 25);
-    const scale = 1 - scrollProgress * 0.4;
-    
     const parallaxInfluence = Math.max(0, 1 - scrollProgress * 2);
-    const mouseX = mouseParallaxX * (index + 1) * 0.5 * parallaxInfluence;
-    const mouseY = mouseParallaxY * (index + 1) * 0.5 * parallaxInfluence;
+    const mouseX = mouseParallaxX * (index + 1) * 0.8 * parallaxInfluence;
+    const mouseY = mouseParallaxY * (index + 1) * 0.8 * parallaxInfluence;
+    
+    // Base rotations for stacked card effect
+    const baseRotations = [-8, 4, -2];
+    const baseTranslateX = [60, 30, 0];
+    const baseTranslateY = [-30, -15, 0];
+    
+    const scrollX = scrollProgress * (index % 2 === 0 ? -300 : 300);
+    const scrollYOffset = scrollProgress * 500;
+    const scrollRotate = scrollProgress * (index % 2 === 0 ? -15 : 15);
     
     return {
-      transform: `translate(${scrollX + mouseX}px, ${scrollYOffset + mouseY}px) rotate(${rotate}deg) scale(${scale})`,
+      transform: `translate(${baseTranslateX[index] + mouseX + scrollX}px, ${baseTranslateY[index] + mouseY + scrollYOffset}px) rotate(${baseRotations[index] + scrollRotate}deg)`,
       opacity: 1 - scrollProgress * 0.6
     };
   };
@@ -82,12 +67,12 @@ const HeroSection = () => {
   const heroBlur = scrollProgress * 8;
 
   return (
-    <section className="relative min-h-screen pt-32 pb-40 px-6">
+    <section className="relative min-h-screen pt-28 pb-8 px-6">
       <div className="mx-auto max-w-[80%]">
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-12">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-0">
           {/* Left Content */}
           <div 
-            className="lg:w-1/2 relative z-10 transition-all duration-300" 
+            className="lg:w-[45%] relative z-10 transition-all duration-300 pt-8" 
             style={{ 
               opacity: heroOpacity,
               filter: `blur(${heroBlur}px)`
@@ -98,33 +83,32 @@ const HeroSection = () => {
               <span className="text-sm font-medium text-foreground">Available for Feb'25</span>
             </div>
 
-            <h1 className="text-5xl sm:text-6xl lg:text-7xl font-medium mb-6 leading-[1.1] tracking-tight">
-              <span className="text-muted-foreground">Design that</span>
+            <h1 className="text-5xl sm:text-6xl lg:text-7xl mb-6 leading-[1.1] tracking-tight" style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}>
+              <span className="text-muted-foreground font-normal italic">Design that</span>
               <br />
               <span className="text-foreground font-semibold">delivers results.</span>
             </h1>
 
-            <p className="text-xl text-muted-foreground mb-8 max-w-xl leading-relaxed">
+            <p className="text-lg text-muted-foreground mb-10 max-w-[420px] leading-relaxed">
               <span className="font-semibold text-foreground">Strategic design that drives growth, not just looks good.</span>
               {' '}I create everything your brand needs to attract customers and turn them into sales.
             </p>
 
-            <button className="group flex items-center gap-3 bg-primary text-primary-foreground px-6 py-4 rounded-full hover:opacity-90 transition-all shadow-lg hover:shadow-xl hover:scale-105">
+            <button className="group flex items-center gap-3 bg-primary text-primary-foreground px-5 py-3 rounded-full hover:opacity-90 transition-all shadow-lg hover:shadow-xl hover:scale-105">
               <img 
                 src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" 
                 alt="" 
                 className="w-6 h-6 rounded-full"
               />
-              <span className="font-semibold">Book a call with me</span>
+              <span className="font-semibold text-sm">Book a call with me</span>
             </button>
           </div>
 
-          {/* Right - Stacked Project Cards */}
-          <div className="lg:w-1/2 relative flex items-center justify-center min-h-[600px]">
+          {/* Right - Stacked Device Cards */}
+          <div className="lg:w-[55%] relative flex items-center justify-center min-h-[500px] lg:min-h-[550px]">
             <div className="relative w-full h-full flex items-center justify-center">
               {projects.map((project, idx) => {
                 const cardStyle = getCardTransform(idx);
-                const stackOffset = idx * 8;
                 
                 return (
                   <div
@@ -132,30 +116,29 @@ const HeroSection = () => {
                     className="absolute transition-all duration-500 ease-out will-change-transform"
                     style={{
                       ...cardStyle,
-                      width: '340px',
-                      zIndex: 4 - idx,
+                      width: '380px',
+                      zIndex: idx + 1,
                       transformOrigin: 'center center',
-                      left: '50%',
-                      top: '50%',
-                      marginLeft: `${stackOffset - 170}px`,
-                      marginTop: `${stackOffset - 200}px`
                     }}
                   >
-                    <div className="bg-card rounded-2xl overflow-hidden shadow-2xl border border-border hover:shadow-3xl transition-shadow duration-300">
-                      <div className="relative aspect-[16/10] overflow-hidden">
-                        <img 
-                          src={project.image} 
-                          alt={project.title}
-                          className="w-full h-full object-cover"
-                          loading="eager"
-                        />
-                        <div className="absolute top-4 left-4">
-                          <span className="bg-foreground/90 backdrop-blur-sm text-background text-xs px-3 py-1.5 rounded-full font-medium">
-                            {project.category}
-                          </span>
+                    {/* Device Frame - Laptop Style */}
+                    <div className="bg-foreground rounded-xl overflow-hidden shadow-2xl">
+                      {/* Screen bezel */}
+                      <div className="bg-foreground p-2 pt-3">
+                        {/* Browser bar */}
+                        <div className="flex items-center gap-1.5 mb-2 px-2">
+                          <div className="w-2 h-2 rounded-full bg-destructive/60" />
+                          <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
+                          <div className="w-2 h-2 rounded-full bg-success/60" />
                         </div>
-                        <div className="absolute bottom-4 left-4">
-                          <h3 className="text-card text-xl font-bold drop-shadow-lg">{project.title}</h3>
+                        {/* Screen content */}
+                        <div className="relative aspect-[16/10] overflow-hidden rounded-sm">
+                          <img 
+                            src={project.image} 
+                            alt="Project preview"
+                            className="w-full h-full object-cover"
+                            loading="eager"
+                          />
                         </div>
                       </div>
                     </div>
