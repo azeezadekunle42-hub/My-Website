@@ -1,9 +1,9 @@
 import Navigation from '@/components/Navigation';
 import AnimatedBackground from '@/components/AnimatedBackground';
 import HeroSection from '@/components/HeroSection';
+import LogoSlider from '@/components/LogoSlider';
 import SocialProofSection from '@/components/SocialProofSection';
 import ProjectsSection from '@/components/ProjectsSection';
-import LogoSlider from '@/components/LogoSlider';
 
 const Index = () => {
   return (
@@ -14,14 +14,14 @@ const Index = () => {
       {/* Hero Section */}
       <HeroSection />
       
-      {/* Social Proof Section - 99+ Happy Clients */}
+      {/* Logo Slider with Client Proof */}
+      <LogoSlider />
+      
+      {/* Social Proof Section */}
       <SocialProofSection />
       
       {/* Latest Projects Section */}
       <ProjectsSection />
-      
-      {/* Logo Slider */}
-      <LogoSlider />
       
       {/* Footer Spacer */}
       <div className="h-20 bg-background" />

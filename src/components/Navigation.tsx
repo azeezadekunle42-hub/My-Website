@@ -9,32 +9,37 @@ const Navigation = () => {
     { href: '#services', label: 'Services' },
     { href: '#pricing', label: 'Pricing' },
     { href: '#blog', label: 'Blog' },
-    { href: '#contact', label: 'Contact' },
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 glass">
-      <div className="mx-auto px-6 py-4 max-w-[80%]">
-        <div className="flex items-center justify-between">
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+      <div className="bg-card/95 backdrop-blur-md rounded-full px-4 py-2 border border-border shadow-lg">
+        <div className="flex items-center gap-6">
           <div className="flex items-center gap-3">
             <img 
               src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" 
               alt="Joseph Alexander" 
-              className="w-10 h-10 rounded-full object-cover ring-2 ring-border"
+              className="w-9 h-9 rounded-full object-cover"
             />
-            <span className="font-semibold text-lg text-foreground">Joseph Alexander</span>
+            <span className="font-semibold text-foreground">Joseph Alexander</span>
           </div>
           
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <a 
                 key={link.href}
                 href={link.href} 
-                className="text-foreground hover:text-muted-foreground transition-colors font-medium"
+                className="text-foreground hover:text-muted-foreground transition-colors font-medium text-sm"
               >
                 {link.label}
               </a>
             ))}
+            <a 
+              href="#contact" 
+              className="text-foreground font-medium text-sm px-4 py-1.5 rounded-full border border-border hover:bg-muted transition-colors"
+            >
+              Contact
+            </a>
           </div>
 
           <button 
@@ -42,28 +47,35 @@ const Navigation = () => {
             className="md:hidden p-2 text-foreground"
             aria-label="Toggle menu"
           >
-            {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
-
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 right-0 bg-card border-b border-border animate-fade-in">
-            <div className="flex flex-col p-4 gap-4">
-              {navLinks.map((link) => (
-                <a 
-                  key={link.href}
-                  href={link.href} 
-                  className="text-foreground hover:text-muted-foreground transition-colors font-medium py-2"
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  {link.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-card border border-border rounded-2xl shadow-xl animate-fade-in min-w-[200px]">
+          <div className="flex flex-col p-4 gap-3">
+            {navLinks.map((link) => (
+              <a 
+                key={link.href}
+                href={link.href} 
+                className="text-foreground hover:text-muted-foreground transition-colors font-medium py-2 text-center"
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {link.label}
+              </a>
+            ))}
+            <a 
+              href="#contact" 
+              className="text-foreground font-medium py-2 text-center border-t border-border pt-3"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Contact
+            </a>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
