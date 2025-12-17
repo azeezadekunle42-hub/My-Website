@@ -4,10 +4,8 @@ import HeroSection from '@/components/HeroSection';
 import LogoSlider from '@/components/LogoSlider';
 import SocialProofSection from '@/components/SocialProofSection';
 import ProjectsSection from '@/components/ProjectsSection';
-
 const Index = () => {
-  return (
-    <div className="relative bg-background overflow-x-hidden">
+  return <div className="relative bg-background overflow-x-hidden">
       <AnimatedBackground />
       <Navigation />
       
@@ -24,9 +22,7 @@ const Index = () => {
       <ProjectsSection />
       
       {/* Footer Spacer */}
-      <div className="h-20 bg-background" />
-    </div>
-  );
+      
+    </div>;
 };
-
 export default Index;
