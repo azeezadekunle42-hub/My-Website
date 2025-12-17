@@ -85,9 +85,11 @@ const HeroSection = () => {
               {' '}I create everything your brand needs to attract customers and turn them into sales.
             </p>
 
-            <button className="group flex items-center gap-3 bg-primary text-primary-foreground px-5 py-3 rounded-full hover:opacity-90 transition-all shadow-lg hover:shadow-xl hover:scale-105">
-              <img src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" alt="" className="w-6 h-6 rounded-full" />
-              <span className="font-semibold text-sm">Book a call with me</span>
+            <button className="group relative flex items-center gap-2 bg-primary text-primary-foreground pl-3 pr-5 py-2.5 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl hover:pr-6 hover:gap-3">
+              <img src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" alt="" className="w-7 h-7 rounded-full" />
+              <span className="text-primary-foreground text-lg font-normal opacity-0 group-hover:opacity-100 transition-opacity duration-300 -ml-1 group-hover:ml-0">+</span>
+              <span className="bg-card text-foreground text-xs font-semibold px-2 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 scale-75 group-hover:scale-100">You</span>
+              <span className="font-semibold text-sm whitespace-nowrap">Book a call with me</span>
             </button>
           </div>
 

@@ -1,8 +1,12 @@
-import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { useState, useEffect, useRef } from 'react';
+import { Menu } from 'lucide-react';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [displayedLinks, setDisplayedLinks] = useState<string[]>([]);
+  const lastScrollY = useRef(0);
+  const isAnimating = useRef(false);
 
   const navLinks = [
     { href: '#work', label: 'Work' },
@@ -11,9 +15,57 @@ const Navigation = () => {
     { href: '#blog', label: 'Blog' },
   ];
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
+        // Scrolling down - collapse
+        if (!isCollapsed && !isAnimating.current) {
+          setIsCollapsed(true);
+          setDisplayedLinks([]);
+        }
+      } else if (currentScrollY < lastScrollY.current) {
+        // Scrolling up - expand
+        if (isCollapsed && !isAnimating.current) {
+          setIsCollapsed(false);
+        }
+      }
+      
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [isCollapsed]);
+
+  // Typing effect for nav links
+  useEffect(() => {
+    if (!isCollapsed && displayedLinks.length < navLinks.length) {
+      isAnimating.current = true;
+      const timer = setTimeout(() => {
+        setDisplayedLinks(prev => [...prev, navLinks[prev.length].label]);
+      }, 80);
+      return () => clearTimeout(timer);
+    } else if (!isCollapsed && displayedLinks.length === navLinks.length) {
+      isAnimating.current = false;
+    }
+  }, [isCollapsed, displayedLinks.length]);
+
+  // Initialize links on mount
+  useEffect(() => {
+    if (!isCollapsed) {
+      setDisplayedLinks(navLinks.map(l => l.label));
+    }
+  }, []);
+
   return (
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
-      <div className="bg-card/95 backdrop-blur-md rounded-full px-4 py-2 border border-border shadow-lg">
+      <div 
+        className={`bg-card/95 backdrop-blur-md rounded-full px-4 py-2 border border-border shadow-lg transition-all duration-500 ease-out ${
+          isCollapsed ? 'px-3' : 'px-4'
+        }`}
+      >
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-3">
             <img 
@@ -21,40 +73,74 @@ const Navigation = () => {
               alt="Joseph Alexander" 
               className="w-9 h-9 rounded-full object-cover"
             />
-            <span className="font-semibold text-foreground">Joseph Alexander</span>
+            <span 
+              className={`font-semibold text-foreground transition-all duration-300 overflow-hidden whitespace-nowrap ${
+                isCollapsed ? 'max-w-[120px]' : 'max-w-[200px]'
+              }`}
+            >
+              Joseph Alexander
+            </span>
           </div>
           
-          <div className="hidden md:flex items-center gap-6">
-            {navLinks.map((link) => (
+          {/* Desktop Navigation with typing effect */}
+          <div 
+            className={`hidden md:flex items-center gap-6 overflow-hidden transition-all duration-500 ${
+              isCollapsed ? 'max-w-0 opacity-0' : 'max-w-[500px] opacity-100'
+            }`}
+          >
+            {navLinks.map((link, index) => (
               <a 
                 key={link.href}
                 href={link.href} 
-                className="text-foreground hover:text-muted-foreground transition-colors font-medium text-sm"
+                className={`text-foreground hover:text-muted-foreground transition-all font-medium text-sm whitespace-nowrap ${
+                  displayedLinks.includes(link.label) ? 'opacity-100' : 'opacity-0'
+                }`}
+                style={{
+                  transitionDelay: `${index * 50}ms`
+                }}
               >
                 {link.label}
               </a>
             ))}
             <a 
               href="#contact" 
-              className="text-foreground font-medium text-sm px-4 py-1.5 rounded-full border border-border hover:bg-muted transition-colors"
+              className={`text-foreground font-medium text-sm px-4 py-1.5 rounded-full border border-border hover:bg-muted transition-all whitespace-nowrap ${
+                displayedLinks.length === navLinks.length ? 'opacity-100' : 'opacity-0'
+              }`}
             >
               Contact
             </a>
           </div>
 
+          {/* Three dots menu (visible when collapsed on desktop) */}
+          <button 
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className={`p-2 text-muted-foreground hover:text-foreground transition-all ${
+              isCollapsed ? 'md:flex hidden' : 'md:hidden'
+            }`}
+            aria-label="Toggle menu"
+          >
+            <div className="flex items-center gap-1">
+              <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
+              <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
+              <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
+            </div>
+          </button>
+
+          {/* Mobile menu button */}
           <button 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="md:hidden p-2 text-foreground"
             aria-label="Toggle menu"
           >
-            {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            <Menu size={20} />
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-card border border-border rounded-2xl shadow-xl animate-fade-in min-w-[200px]">
+        <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-card border border-border rounded-2xl shadow-xl animate-fade-in min-w-[200px]">
           <div className="flex flex-col p-4 gap-3">
             {navLinks.map((link) => (
               <a 
