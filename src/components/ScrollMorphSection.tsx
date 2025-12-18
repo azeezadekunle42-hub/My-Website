@@ -36,12 +36,20 @@ const projects: Project[] = [
   }
 ];
 
-// Stack positions (hero state - right side, overlapping cards)
-const stackPositions = [
-  { x: 80, y: 40, rotate: -10, scale: 0.92 },
-  { x: 40, y: 20, rotate: 6, scale: 0.96 },
-  { x: 20, y: 10, rotate: -3, scale: 0.98 },
+// Stack configs for hero state
+const stackConfigs = [
+  { x: 50, y: -20, rotate: -8, scale: 0.94 },
+  { x: 25, y: -10, rotate: 5, scale: 0.97 },
+  { x: 8, y: -3, rotate: -2, scale: 0.99 },
   { x: 0, y: 0, rotate: 0, scale: 1 },
+];
+
+// Grid positions (2x2) relative to center
+const gridConfigs = [
+  { x: -260, y: -160 },
+  { x: 20, y: -160 },
+  { x: -260, y: 40 },
+  { x: 20, y: 40 },
 ];
 
 const ScrollMorphSection = () => {
@@ -49,24 +57,20 @@ const ScrollMorphSection = () => {
   
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start start", "end start"]
+    offset: ["start start", "end end"]
   });
 
-  // Hero content opacity
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0]);
-  const heroBlur = useTransform(scrollYProgress, [0, 0.3], [0, 8]);
-  
-  // Section header opacity
-  const headerOpacity = useTransform(scrollYProgress, [0.25, 0.4], [0, 1]);
-  const headerY = useTransform(scrollYProgress, [0.25, 0.4], [40, 0]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
+  const heroBlur = useTransform(scrollYProgress, [0, 0.15], [0, 10]);
+  const headerOpacity = useTransform(scrollYProgress, [0.12, 0.25], [0, 1]);
+  const headerY = useTransform(scrollYProgress, [0.12, 0.25], [30, 0]);
 
   return (
-    <section ref={containerRef} className="relative min-h-[300vh]">
-      {/* Sticky container */}
-      <div className="sticky top-0 min-h-screen overflow-hidden">
-        {/* Hero Content - Left Side */}
+    <section ref={containerRef} className="relative min-h-[250vh]">
+      <div className="sticky top-0 h-screen overflow-hidden">
+        {/* Hero Content */}
         <motion.div 
-          className="absolute left-[10%] top-28 z-20 max-w-[500px] pt-8"
+          className="absolute left-[10%] top-32 z-20 max-w-[500px]"
           style={{ 
             opacity: heroOpacity,
             filter: useTransform(heroBlur, (v) => `blur(${v}px)`)
@@ -77,9 +81,7 @@ const ScrollMorphSection = () => {
             <span className="text-sm font-medium text-foreground">Available for Feb'25</span>
           </div>
 
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl mb-6 leading-[1.1] tracking-tight" style={{
-            fontFamily: 'system-ui, -apple-system, sans-serif'
-          }}>
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl mb-6 leading-[1.1] tracking-tight">
             <span className="text-muted-foreground font-normal">Design that</span>
             <br />
             <span className="text-foreground font-semibold">delivers results.</span>
@@ -98,39 +100,35 @@ const ScrollMorphSection = () => {
           </button>
         </motion.div>
 
-        {/* Section Header - Fades in during transition */}
+        {/* Section Header */}
         <motion.div 
-          className="absolute left-[10%] top-28 z-10"
+          className="absolute left-[10%] top-32 z-10"
           style={{ opacity: headerOpacity, y: headerY }}
         >
           <h2 className="text-5xl lg:text-7xl font-semibold leading-[1.1] tracking-tight text-foreground">
             Latest Projects
           </h2>
           <p className="text-muted-foreground text-xl mt-4 max-w-2xl">
-            A curated selection of my recent work, showcasing creative solutions across various industries.
+            A curated selection of my recent work.
           </p>
         </motion.div>
 
-        {/* Animated Cards */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <div className="relative w-full max-w-[80%] mx-auto">
-            {projects.map((project, index) => (
-              <ProjectCard 
-                key={project.id} 
-                project={project} 
-                index={index} 
-                scrollYProgress={scrollYProgress}
-              />
-            ))}
-          </div>
+        {/* Cards */}
+        <div className="absolute inset-0">
+          {projects.map((project, index) => (
+            <ProjectCard 
+              key={project.id} 
+              project={project} 
+              index={index} 
+              scrollYProgress={scrollYProgress}
+            />
+          ))}
         </div>
 
-        {/* View All Button - appears at end */}
+        {/* View All Button */}
         <motion.div 
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 z-30"
-          style={{ 
-            opacity: useTransform(scrollYProgress, [0.7, 0.85], [0, 1])
-          }}
+          className="absolute bottom-16 left-1/2 -translate-x-1/2 z-30"
+          style={{ opacity: useTransform(scrollYProgress, [0.6, 0.75], [0, 1]) }}
         >
           <button className="group inline-flex items-center gap-2 text-lg font-semibold text-foreground hover:text-muted-foreground hover:gap-4 transition-all">
             <span>View all my projects</span>
@@ -149,134 +147,101 @@ interface ProjectCardProps {
 }
 
 const ProjectCard = ({ project, index, scrollYProgress }: ProjectCardProps) => {
-  // Grid positions (2x2) - centered
-  const gridPositions = [
-    { x: -280, y: -180 },  // Top-left
-    { x: 280, y: -180 },   // Top-right
-    { x: -280, y: 220 },   // Bottom-left
-    { x: 280, y: 220 },    // Bottom-right
-  ];
+  const stack = stackConfigs[index];
+  const grid = gridConfigs[index];
+  
+  const delay = index * 0.025;
+  const animStart = 0.1 + delay;
+  const animEnd = 0.4 + delay;
 
-  const stack = stackPositions[index];
-  const grid = gridPositions[index];
+  // Hero position (right side of screen)
+  const heroX = 250 + stack.x;
+  const heroY = stack.y;
   
-  // Starting position (hero - right side)
-  const heroX = 300 + stack.x;
-  const heroY = -50 + stack.y;
+  // Transforms
+  const x = useTransform(scrollYProgress, [0, animStart, animEnd], [heroX, heroX, grid.x]);
+  const y = useTransform(scrollYProgress, [0, animStart, animEnd], [heroY, heroY, grid.y]);
+  const rotate = useTransform(scrollYProgress, [0, animStart, animEnd], [stack.rotate, stack.rotate, 0]);
+  const scale = useTransform(scrollYProgress, [0, animStart, animEnd], [stack.scale, stack.scale, 1]);
+  const width = useTransform(scrollYProgress, [0, animStart, animEnd], [300, 300, 260]);
   
-  // Animation transforms with individual timing
-  const startProgress = 0.15 + (index * 0.03);
-  const endProgress = 0.5 + (index * 0.03);
+  // Frame visibility
+  const frameOpacity = useTransform(scrollYProgress, [animStart, animEnd * 0.8], [1, 0]);
+  const framePadding = useTransform(scrollYProgress, [animStart, animEnd * 0.8], [6, 0]);
   
-  const x = useTransform(
-    scrollYProgress, 
-    [0, startProgress, endProgress, 1], 
-    [heroX, heroX, grid.x, grid.x]
-  );
-  
-  const y = useTransform(
-    scrollYProgress, 
-    [0, startProgress, endProgress, 1], 
-    [heroY, heroY, grid.y, grid.y]
-  );
-  
-  const rotate = useTransform(
-    scrollYProgress, 
-    [0, startProgress, endProgress, 1], 
-    [stack.rotate, stack.rotate, 0, 0]
-  );
-  
-  const scale = useTransform(
-    scrollYProgress, 
-    [0, startProgress, endProgress, 1], 
-    [stack.scale, stack.scale, 1, 1]
-  );
-
-  // Card width transition
-  const width = useTransform(
-    scrollYProgress,
-    [0, startProgress, endProgress, 1],
-    [340, 340, 480, 480]
-  );
-
-  // Overlay opacity for metadata
-  const overlayOpacity = useTransform(scrollYProgress, [0.55, 0.7], [0, 1]);
-  
-  // Z-index based on stack order (reversed for hero state)
-  const zIndex = useTransform(
-    scrollYProgress,
-    [0, 0.3],
-    [index + 1, 10]
-  );
+  // Overlay
+  const overlayOpacity = useTransform(scrollYProgress, [0.45, 0.6], [0, 1]);
 
   return (
     <motion.div
-      className="absolute left-1/2 top-1/2 pointer-events-auto"
+      className="absolute left-1/2 top-1/2 will-change-transform"
       style={{
         x,
         y,
         rotate,
         scale,
         width,
-        zIndex,
+        zIndex: index + 1,
         translateX: '-50%',
         translateY: '-50%',
       }}
     >
       <motion.div 
-        className="group relative bg-secondary rounded-2xl overflow-hidden cursor-pointer shadow-2xl"
+        className="group relative rounded-xl overflow-hidden cursor-pointer"
+        style={{
+          backgroundColor: 'hsl(var(--foreground))',
+          padding: framePadding,
+          boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.35)',
+        }}
         whileHover={{ 
-          y: -8, 
-          boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
-          transition: { duration: 0.3 }
+          y: -6, 
+          boxShadow: "0 30px 60px -12px rgba(0, 0, 0, 0.4)",
+          transition: { duration: 0.2 }
         }}
       >
+        {/* Device dots */}
+        <motion.div 
+          className="flex items-center gap-1.5 pb-1.5 px-1"
+          style={{ opacity: frameOpacity }}
+        >
+          <div className="w-2 h-2 rounded-full bg-red-400/80" />
+          <div className="w-2 h-2 rounded-full bg-yellow-400/80" />
+          <div className="w-2 h-2 rounded-full bg-green-400/80" />
+        </motion.div>
+
         {/* Image */}
-        <div className="relative aspect-[16/10] overflow-hidden bg-foreground p-2 pt-0 rounded-xl">
-          {/* Device Frame dots - visible in hero state */}
-          <motion.div 
-            className="flex items-center gap-1.5 py-2 px-2"
-            style={{
-              opacity: useTransform(scrollYProgress, [0.2, 0.4], [1, 0]),
-            }}
-          >
-            <div className="w-2 h-2 rounded-full bg-destructive/60" />
-            <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
-            <div className="w-2 h-2 rounded-full bg-success/60" />
-          </motion.div>
-          
+        <div className="relative aspect-[16/10] overflow-hidden rounded-sm">
           <img 
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            loading="eager"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
           
-          {/* Gradient overlay */}
+          {/* Overlay */}
           <motion.div 
-            className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
             style={{ opacity: overlayOpacity }}
           />
           
-          {/* Category badge */}
+          {/* Category */}
           <motion.div 
-            className="absolute top-6 left-6"
+            className="absolute top-3 left-3"
             style={{ opacity: overlayOpacity }}
           >
-            <span className="bg-foreground/90 backdrop-blur-sm text-background text-sm px-4 py-2 rounded-full font-medium">
+            <span className="bg-white/90 backdrop-blur-sm text-black text-xs px-3 py-1.5 rounded-full font-medium">
               {project.category}
             </span>
           </motion.div>
 
-          {/* Title and button on hover */}
+          {/* Title */}
           <motion.div 
-            className="absolute bottom-6 left-6 right-6 flex items-end justify-between opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0"
-            style={{ opacity: useTransform(scrollYProgress, [0.5, 0.65], [0, 1]) }}
+            className="absolute bottom-3 left-3 right-3 flex items-end justify-between"
+            style={{ opacity: overlayOpacity }}
           >
-            <h3 className="text-card text-3xl font-bold">{project.title}</h3>
-            <button className="flex items-center gap-2 bg-card text-card-foreground px-5 py-2.5 rounded-full font-semibold hover:bg-secondary transition-colors shadow-lg">
-              <span>View Project</span>
-              <ArrowUpRight size={16} />
+            <h3 className="text-white text-lg font-bold">{project.title}</h3>
+            <button className="flex items-center gap-1 bg-white text-black px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-white/90 transition-colors">
+              <span>View</span>
+              <ArrowUpRight size={12} />
             </button>
           </motion.div>
         </div>
