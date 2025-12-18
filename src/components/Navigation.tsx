@@ -62,8 +62,8 @@ const Navigation = () => {
   return (
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
       <div 
-        className={`bg-card/95 backdrop-blur-md rounded-full px-4 py-2 border border-border shadow-lg transition-all duration-500 ease-out ${
-          isCollapsed ? 'px-3' : 'px-4'
+        className={`bg-card/80 backdrop-blur-xl rounded-full border border-border/50 shadow-2xl transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
+          isCollapsed ? 'px-3 py-2' : 'px-4 py-2'
         }`}
       >
         <div className="flex items-center gap-6">
@@ -74,7 +74,7 @@ const Navigation = () => {
               className="w-9 h-9 rounded-full object-cover"
             />
             <span 
-              className={`font-semibold text-foreground transition-all duration-300 overflow-hidden whitespace-nowrap ${
+              className={`font-semibold text-foreground transition-all duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] overflow-hidden whitespace-nowrap ${
                 isCollapsed ? 'max-w-[120px]' : 'max-w-[200px]'
               }`}
             >
@@ -84,7 +84,7 @@ const Navigation = () => {
           
           {/* Desktop Navigation with typing effect */}
           <div 
-            className={`hidden md:flex items-center gap-6 overflow-hidden transition-all duration-500 ${
+            className={`hidden md:flex items-center gap-6 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
               isCollapsed ? 'max-w-0 opacity-0' : 'max-w-[500px] opacity-100'
             }`}
           >
