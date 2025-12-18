@@ -62,7 +62,7 @@ const Navigation = () => {
   return (
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50">
       <div 
-        className={`bg-card/80 backdrop-blur-xl rounded-full border border-border/50 shadow-2xl transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
+        className={`bg-white/10 backdrop-blur-2xl rounded-full border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${
           isCollapsed ? 'px-3 py-2' : 'px-4 py-2'
         }`}
       >
@@ -120,10 +120,10 @@ const Navigation = () => {
             }`}
             aria-label="Toggle menu"
           >
-            <div className="flex items-center gap-1">
-              <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
-              <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
-              <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground" />
+            <div className="flex items-center gap-1.5">
+              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-[pulse_1s_ease-in-out_infinite]' : ''}`} style={{ animationDelay: '0ms' }} />
+              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-[pulse_1s_ease-in-out_infinite]' : ''}`} style={{ animationDelay: '150ms' }} />
+              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-[pulse_1s_ease-in-out_infinite]' : ''}`} style={{ animationDelay: '300ms' }} />
             </div>
           </button>
 
