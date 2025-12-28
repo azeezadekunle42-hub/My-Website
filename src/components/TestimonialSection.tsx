@@ -5,10 +5,10 @@ const TestimonialSection = () => {
         <div className="max-w-4xl mx-auto text-center">
           {/* Testimonial Quote */}
           <blockquote className="mb-12">
-            <p className="text-3xl md:text-4xl lg:text-5xl font-medium leading-tight mb-8 text-foreground" style={{
+            <p className="text-[28px] font-medium mb-8 text-foreground line-clamp-3" style={{
               fontFamily: 'system-ui, -apple-system, sans-serif',
               letterSpacing: '-0.01em',
-              lineHeight: '1.3'
+              lineHeight: '1.4'
             }}>
               "Working with Rasheed felt like having a seasoned design partner who{' '}
               <span className="font-semibold">truly understood our vision for Zazzle</span>
