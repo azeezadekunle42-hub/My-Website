@@ -52,15 +52,15 @@ const FooterCTASection = () => {
             {/* Email */}
             <div className="flex-1">
               <p className="text-gray-500 text-xs sm:text-sm mb-2 sm:mb-3 uppercase tracking-wider">Email</p>
-              <a href="mailto:joseph@launchnow.design" className="text-lg sm:text-xl md:text-2xl font-normal hover:text-gray-300 transition-colors block break-all">
-                joseph@launchnow.design
+              <a href="mailto:contact@smartdigitalidea.com" className="text-lg sm:text-xl md:text-2xl font-normal hover:text-gray-300 transition-colors block break-all">
+                contact@smartdigitalidea.com
               </a>
             </div>
 
             {/* Call to Action */}
             <div className="flex-1">
               <p className="text-gray-500 text-xs sm:text-sm mb-2 sm:mb-3 uppercase tracking-wider">Call Me</p>
-              <a href="#booking" className="text-lg sm:text-xl md:text-2xl font-semibold hover:text-gray-300 transition-colors block">
+              <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="text-lg sm:text-xl md:text-2xl font-semibold hover:text-gray-300 transition-colors block">
                 Book Now
               </a>
             </div>
@@ -112,16 +112,16 @@ const FooterCTASection = () => {
           {/* Footer Bottom */}
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-sm">
             <div className="flex items-center gap-6 flex-wrap">
-              <p className="text-gray-500">Based in <span className="text-white font-medium">Toronto, Canada</span></p>
+              <p className="text-gray-500">Based in <span className="text-white font-medium">West Africa</span></p>
               <a href="#terms" className="text-gray-500 hover:text-white transition-colors">Terms of service</a>
               <a href="#privacy" className="text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
             </div>
-            <p className="text-gray-500">© 2025 Joseph Alexander</p>
+            <p className="text-gray-500">© 2025 Rasheed Lekan</p>
           </div>
         </div>
       </div>
 
-      {/* Large Background Text - JOSEPH */}
+      {/* Large Background Text - LEKAN */}
       <div className="absolute bottom-0 left-0 right-0 pointer-events-none" style={{ height: '50vh' }}>
         <div className="absolute bottom-0 left-0 right-0 transform translate-y-1/4">
           <p className="text-white font-black text-center whitespace-nowrap select-none" style={{ 
@@ -132,7 +132,7 @@ const FooterCTASection = () => {
             opacity: '0.1',
             fontWeight: '900'
           }}>
-            JOSEPH
+            LEKAN
           </p>
         </div>
       </div>
