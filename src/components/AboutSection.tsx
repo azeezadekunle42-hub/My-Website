@@ -30,7 +30,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section className="relative bg-white py-24 px-6">
+    <section className="relative bg-white py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6">
       {/* Background Grid */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -43,10 +43,10 @@ const AboutSection = () => {
         </svg>
       </div>
 
-      <div className="mx-auto relative z-10" style={{ maxWidth: '80%' }}>
+      <div className="mx-auto relative z-10 max-w-full sm:max-w-[90%] md:max-w-[85%] lg:max-w-[80%]">
         {/* Heading */}
-        <div className="mb-16">
-          <h2 className="text-5xl lg:text-6xl font-medium" style={{ 
+        <div className="mb-8 sm:mb-12 md:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium" style={{ 
             fontFamily: 'system-ui, -apple-system, sans-serif',
             lineHeight: '1.1',
             letterSpacing: '-0.02em'
@@ -58,12 +58,12 @@ const AboutSection = () => {
         </div>
 
         {/* Two Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16">
           {/* Left Column - Image and Info */}
           <div>
             {/* Profile Image with Social Links */}
-            <div className="relative mb-6 group">
-              <div className="relative rounded-3xl overflow-hidden aspect-[3/4] max-w-md shadow-2xl">
+            <div className="relative mb-4 sm:mb-6 group">
+              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[3/4] max-w-full sm:max-w-md shadow-2xl">
                 <img 
                   src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" 
                   alt="Joseph Alexander" 
@@ -71,13 +71,13 @@ const AboutSection = () => {
                 />
                 
                 {/* Social Links Overlay */}
-                <div className="absolute bottom-6 left-6 right-6 flex items-center gap-3">
+                <div className="absolute bottom-3 sm:bottom-6 left-3 sm:left-6 right-3 sm:right-6 flex items-center gap-2 sm:gap-3 flex-wrap">
                   {socialLinks.map((social, idx) => (
                     <button
                       key={idx}
-                      className="flex items-center gap-2 bg-black/80 backdrop-blur-sm text-white px-4 py-2.5 rounded-full hover:bg-black transition-all shadow-lg hover:scale-105"
+                      className="flex items-center gap-1.5 sm:gap-2 bg-black/80 backdrop-blur-sm text-white px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-full hover:bg-black transition-all shadow-lg hover:scale-105 text-xs sm:text-sm"
                     >
-                      <span className="text-sm">{social.icon}</span>
+                      <span>{social.icon}</span>
                       {social.count && <span className="text-xs font-medium">{social.count}</span>}
                     </button>
                   ))}
@@ -86,27 +86,27 @@ const AboutSection = () => {
             </div>
 
             {/* Name and Title */}
-            <div className="mb-8">
-              <h3 className="text-3xl font-semibold mb-1">Joseph Alexander</h3>
-              <p className="text-lg text-gray-600">Full-stack Designer</p>
+            <div className="mb-6 sm:mb-8">
+              <h3 className="text-2xl sm:text-3xl font-semibold mb-1">Joseph Alexander</h3>
+              <p className="text-base sm:text-lg text-gray-600">Full-stack Designer</p>
             </div>
 
             {/* Work History */}
-            <div className="max-w-md">
-              <h4 className="text-lg font-semibold mb-4">My work history</h4>
+            <div className="max-w-full sm:max-w-md">
+              <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">My work history</h4>
               <div className="relative pb-2">
-                <div className="space-y-3 relative z-30">
+                <div className="space-y-2 sm:space-y-3 relative z-30">
                   {workHistory.slice(0, showAllWork ? workHistory.length : 1).map((job, idx) => (
                     <div 
                       key={idx}
-                      className="bg-white rounded-2xl p-5 border border-gray-200 hover:shadow-lg transition-all shadow-md relative"
+                      className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-gray-200 hover:shadow-lg transition-all shadow-md relative"
                     >
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <h5 className="font-semibold text-lg mb-1">{job.company}</h5>
-                          <p className="text-gray-600 text-sm">{job.role}</p>
+                      <div className="flex items-start justify-between gap-3 sm:gap-4">
+                        <div className="flex-1 min-w-0">
+                          <h5 className="font-semibold text-base sm:text-lg mb-1">{job.company}</h5>
+                          <p className="text-gray-600 text-xs sm:text-sm">{job.role}</p>
                         </div>
-                        <span className="text-sm text-gray-500 font-medium whitespace-nowrap">{job.period}</span>
+                        <span className="text-xs sm:text-sm text-gray-500 font-medium whitespace-nowrap flex-shrink-0">{job.period}</span>
                       </div>
                     </div>
                   ))}
@@ -154,30 +154,30 @@ const AboutSection = () => {
           </div>
 
           {/* Right Column - About Text */}
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             <div>
-              <h4 className="text-2xl font-semibold mb-4">
+              <h4 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">
                 I love turning ideas into something real through design.
               </h4>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
                 What started as a hobby turned into a career when I discovered how design can make things both look great and work better.
               </p>
             </div>
 
             <div>
-              <h4 className="text-2xl font-semibold mb-4">
+              <h4 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">
                 I focus on creating user interfaces that serve a real purpose
               </h4>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
                 <span className="font-semibold text-black">– making sure they're not just pretty, but actually solve problems.</span> Whether I'm working on a mobile app or a website, my goal is to make something that feels natural and easy to use.
               </p>
             </div>
 
             <div>
-              <h4 className="text-2xl font-semibold mb-4">
+              <h4 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">
                 I'm a bit of a perfectionist when it comes to the small stuff,
               </h4>
-              <p className="text-lg text-gray-600 leading-relaxed">
+              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
                 but I think that's what makes good design great. This attention to detail helps me build strong relationships with clients, as they know I'll put the same care into their project that they would.
               </p>
             </div>

@@ -23,11 +23,11 @@ const FooterCTASection = () => {
   return (
     <footer className="relative bg-black text-white overflow-hidden" style={{ minHeight: '100vh' }}>
       {/* Main CTA Section */}
-      <div className="relative z-10 py-24 px-6">
-        <div className="mx-auto" style={{ maxWidth: '80%' }}>
+      <div className="relative z-10 py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6">
+        <div className="mx-auto max-w-full sm:max-w-[90%] md:max-w-[85%] lg:max-w-[80%]">
           {/* Animated Heading */}
-          <div className="mb-32">
-            <h2 className="text-6xl lg:text-8xl font-medium leading-tight" style={{ 
+          <div className="mb-16 sm:mb-24 md:mb-32">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl font-medium leading-tight" style={{ 
               fontFamily: 'system-ui, -apple-system, sans-serif',
               letterSpacing: '-0.02em'
             }}>
@@ -48,31 +48,31 @@ const FooterCTASection = () => {
           </div>
 
           {/* Contact Info - Three Columns */}
-          <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-24 mb-20 pb-16 border-b border-gray-800">
+          <div className="flex flex-col lg:flex-row justify-between gap-8 sm:gap-12 lg:gap-24 mb-12 sm:mb-16 md:mb-20 pb-12 sm:pb-16 border-b border-gray-800">
             {/* Email */}
             <div className="flex-1">
-              <p className="text-gray-500 text-sm mb-3 uppercase tracking-wider">Email</p>
-              <a href="mailto:joseph@launchnow.design" className="text-2xl font-normal hover:text-gray-300 transition-colors block">
+              <p className="text-gray-500 text-xs sm:text-sm mb-2 sm:mb-3 uppercase tracking-wider">Email</p>
+              <a href="mailto:joseph@launchnow.design" className="text-lg sm:text-xl md:text-2xl font-normal hover:text-gray-300 transition-colors block break-all">
                 joseph@launchnow.design
               </a>
             </div>
 
             {/* Call to Action */}
             <div className="flex-1">
-              <p className="text-gray-500 text-sm mb-3 uppercase tracking-wider">Call Me</p>
-              <a href="#booking" className="text-2xl font-semibold hover:text-gray-300 transition-colors block">
+              <p className="text-gray-500 text-xs sm:text-sm mb-2 sm:mb-3 uppercase tracking-wider">Call Me</p>
+              <a href="#booking" className="text-lg sm:text-xl md:text-2xl font-semibold hover:text-gray-300 transition-colors block">
                 Book Now
               </a>
             </div>
 
             {/* Social Links */}
             <div className="flex-1">
-              <p className="text-gray-500 text-sm mb-3 uppercase tracking-wider">Social</p>
+              <p className="text-gray-500 text-xs sm:text-sm mb-2 sm:mb-3 uppercase tracking-wider">Social</p>
               <div className="flex items-center gap-2 flex-wrap">
                 {socialLinks.map((social, idx) => (
                   <button
                     key={idx}
-                    className="flex items-center justify-center gap-2 bg-white text-black px-4 py-2.5 rounded-full hover:bg-gray-200 transition-all shadow-lg hover:scale-105 font-medium text-sm"
+                    className="flex items-center justify-center gap-1.5 sm:gap-2 bg-white text-black px-3 sm:px-4 py-2 sm:py-2.5 rounded-full hover:bg-gray-200 transition-all shadow-lg hover:scale-105 font-medium text-xs sm:text-sm"
                   >
                     {social.icon === 'X' && (
                       <>

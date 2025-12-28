@@ -36,13 +36,13 @@ const projects: Project[] = [
 
 const ProjectsSection = () => {
   return (
-    <section id="work" className="relative bg-card py-24 px-6 z-10">
-      <div className="mx-auto max-w-[80%]">
-        <div className="mb-16">
-          <h2 className="text-5xl lg:text-7xl font-semibold leading-[1.1] tracking-tight text-foreground">
+    <section id="work" className="relative bg-card py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 z-10">
+      <div className="mx-auto max-w-full sm:max-w-[90%] md:max-w-[85%] lg:max-w-[80%]">
+        <div className="mb-8 sm:mb-12 md:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.1] tracking-tight text-foreground">
             Latest Projects
           </h2>
-          <p className="text-muted-foreground text-xl mt-4 max-w-2xl">
+          <p className="text-muted-foreground text-base sm:text-lg md:text-xl mt-3 sm:mt-4 max-w-full sm:max-w-2xl">
             A curated selection of my recent work, showcasing creative solutions across various industries.
           </p>
         </div>
@@ -68,11 +68,11 @@ const ProjectsSection = () => {
                   </span>
                 </div>
 
-                <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
-                  <h3 className="text-card text-3xl font-bold">{project.title}</h3>
-                  <button className="flex items-center gap-2 bg-card text-card-foreground px-5 py-2.5 rounded-full font-semibold hover:bg-secondary transition-colors shadow-lg">
+                <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-0 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                  <h3 className="text-card text-xl sm:text-2xl md:text-3xl font-bold">{project.title}</h3>
+                  <button className="flex items-center gap-2 bg-card text-card-foreground px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-semibold hover:bg-secondary transition-colors shadow-lg text-sm sm:text-base">
                     <span>View Project</span>
-                    <ArrowUpRight size={16} />
+                    <ArrowUpRight size={14} className="sm:w-4 sm:h-4" />
                   </button>
                 </div>
               </div>

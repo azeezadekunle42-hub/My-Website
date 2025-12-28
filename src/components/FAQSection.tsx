@@ -31,7 +31,7 @@ const FAQSection = () => {
   };
 
   return (
-    <section className="relative bg-white py-24 px-6">
+    <section className="relative bg-white py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6">
       {/* Background Grid */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -44,11 +44,11 @@ const FAQSection = () => {
         </svg>
       </div>
 
-      <div className="mx-auto relative z-10" style={{ maxWidth: '80%' }}>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div className="mx-auto relative z-10 max-w-full sm:max-w-[90%] md:max-w-[85%] lg:max-w-[80%]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-start">
           {/* Left Column - FAQ Accordion */}
           <div>
-            <h2 className="text-5xl lg:text-6xl font-medium mb-12" style={{ 
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-8 sm:mb-10 md:mb-12" style={{ 
               fontFamily: 'system-ui, -apple-system, sans-serif',
               lineHeight: '1.1',
               letterSpacing: '-0.02em'
@@ -66,15 +66,15 @@ const FAQSection = () => {
                 >
                   <button
                     onClick={() => toggleFAQ(index)}
-                    className="w-full px-6 py-5 flex items-start justify-between gap-4 text-left transition-all"
+                    className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-start justify-between gap-3 sm:gap-4 text-left transition-all"
                   >
-                    <div className="flex items-start gap-4 flex-1">
+                    <div className="flex items-start gap-3 sm:gap-4 flex-1">
                       {openIndex !== index && (
-                        <span className="text-gray-400 font-medium text-sm mt-1 flex-shrink-0">
+                        <span className="text-gray-400 font-medium text-xs sm:text-sm mt-1 flex-shrink-0">
                           0{index + 1}
                         </span>
                       )}
-                      <h3 className="font-semibold text-lg flex-1">
+                      <h3 className="font-semibold text-base sm:text-lg flex-1">
                         {faq.question}
                       </h3>
                     </div>
@@ -102,8 +102,8 @@ const FAQSection = () => {
                       openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
                     }`}
                   >
-                    <div className="px-6 pb-5 pt-0">
-                      <p className="text-gray-700 leading-relaxed" style={{ paddingLeft: openIndex === index ? '0' : '32px' }}>
+                    <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-0">
+                      <p className="text-sm sm:text-base text-gray-700 leading-relaxed" style={{ paddingLeft: openIndex === index ? '0' : '28px' }}>
                         {faq.answer}
                       </p>
                     </div>
@@ -115,29 +115,29 @@ const FAQSection = () => {
 
           {/* Right Column - CTA Card */}
           <div className="lg:sticky lg:top-32">
-            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-lg">
-              <div className="mb-6">
+            <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-lg">
+              <div className="mb-4 sm:mb-6">
                 <img 
                   src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" 
                   alt="Joseph Alexander" 
-                  className="w-20 h-20 rounded-full object-cover border-2 border-gray-200"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-gray-200"
                 />
               </div>
 
-              <h3 className="text-2xl font-semibold mb-2 text-gray-600">
+              <h3 className="text-xl sm:text-2xl font-semibold mb-2 text-gray-600">
                 Still not sure?
               </h3>
-              <h4 className="text-3xl font-bold mb-6">
+              <h4 className="text-2xl sm:text-3xl font-bold mb-4 sm:mb-6">
                 Book a free discovery call.
               </h4>
 
-              <p className="text-gray-600 mb-8 leading-relaxed">
+              <p className="text-sm sm:text-base text-gray-600 mb-6 sm:mb-8 leading-relaxed">
                 Learn more about how I work and how I can help you and your business take the next step.
               </p>
 
-              <div className="flex items-center gap-4">
-                <button className="group flex items-center gap-3 bg-black text-white px-6 py-4 rounded-full hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl hover:scale-105 font-semibold">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+                <button className="group flex items-center justify-center gap-2 sm:gap-3 bg-black text-white px-5 sm:px-6 py-3 sm:py-4 rounded-full hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl hover:scale-105 font-semibold text-sm sm:text-base">
+                  <svg width="18" height="18" className="sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
                     <line x1="16" y1="2" x2="16" y2="6"/>
                     <line x1="8" y1="2" x2="8" y2="6"/>
@@ -150,7 +150,7 @@ const FAQSection = () => {
                   href="https://cal.com" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-gray-600 transition-colors font-medium"
+                  className="text-gray-400 hover:text-gray-600 transition-colors font-medium text-sm sm:text-base text-center"
                 >
                   Cal.com
                 </a>

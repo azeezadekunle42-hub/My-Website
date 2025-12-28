@@ -70,15 +70,15 @@ const Navigation = () => {
           <div className="flex items-center gap-3">
             <img 
               src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" 
-              alt="Rasheed Olalekan" 
+              alt="Smart Digital Idea" 
               className="w-9 h-9 rounded-full object-cover"
             />
             <span 
               className={`font-semibold text-foreground transition-all duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] overflow-hidden whitespace-nowrap ${
-                isCollapsed ? 'max-w-[120px]' : 'max-w-[200px]'
+                isCollapsed ? 'max-w-[160px]' : 'max-w-[200px]'
               }`}
             >
-              Rasheed Olalekan
+              Smart Digital Idea
             </span>
           </div>
           
@@ -121,9 +121,9 @@ const Navigation = () => {
             aria-label="Toggle menu"
           >
             <div className="flex items-center gap-1.5">
-              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-[pulse_1s_ease-in-out_infinite]' : ''}`} style={{ animationDelay: '0ms' }} />
-              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-[pulse_1s_ease-in-out_infinite]' : ''}`} style={{ animationDelay: '150ms' }} />
-              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-[pulse_1s_ease-in-out_infinite]' : ''}`} style={{ animationDelay: '300ms' }} />
+              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-rope-dot-1' : ''}`} />
+              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-rope-dot-2' : ''}`} />
+              <div className={`w-1.5 h-1.5 rounded-full bg-foreground ${isCollapsed ? 'animate-rope-dot-3' : ''}`} />
             </div>
           </button>
 
@@ -162,6 +162,38 @@ const Navigation = () => {
           </div>
         </div>
       )}
+      
+      <style>{`
+        @keyframes rope-dot-1 {
+          0%, 100% { transform: translateY(0px); }
+          25% { transform: translateY(-4px); }
+          50% { transform: translateY(0px); }
+          75% { transform: translateY(4px); }
+        }
+        @keyframes rope-dot-2 {
+          0%, 100% { transform: translateY(0px); }
+          25% { transform: translateY(4px); }
+          50% { transform: translateY(0px); }
+          75% { transform: translateY(-4px); }
+        }
+        @keyframes rope-dot-3 {
+          0%, 100% { transform: translateY(0px); }
+          25% { transform: translateY(-4px); }
+          50% { transform: translateY(0px); }
+          75% { transform: translateY(4px); }
+        }
+        .animate-rope-dot-1 {
+          animation: rope-dot-1 1.2s ease-in-out infinite;
+        }
+        .animate-rope-dot-2 {
+          animation: rope-dot-2 1.2s ease-in-out infinite;
+          animation-delay: 0.2s;
+        }
+        .animate-rope-dot-3 {
+          animation: rope-dot-3 1.2s ease-in-out infinite;
+          animation-delay: 0.4s;
+        }
+      `}</style>
     </nav>
   );
 };
