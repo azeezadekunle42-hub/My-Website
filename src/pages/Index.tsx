@@ -3,6 +3,8 @@ import AnimatedBackground from '@/components/AnimatedBackground';
 import HeroSection from '@/components/HeroSection';
 import LogoSlider from '@/components/LogoSlider';
 import ProjectsSection from '@/components/ProjectsSection';
+import TestimonialSection from '@/components/TestimonialSection';
+import ServicesSection from '@/components/ServicesSection';
 
 const Index = () => {
   return (
@@ -12,6 +14,8 @@ const Index = () => {
       <HeroSection />
       <LogoSlider />
       <ProjectsSection />
+      <TestimonialSection />
+      <ServicesSection />
     </div>
   );
 };
