@@ -69,8 +69,8 @@ const Navigation = () => {
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-3">
             <img 
-              src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" 
-              alt="Joseph Alexander" 
+              src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" 
+              alt="Rasheed Olalekan" 
               className="w-9 h-9 rounded-full object-cover"
             />
             <span 
@@ -78,7 +78,7 @@ const Navigation = () => {
                 isCollapsed ? 'max-w-[120px]' : 'max-w-[200px]'
               }`}
             >
-              Joseph Alexander
+              Rasheed Olalekan
             </span>
           </div>
           

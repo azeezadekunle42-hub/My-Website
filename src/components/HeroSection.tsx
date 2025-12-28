@@ -85,11 +85,11 @@ const HeroSection = () => {
               {' '}I create everything your brand needs to attract customers and turn them into sales.
             </p>
 
-            <button className="group relative flex items-center bg-primary text-primary-foreground rounded-full transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden pl-2 pr-5 py-2">
-              <img src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
-              <div className="flex items-center gap-1.5 opacity-0 max-w-0 group-hover:opacity-100 group-hover:max-w-[80px] transition-all duration-300 ease-out overflow-hidden">
-                <span className="text-primary-foreground text-lg font-normal ml-2">+</span>
-                <span className="bg-white text-foreground text-xs font-bold w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0">You</span>
+            <button className="group relative flex items-center bg-primary text-primary-foreground rounded-full transition-all duration-300 shadow-lg hover:shadow-xl overflow-hidden pr-5 py-2 pl-2">
+              <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Rasheed Olalekan" className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
+              <div className="flex items-center gap-2 max-w-0 opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 transition-all duration-300 ease-out overflow-hidden ml-2">
+                <span className="text-primary-foreground text-base font-medium">+</span>
+                <span className="bg-white text-foreground text-xs font-bold min-w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 px-2">You</span>
               </div>
               <span className="font-semibold text-sm whitespace-nowrap ml-2">Book a call with me</span>
             </button>
