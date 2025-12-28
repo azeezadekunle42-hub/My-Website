@@ -1,0 +1,167 @@
+import React, { useState } from 'react';
+
+const FAQSection = () => {
+  const [openIndex, setOpenIndex] = useState(0);
+
+  const faqs = [
+    {
+      question: "How long does a typical project take to complete?",
+      answer: "Project timelines vary based on complexity. A simple project might take 2-3 weeks, while more comprehensive designs can take 1-2 months. I will provide a specific estimate after our initial consultation."
+    },
+    {
+      question: "Can you work with my existing brand and designs?",
+      answer: "Absolutely! I can work with your existing brand guidelines and design systems to ensure consistency across all touchpoints. I'll analyze your current assets and build upon them while maintaining your brand identity."
+    },
+    {
+      question: "What makes your design process unique?",
+      answer: "My process focuses on understanding your business goals first, then creating designs that solve real problems. I combine strategic thinking with attention to detail, ensuring every element serves a purpose beyond just looking good."
+    },
+    {
+      question: "Do you offer ongoing support after the project is completed?",
+      answer: "Yes! I offer ongoing support packages that include design updates, maintenance, and consultation. We can discuss what level of support makes sense for your needs after the initial project is complete."
+    },
+    {
+      question: "How do you handle confidentiality and intellectual property rights?",
+      answer: "I take confidentiality seriously and am happy to sign NDAs before we begin. All intellectual property rights are transferred to you upon project completion and final payment. Your designs, code, and assets are 100% yours."
+    }
+  ];
+
+  const toggleFAQ = (index: number) => {
+    setOpenIndex(openIndex === index ? -1 : index);
+  };
+
+  return (
+    <section className="relative bg-white py-24 px-6">
+      {/* Background Grid */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="faq-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(156, 163, 175, 0.3)" strokeWidth="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#faq-grid)" />
+        </svg>
+      </div>
+
+      <div className="mx-auto relative z-10" style={{ maxWidth: '80%' }}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          {/* Left Column - FAQ Accordion */}
+          <div>
+            <h2 className="text-5xl lg:text-6xl font-medium mb-12" style={{ 
+              fontFamily: 'system-ui, -apple-system, sans-serif',
+              lineHeight: '1.1',
+              letterSpacing: '-0.02em'
+            }}>
+              <span className="text-black font-semibold">Your questions</span>
+              <br />
+              <span className="text-gray-400">answered.</span>
+            </h2>
+
+            <div className="space-y-4">
+              {faqs.map((faq, index) => (
+                <div 
+                  key={index}
+                  className="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden transition-all hover:shadow-md"
+                >
+                  <button
+                    onClick={() => toggleFAQ(index)}
+                    className="w-full px-6 py-5 flex items-start justify-between gap-4 text-left transition-all"
+                  >
+                    <div className="flex items-start gap-4 flex-1">
+                      {openIndex !== index && (
+                        <span className="text-gray-400 font-medium text-sm mt-1 flex-shrink-0">
+                          0{index + 1}
+                        </span>
+                      )}
+                      <h3 className="font-semibold text-lg flex-1">
+                        {faq.question}
+                      </h3>
+                    </div>
+                    <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
+                      <svg 
+                        width="20" 
+                        height="20" 
+                        viewBox="0 0 24 24" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        strokeWidth="2"
+                        className={`transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`}
+                      >
+                        {openIndex === index ? (
+                          <path d="M5 12h14" strokeLinecap="round"/>
+                        ) : (
+                          <path d="M12 5v14M5 12h14" strokeLinecap="round"/>
+                        )}
+                      </svg>
+                    </div>
+                  </button>
+                  
+                  <div 
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                    }`}
+                  >
+                    <div className="px-6 pb-5 pt-0">
+                      <p className="text-gray-700 leading-relaxed" style={{ paddingLeft: openIndex === index ? '0' : '32px' }}>
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column - CTA Card */}
+          <div className="lg:sticky lg:top-32">
+            <div className="bg-white rounded-3xl border border-gray-200 p-8 shadow-lg">
+              <div className="mb-6">
+                <img 
+                  src="https://framerusercontent.com/images/pKKKvDTDIMbGXt4SKNGc5PEgrkU.jpg" 
+                  alt="Joseph Alexander" 
+                  className="w-20 h-20 rounded-full object-cover border-2 border-gray-200"
+                />
+              </div>
+
+              <h3 className="text-2xl font-semibold mb-2 text-gray-600">
+                Still not sure?
+              </h3>
+              <h4 className="text-3xl font-bold mb-6">
+                Book a free discovery call.
+              </h4>
+
+              <p className="text-gray-600 mb-8 leading-relaxed">
+                Learn more about how I work and how I can help you and your business take the next step.
+              </p>
+
+              <div className="flex items-center gap-4">
+                <button className="group flex items-center gap-3 bg-black text-white px-6 py-4 rounded-full hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl hover:scale-105 font-semibold">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/>
+                    <line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                  </svg>
+                  <span>Schedule Now</span>
+                </button>
+                
+                <a 
+                  href="https://cal.com" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-gray-400 hover:text-gray-600 transition-colors font-medium"
+                >
+                  Cal.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default FAQSection;
+

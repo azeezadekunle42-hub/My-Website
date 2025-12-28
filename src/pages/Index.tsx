@@ -5,6 +5,9 @@ import LogoSlider from '@/components/LogoSlider';
 import ProjectsSection from '@/components/ProjectsSection';
 import TestimonialSection from '@/components/TestimonialSection';
 import ServicesSection from '@/components/ServicesSection';
+import AboutSection from '@/components/AboutSection';
+import FAQSection from '@/components/FAQSection';
+import FooterCTASection from '@/components/FooterCTASection';
 
 const Index = () => {
   return (
@@ -16,6 +19,9 @@ const Index = () => {
       <ProjectsSection />
       <TestimonialSection />
       <ServicesSection />
+      <AboutSection />
+      <FAQSection />
+      <FooterCTASection />
     </div>
   );
 };
