@@ -22,8 +22,8 @@ const ServicesSection = () => {
   ];
 
   return (
-    <section className="w-full py-24 lg:py-36 px-6 bg-background">
-      <div className="max-w-[1200px] mx-auto">
+    <section className="w-full py-24 lg:py-36 px-6 bg-white">
+      <div style={{ maxWidth: '80%' }} className="mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           {/* Left Side */}
           <div>
@@ -44,7 +44,7 @@ const ServicesSection = () => {
               {techStack.map((tech, index) => (
                 <div 
                   key={index}
-                  className="w-11 h-11 rounded-xl bg-card shadow-lg flex items-center justify-center text-sm font-medium text-foreground border border-border"
+                  className="w-11 h-11 rounded-xl bg-white flex items-center justify-center text-sm font-medium text-foreground shadow-[0_6px_18px_rgba(0,0,0,0.12)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:-translate-y-0.5 transition-all duration-200 cursor-default"
                   title={tech.title}
                 >
                   {tech.label}
@@ -58,7 +58,7 @@ const ServicesSection = () => {
             <ul className="space-y-6">
               {services.map((service, index) => (
                 <li key={index} className="flex items-center gap-4 text-lg md:text-xl font-medium text-foreground">
-                  <div className="w-11 h-11 rounded-full bg-foreground text-background flex items-center justify-center shadow-lg">
+                  <div className="w-11 h-11 rounded-full bg-foreground text-background flex items-center justify-center shadow-[0_8px_18px_rgba(0,0,0,0.25)] hover:shadow-[0_10px_24px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 transition-all duration-200">
                     <service.icon size={18} />
                   </div>
                   {service.label}
