@@ -217,37 +217,18 @@ const AboutSection = () => {
               </p>
             </div>
 
-            {/* Signature */}
             <div className="pt-8">
-              <svg width="180" height="100" viewBox="0 0 180 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path
-                  d="M 15 65 Q 20 35, 35 45 Q 45 55, 55 45 Q 65 35, 75 50 L 85 45 M 25 70 L 35 75 Q 45 80, 55 72 M 90 40 Q 100 25, 115 35 L 120 50 Q 125 60, 130 50 M 135 35 Q 145 45, 155 40 L 165 55"
-                  stroke="black"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                  className="signature-path"
-                />
-              </svg>
+              <img
+                src="https://i.ibb.co/F42n7GnZ/Untitled-design-23.png"
+                alt="Signature"
+                className="h-20 sm:h-24 w-auto object-contain"
+              />
             </div>
           </div>
         </div>
       </div>
 
-      <style>{`
-        .signature-path {
-          stroke-dasharray: 200;
-          stroke-dashoffset: 200;
-          animation: draw 2s ease-in-out forwards;
-        }
-        
-        @keyframes draw {
-          to {
-            stroke-dashoffset: 0;
-          }
-        }
-      `}</style>
+
     </section>
   );
 };
