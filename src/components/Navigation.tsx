@@ -119,7 +119,13 @@ const Navigation = () => {
 
               {/* Menu Trigger (Three Dots) - Visible on Mobile OR when Collapsed on Desktop */}
               <button
-                onClick={() => setIsMenuOpen(true)}
+                onClick={() => {
+                  if (window.matchMedia('(min-width: 768px)').matches) {
+                    setIsCollapsed(false);
+                  } else {
+                    setIsMenuOpen(true);
+                  }
+                }}
                 className={`p-2 text-foreground hover:text-muted-foreground transition-all ${isCollapsed ? 'flex' : 'md:hidden'
                   }`}
                 aria-label="Open menu"
@@ -136,13 +142,7 @@ const Navigation = () => {
           /* Open Menu State */
           <>
             {/* Backdrop for closing */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/20 backdrop-blur-[2px] pointer-events-auto"
-              onClick={() => setIsMenuOpen(false)}
-            />
+
 
             <motion.div
               key="menu"

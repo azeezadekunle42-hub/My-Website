@@ -121,26 +121,35 @@ const AboutSection = () => {
             {/* Work History */}
             <div className="max-w-full sm:max-w-md">
               <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">My work history</h4>
-              <div className="relative pb-2">
-                <AnimatePresence>
-                  <motion.div
-                    layout
-                    className="space-y-2 sm:space-y-3 relative z-30"
-                  >
-                    {workHistory.slice(0, showAllWork ? workHistory.length : 1).map((job, idx) => (
+              <div className="relative min-h-[100px]">
+                <AnimatePresence mode='popLayout'>
+                  {workHistory.map((job, idx) => {
+                    // Only show first 3 items in stack mode to avoid infinite pile up visually
+                    if (!showAllWork && idx > 2) return null;
+
+                    return (
                       <motion.div
                         key={job.company}
                         layout
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20, height: 0 }}
+                        initial={false}
+                        animate={{
+                          y: showAllWork ? 0 : idx * 10,
+                          scale: showAllWork ? 1 : 1 - idx * 0.05,
+                          zIndex: workHistory.length - idx,
+                          opacity: 1,
+                          position: !showAllWork && idx > 0 ? 'absolute' : 'relative',
+                        }}
                         transition={{
                           type: "spring",
                           stiffness: 300,
-                          damping: 30,
-                          opacity: { duration: 0.2 }
+                          damping: 30
                         }}
-                        className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-gray-200 hover:shadow-lg shadow-md relative overflow-hidden"
+                        style={{
+                          top: !showAllWork && idx > 0 ? 0 : 'auto',
+                          left: !showAllWork && idx > 0 ? 0 : 'auto',
+                          right: !showAllWork && idx > 0 ? 0 : 'auto',
+                        }}
+                        className={`bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-gray-200 shadow-md ${showAllWork ? 'mb-3' : ''} ${!showAllWork && idx > 0 ? 'shadow-sm' : 'hover:shadow-lg'}`}
                       >
                         <div className="flex items-start justify-between gap-3 sm:gap-4">
                           <div className="flex-1 min-w-0">
@@ -150,25 +159,9 @@ const AboutSection = () => {
                           <span className="text-xs sm:text-sm text-gray-500 font-medium whitespace-nowrap flex-shrink-0">{job.period}</span>
                         </div>
                       </motion.div>
-                    ))}
-                  </motion.div>
+                    );
+                  })}
                 </AnimatePresence>
-
-                {/* Stacked cards peek effect - shows 2 cards behind */}
-                {!showAllWork && workHistory.length > 1 && (
-                  <>
-                    {/* Second card peek */}
-                    <div
-                      className="absolute left-2 right-2 h-4 bg-white rounded-t-2xl border-t border-x border-gray-200 shadow-sm pointer-events-none z-20"
-                      style={{ bottom: '6px' }}
-                    ></div>
-                    {/* Third card peek */}
-                    <div
-                      className="absolute left-4 right-4 h-4 bg-white rounded-t-2xl border-t border-x border-gray-200 shadow-sm pointer-events-none z-10"
-                      style={{ bottom: '2px' }}
-                    ></div>
-                  </>
-                )}
               </div>
 
               {workHistory.length > 1 && (

@@ -7,7 +7,8 @@ import TestimonialSection from '@/components/TestimonialSection';
 import ServicesSection from '@/components/ServicesSection';
 import AboutSection from '@/components/AboutSection';
 import FAQSection from '@/components/FAQSection';
-import FooterCTASection from '@/components/FooterCTASection';
+import FooterCTASection from "@/components/FooterCTASection";
+import FloatingActions from "@/components/FloatingActions";
 
 const Index = () => {
   return (
@@ -39,6 +40,7 @@ const Index = () => {
       </div>
 
       <FooterCTASection />
+      <FloatingActions />
     </div>
   );
 };
