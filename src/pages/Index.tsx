@@ -16,7 +16,7 @@ const Index = () => {
       <Navigation />
 
       {/* Grid Layout Container */}
-      <div className="max-w-[80%] min-w-[1200px] mx-auto border-l border-r border-[#E5E7EB]">
+      <div className="w-[92%] sm:w-[90%] md:w-[85%] lg:w-[80%] lg:min-w-[1000px] xl:min-w-[1200px] mx-auto border-l border-r border-[#E5E7EB]">
         <HeroSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
 
