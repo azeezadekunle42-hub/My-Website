@@ -52,7 +52,7 @@ const FooterCTASection = () => {
             {/* Email */}
             <div className="flex-1">
               <p className="text-gray-500 text-xs sm:text-sm mb-2 sm:mb-3 uppercase tracking-wider">Email</p>
-              <a href="mailto:contact@smartdigitalidea.com" className="text-lg sm:text-xl md:text-2xl font-normal hover:text-gray-300 transition-colors block break-all">
+              <a href="mailto:contact@smartdigitalidea.com" className="text-base sm:text-lg md:text-xl font-normal hover:text-gray-300 transition-colors block break-all">
                 contact@smartdigitalidea.com
               </a>
             </div>
@@ -60,7 +60,7 @@ const FooterCTASection = () => {
             {/* Call to Action */}
             <div className="flex-1">
               <p className="text-gray-500 text-xs sm:text-sm mb-2 sm:mb-3 uppercase tracking-wider">Call Me</p>
-              <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="text-lg sm:text-xl md:text-2xl font-semibold hover:text-gray-300 transition-colors block">
+              <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="text-base sm:text-lg md:text-xl font-semibold hover:text-gray-300 transition-colors block">
                 Book Now
               </a>
             </div>

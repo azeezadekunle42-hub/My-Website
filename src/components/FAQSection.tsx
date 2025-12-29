@@ -37,18 +37,18 @@ const FAQSection = () => {
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="faq-grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(156, 163, 175, 0.3)" strokeWidth="0.5"/>
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(156, 163, 175, 0.3)" strokeWidth="0.5" />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#faq-grid)" />
         </svg>
       </div>
 
-      <div className="mx-auto relative z-10 max-w-full sm:max-w-[90%] md:max-w-[85%] lg:max-w-[80%]">
+      <div className="mx-auto relative z-10 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-start">
           {/* Left Column - FAQ Accordion */}
           <div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-8 sm:mb-10 md:mb-12" style={{ 
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-8 sm:mb-10 md:mb-12" style={{
               fontFamily: 'system-ui, -apple-system, sans-serif',
               lineHeight: '1.1',
               letterSpacing: '-0.02em'
@@ -60,7 +60,7 @@ const FAQSection = () => {
 
             <div className="space-y-4">
               {faqs.map((faq, index) => (
-                <div 
+                <div
                   key={index}
                   className="bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden transition-all hover:shadow-md"
                 >
@@ -79,28 +79,27 @@ const FAQSection = () => {
                       </h3>
                     </div>
                     <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
-                      <svg 
-                        width="20" 
-                        height="20" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        stroke="currentColor" 
+                      <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
                         strokeWidth="2"
                         className={`transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`}
                       >
                         {openIndex === index ? (
-                          <path d="M5 12h14" strokeLinecap="round"/>
+                          <path d="M5 12h14" strokeLinecap="round" />
                         ) : (
-                          <path d="M12 5v14M5 12h14" strokeLinecap="round"/>
+                          <path d="M12 5v14M5 12h14" strokeLinecap="round" />
                         )}
                       </svg>
                     </div>
                   </button>
-                  
-                  <div 
-                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                      openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
+
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                      }`}
                   >
                     <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-0">
                       <p className="text-sm sm:text-base text-gray-700 leading-relaxed" style={{ paddingLeft: openIndex === index ? '0' : '28px' }}>
@@ -117,9 +116,9 @@ const FAQSection = () => {
           <div className="lg:sticky lg:top-32">
             <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-lg">
               <div className="mb-4 sm:mb-6">
-                <img 
-                  src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" 
-                  alt="Rasheed Lekan" 
+                <img
+                  src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
+                  alt="Rasheed Lekan"
                   className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-gray-200"
                 />
               </div>
@@ -138,17 +137,17 @@ const FAQSection = () => {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
                 <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="group flex items-center justify-center gap-2 sm:gap-3 bg-black text-white px-5 sm:px-6 py-3 sm:py-4 rounded-full hover:bg-gray-800 transition-all shadow-lg hover:shadow-xl hover:scale-105 font-semibold text-sm sm:text-base">
                   <svg width="18" height="18" className="sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                    <line x1="16" y1="2" x2="16" y2="6"/>
-                    <line x1="8" y1="2" x2="8" y2="6"/>
-                    <line x1="3" y1="10" x2="21" y2="10"/>
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
                   </svg>
                   <span>Schedule Now</span>
                 </a>
-                
-                <a 
-                  href="https://cal.com/smartdigitalidea/call" 
-                  target="_blank" 
+
+                <a
+                  href="https://cal.com/smartdigitalidea/call"
+                  target="_blank"
                   rel="noopener noreferrer"
                   className="text-gray-400 hover:text-gray-600 transition-colors font-medium text-sm sm:text-base text-center"
                 >

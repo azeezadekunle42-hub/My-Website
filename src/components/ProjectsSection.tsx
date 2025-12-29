@@ -37,7 +37,7 @@ const projects: Project[] = [
 const ProjectsSection = () => {
   return (
     <section id="work" className="relative bg-card py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 z-10">
-      <div className="mx-auto max-w-full sm:max-w-[90%] md:max-w-[85%] lg:max-w-[80%]">
+      <div className="w-full">
         <div className="mb-8 sm:mb-12 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.1] tracking-tight text-foreground">
             Latest Projects
@@ -49,19 +49,19 @@ const ProjectsSection = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {projects.map((project) => (
-            <div 
+            <div
               key={project.id}
               className="group relative bg-secondary rounded-2xl overflow-hidden card-hover cursor-pointer"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
-                <img 
-                  src={project.image} 
+                <img
+                  src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   loading="lazy"
                 />
                 <div className="project-overlay" />
-                
+
                 <div className="absolute top-6 left-6">
                   <span className="bg-foreground/90 backdrop-blur-sm text-background text-sm px-4 py-2 rounded-full font-medium">
                     {project.category}

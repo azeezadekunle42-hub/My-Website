@@ -14,13 +14,30 @@ const Index = () => {
     <div className="relative bg-background overflow-x-hidden">
       <AnimatedBackground />
       <Navigation />
-      <HeroSection />
-      <LogoSlider />
-      <ProjectsSection />
-      <TestimonialSection />
-      <ServicesSection />
-      <AboutSection />
-      <FAQSection />
+
+      {/* Grid Layout Container */}
+      <div className="max-w-[80%] min-w-[1200px] mx-auto border-l border-r border-[#E5E7EB]">
+        <HeroSection />
+        <div className="w-full h-px bg-[#E5E7EB]" />
+
+        <LogoSlider />
+        <div className="w-full h-px bg-[#E5E7EB]" />
+
+        <ProjectsSection />
+        <div className="w-full h-px bg-[#E5E7EB]" />
+
+        <TestimonialSection />
+        <div className="w-full h-px bg-[#E5E7EB]" />
+
+        <ServicesSection />
+        <div className="w-full h-px bg-[#E5E7EB]" />
+
+        <AboutSection />
+        <div className="w-full h-px bg-[#E5E7EB]" />
+
+        <FAQSection />
+      </div>
+
       <FooterCTASection />
     </div>
   );
