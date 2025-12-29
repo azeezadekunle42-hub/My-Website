@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const AboutSection = () => {
   const [showAllWork, setShowAllWork] = useState(false);
@@ -121,22 +122,37 @@ const AboutSection = () => {
             <div className="max-w-full sm:max-w-md">
               <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">My work history</h4>
               <div className="relative pb-2">
-                <div className="space-y-2 sm:space-y-3 relative z-30">
-                  {workHistory.slice(0, showAllWork ? workHistory.length : 1).map((job, idx) => (
-                    <div
-                      key={idx}
-                      className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-gray-200 hover:shadow-lg transition-all shadow-md relative"
-                    >
-                      <div className="flex items-start justify-between gap-3 sm:gap-4">
-                        <div className="flex-1 min-w-0">
-                          <h5 className="font-semibold text-base sm:text-lg mb-1">{job.company}</h5>
-                          <p className="text-gray-600 text-xs sm:text-sm">{job.role}</p>
+                <AnimatePresence>
+                  <motion.div
+                    layout
+                    className="space-y-2 sm:space-y-3 relative z-30"
+                  >
+                    {workHistory.slice(0, showAllWork ? workHistory.length : 1).map((job, idx) => (
+                      <motion.div
+                        key={job.company}
+                        layout
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -20, height: 0 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 300,
+                          damping: 30,
+                          opacity: { duration: 0.2 }
+                        }}
+                        className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 border border-gray-200 hover:shadow-lg shadow-md relative overflow-hidden"
+                      >
+                        <div className="flex items-start justify-between gap-3 sm:gap-4">
+                          <div className="flex-1 min-w-0">
+                            <h5 className="font-semibold text-base sm:text-lg mb-1">{job.company}</h5>
+                            <p className="text-gray-600 text-xs sm:text-sm">{job.role}</p>
+                          </div>
+                          <span className="text-xs sm:text-sm text-gray-500 font-medium whitespace-nowrap flex-shrink-0">{job.period}</span>
                         </div>
-                        <span className="text-xs sm:text-sm text-gray-500 font-medium whitespace-nowrap flex-shrink-0">{job.period}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                </AnimatePresence>
 
                 {/* Stacked cards peek effect - shows 2 cards behind */}
                 {!showAllWork && workHistory.length > 1 && (

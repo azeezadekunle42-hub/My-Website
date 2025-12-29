@@ -71,19 +71,24 @@ const Navigation = () => {
             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
           >
             <div className="flex items-center justify-between gap-3 sm:gap-6">
-              <div className="flex items-center gap-3">
-                <img
+              <motion.div
+                layoutId="nav-header"
+                className="flex items-center gap-3"
+              >
+                <motion.img
+                  layoutId="nav-avatar"
                   src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
                   alt="Smart Digital Idea"
                   className="w-9 h-9 rounded-full object-cover"
                 />
-                <span
+                <motion.span
+                  layoutId="nav-name"
                   className={`font-semibold text-foreground overflow-hidden whitespace-nowrap ${isCollapsed ? 'max-w-[160px]' : 'max-w-[200px]'
                     }`}
                 >
                   Smart Digital Idea
-                </span>
-              </div>
+                </motion.span>
+              </motion.div>
 
               {/* Desktop Navigation */}
               <div
@@ -148,15 +153,21 @@ const Navigation = () => {
               {/* Header */}
               <div className="flex items-center justify-between mb-8">
                 <motion.div
-                  layout="position"
+                  layoutId="nav-header"
                   className="flex items-center gap-3"
                 >
-                  <img
+                  <motion.img
+                    layoutId="nav-avatar"
                     src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
                     alt="Smart Digital Idea"
                     className="w-10 h-10 rounded-full object-cover"
                   />
-                  <span className="font-bold text-lg text-foreground">Smart Digital Idea</span>
+                  <motion.span
+                    layoutId="nav-name"
+                    className="font-bold text-lg text-foreground"
+                  >
+                    Smart Digital Idea
+                  </motion.span>
                 </motion.div>
                 <button
                   onClick={() => setIsMenuOpen(false)}
@@ -205,9 +216,6 @@ const Navigation = () => {
                 >
                   Contact
                 </a>
-                <div className="mt-6 text-center">
-                  <p className="text-sm text-muted-foreground font-medium">Privacy Policy • Terms</p>
-                </div>
               </motion.div>
             </motion.div>
           </>
