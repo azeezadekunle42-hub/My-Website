@@ -9,6 +9,9 @@ const projects = [{
 }, {
   id: 3,
   image: 'https://framerusercontent.com/images/ML47oNgBeID0LRhJSC1Hm2rc.jpg'
+}, {
+  id: 4,
+  image: 'https://framerusercontent.com/images/Uw6398ll6kGi7RkIvGfPB98ktq0.jpg'
 }];
 
 const getAvailableDate = () => {
@@ -58,7 +61,7 @@ const HeroSection = () => {
     };
   }, []);
 
-  const heroHeight = 800;
+  const heroHeight = 1400; // Reduced scroll range to finish animation before Testimonials
   const scrollProgress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
   const mouseParallaxX = (mousePosition.x - (typeof window !== 'undefined' ? window.innerWidth : 1000) / 2) * 0.015;
   const mouseParallaxY = (mousePosition.y - (typeof window !== 'undefined' ? window.innerHeight : 800) / 2) * 0.015;
@@ -110,49 +113,66 @@ const HeroSection = () => {
           <div className="lg:w-[55%] relative flex items-center justify-center min-h-[300px] sm:min-h-[400px] md:min-h-[500px] lg:min-h-[550px]">
             <div className="relative w-full h-full flex items-center justify-center">
               {projects.map((project, idx) => {
-                // Scatter Configuration
-                const isFrontCard = idx === 2;
+                // Determine row/col for grid target (2x2)
+                const row = Math.floor(idx / 2); // 0 or 1
+                const col = idx % 2; // 0 or 1
 
-                // Enhanced scatter values for "Fan" look
-                const baseRotations = [-15, 12, 5];
-                const baseTranslateX = [-40, 40, 0];
-                const baseTranslateY = [-20, -10, 10];
+                // Base State (Scatter Pile)
+                const baseRotations = [-12, 12, -5, 5];
+                const baseTranslateX = [-40, 40, -10, 10];
+                const baseTranslateY = [-20, -20, 10, 10];
+                const baseScale = 1 - (idx * 0.05);
 
                 const parallaxInfluence = Math.max(0, 1 - scrollProgress * 2);
                 const mouseX = mouseParallaxX * (idx + 1) * 0.8 * parallaxInfluence;
                 const mouseY = mouseParallaxY * (idx + 1) * 0.8 * parallaxInfluence;
 
-                // Scroll Animation Logic
+                // Scroll Animation Logic (Fly to Grid)
+
+                // Destination: Projects Section Grid
+                // ~1200px vertical throw (tuned down from 1450px)
+
+                const landingInitialY = 1200;
+                const gridGapY = 450; // Vertical gap between grid items
+                const targetY = landingInitialY + (row * gridGapY);
+
+                // X Alignment
+                // Roughly tuned for 1200px container width
+                const targetX = col === 0 ? -560 : 40;
+
+                // Scale Logic
+                const targetScale = 1.55;
+
                 let scrollTransformX = 0;
                 let scrollTransformY = 0;
                 let scrollRotate = 0;
                 let finalScale = 1;
 
-                if (isFrontCard) {
-                  // Front card animation: Move down to Projects section
-                  scrollTransformY = scrollProgress * 1200;
-                  scrollTransformX = scrollProgress * -50;
-                  scrollRotate = scrollProgress * -5;
-                  finalScale = 1 + scrollProgress * 0.1;
-                } else {
-                  // Background cards disperse
-                  scrollTransformX = scrollProgress * (idx === 0 ? -300 : 300);
-                  scrollTransformY = scrollProgress * 500;
-                  scrollRotate = scrollProgress * (idx === 0 ? -30 : 30);
+                if (scrollProgress > 0) {
+                  // Smooth easing
+                  const ease = scrollProgress * (2 - scrollProgress); // easeOutQuad-ish
+
+                  scrollTransformX = ease * targetX;
+                  scrollTransformY = ease * targetY;
+                  scrollRotate = ease * -baseRotations[idx];
+                  finalScale = baseScale + (ease * (targetScale - baseScale));
                 }
 
                 const transform = `translate(${baseTranslateX[idx] + mouseX + scrollTransformX}px, ${baseTranslateY[idx] + mouseY + scrollTransformY}px) rotate(${baseRotations[idx] + scrollRotate}deg) scale(${finalScale})`;
 
+                // Handoff Opacity: Fade out near the end (0.8 -> 0.95 range)
+                const cardOpacity = 1 - Math.min(Math.max((scrollProgress - 0.8) / 0.15, 0), 1);
+
                 return (
-                  <div key={project.id} className="absolute transition-transform duration-100 ease-out will-change-transform hidden sm:block" style={{
+                  <div key={project.id} className="absolute transition-transform duration-75 ease-linear will-change-transform hidden sm:block" style={{
                     transform,
-                    opacity: 1 - (isFrontCard ? 0 : scrollProgress * 0.8),
+                    opacity: cardOpacity,
                     width: 'clamp(280px, 80vw, 380px)',
-                    zIndex: idx + 1,
+                    zIndex: 4 - idx,
                     transformOrigin: 'center center'
                   }}>
                     {/* Device Frame - Laptop Style */}
-                    <div className={`bg-foreground rounded-xl overflow-hidden shadow-2xl transition-shadow duration-300 ${isFrontCard && scrollProgress > 0.1 ? 'shadow-[0_20px_50px_rgba(0,0,0,0.5)]' : ''}`}>
+                    <div className="bg-foreground rounded-xl overflow-hidden shadow-2xl">
                       {/* Screen bezel */}
                       <div className="bg-foreground p-2 pt-3">
                         {/* Browser bar */}

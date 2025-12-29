@@ -1,4 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 interface Project {
   id: number;
@@ -54,11 +55,15 @@ const ProjectsSection = () => {
               className="group relative bg-secondary rounded-2xl overflow-hidden card-hover cursor-pointer"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
-                <img
+                <motion.img
                   src={project.image}
                   alt={project.title}
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   loading="lazy"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.1, delay: 0.1 }} // Snappy reveal
                 />
                 <div className="project-overlay" />
 
