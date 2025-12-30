@@ -75,8 +75,8 @@ const ServicesSection = () => {
   };
 
   return (
-    <section className="relative z-10 w-full py-12 sm:py-16 md:py-20 lg:py-24 xl:py-36 px-4 sm:px-6" style={{ backgroundColor: '#ffffff' }}>
-      <div className="w-full">
+    <section className="relative z-10 w-full py-16 sm:py-20 md:py-24 lg:py-28 xl:py-40" style={{ backgroundColor: '#ffffff' }}>
+      <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 lg:gap-24 items-center">
           {/* Left Side */}
           <div>

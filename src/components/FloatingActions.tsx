@@ -4,14 +4,21 @@ import { motion, AnimatePresence } from 'framer-motion';
 const FloatingActions = () => {
     const [isVisible, setIsVisible] = useState(false);
     const [isHovered, setIsHovered] = useState(false);
+    const [isOnDarkSection, setIsOnDarkSection] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
-            // Show after scrolling down 400px (past typical Hero height)
             if (window.scrollY > 400) {
                 setIsVisible(true);
             } else {
                 setIsVisible(false);
+            }
+
+            // Check if we're near the footer (dark section) - hide blur gradient there
+            const footer = document.querySelector('footer');
+            if (footer) {
+                const footerTop = footer.getBoundingClientRect().top;
+                setIsOnDarkSection(footerTop < window.innerHeight);
             }
         };
 
@@ -21,92 +28,98 @@ const FloatingActions = () => {
 
     return (
         <>
+            {/* Subtle blur/fade gradient - ONLY shows on light sections, not footer */}
+            {isVisible && !isOnDarkSection && (
+                <div
+                    className="fixed bottom-0 left-0 right-0 h-24 pointer-events-none z-40"
+                    style={{
+                        backdropFilter: 'blur(16px)',
+                        WebkitBackdropFilter: 'blur(16px)',
+                        maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 60%, rgba(0,0,0,0) 100%)',
+                        WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 60%, rgba(0,0,0,0) 100%)'
+                    }}
+                />
+            )}
+
             <AnimatePresence>
                 {isVisible && (
                     <motion.div
-                        initial={{ y: 100, opacity: 0 }}
+                        initial={{ y: 50, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: 100, opacity: 0 }}
+                        exit={{ y: 50, opacity: 0 }}
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                        className="fixed bottom-8 left-0 right-0 z-50 flex justify-center pointer-events-none"
+                        className="fixed bottom-6 left-0 right-0 z-50 flex justify-center"
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
+                        {/* Original style - glassmorphism pill with black buttons */}
                         <motion.div
                             layout
-                            className={`flex items-center gap-3 p-2.5 rounded-full border border-white/40 shadow-2xl transition-colors duration-300 pointer-events-auto ${isHovered
-                                ? 'bg-white/40 backdrop-blur-2xl px-3.5'
-                                : 'bg-white/30 backdrop-blur-xl px-2.5'
+                            className={`flex items-center gap-2 p-1.5 rounded-full transition-colors duration-300 ${isHovered
+                                ? 'bg-white/50 backdrop-blur-xl'
+                                : 'bg-white/40 backdrop-blur-lg'
                                 }`}
                             style={{
-                                boxShadow: "0 8px 32px rgba(0, 0, 0, 0.12)"
+                                boxShadow: "0 4px 24px rgba(0, 0, 0, 0.1)",
+                                border: '1px solid rgba(255,255,255,0.5)'
                             }}
                         >
-                            {/* Email Button (Left) - Anchor Icon to Right */}
+                            {/* Email Button - Black */}
                             <motion.a
-                                href="mailto:contact@example.com"
+                                href="mailto:contact@smartdigitalidea.com"
                                 layout
-                                className="flex flex-row-reverse items-center justify-start bg-black text-white rounded-full h-12 relative overflow-hidden transition-all"
+                                className="flex items-center justify-center bg-black text-white rounded-full transition-all"
                                 style={{
-                                    minWidth: isHovered ? 'auto' : '48px',
-                                    width: isHovered ? 'auto' : '48px',
-                                    // Padding grows on the outer side (Left)
-                                    paddingLeft: isHovered ? '24px' : '0',
-                                    paddingRight: isHovered ? '0' : '0',
+                                    width: isHovered ? 'auto' : '40px',
+                                    height: '40px',
+                                    paddingLeft: isHovered ? '16px' : '0',
+                                    paddingRight: isHovered ? '16px' : '0',
                                     gap: isHovered ? '8px' : '0',
-                                    boxShadow: "0 4px 12px rgba(0,0,0,0.4)"
+                                    boxShadow: "0 2px 8px rgba(0,0,0,0.25)"
                                 }}
                             >
-                                <div className="flex-shrink-0 flex items-center justify-center w-12 h-12">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <rect width="20" height="16" x="2" y="4" rx="2" />
-                                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                                    </svg>
-                                </div>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                </svg>
                                 {isHovered && (
                                     <motion.span
                                         initial={{ opacity: 0, width: 0 }}
                                         animate={{ opacity: 1, width: 'auto' }}
-                                        exit={{ opacity: 0, width: 0 }}
-                                        transition={{ duration: 0.3, ease: "easeOut" }}
-                                        className="whitespace-nowrap font-bold text-sm tracking-wide"
+                                        className="whitespace-nowrap font-semibold text-sm"
                                     >
                                         Contact
                                     </motion.span>
                                 )}
                             </motion.a>
 
-                            {/* Calendar Button (Right) - Anchor Icon to Left */}
+                            {/* Calendar Button - Black */}
                             <motion.a
-                                href="#book"
+                                href="https://cal.com/smartdigitalidea/call"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                 layout
-                                className="flex flex-row items-center justify-start bg-black text-white rounded-full h-12 relative overflow-hidden transition-all"
+                                className="flex items-center justify-center bg-black text-white rounded-full transition-all"
                                 style={{
-                                    minWidth: isHovered ? 'auto' : '48px',
-                                    width: isHovered ? 'auto' : '48px',
-                                    // Padding grows on the outer side (Right)
-                                    paddingLeft: isHovered ? '0' : '0',
-                                    paddingRight: isHovered ? '24px' : '0',
+                                    width: isHovered ? 'auto' : '40px',
+                                    height: '40px',
+                                    paddingLeft: isHovered ? '16px' : '0',
+                                    paddingRight: isHovered ? '16px' : '0',
                                     gap: isHovered ? '8px' : '0',
-                                    boxShadow: "0 4px 12px rgba(0,0,0,0.4)"
+                                    boxShadow: "0 2px 8px rgba(0,0,0,0.25)"
                                 }}
                             >
-                                <div className="flex-shrink-0 flex items-center justify-center w-12 h-12">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                        <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-                                        <line x1="16" y1="2" x2="16" y2="6" />
-                                        <line x1="8" y1="2" x2="8" y2="6" />
-                                        <line x1="3" y1="10" x2="21" y2="10" />
-                                        <path d="M8 14h.01" />
-                                    </svg>
-                                </div>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
                                 {isHovered && (
                                     <motion.span
                                         initial={{ opacity: 0, width: 0 }}
                                         animate={{ opacity: 1, width: 'auto' }}
-                                        exit={{ opacity: 0, width: 0 }}
-                                        transition={{ duration: 0.3, ease: "easeOut" }}
-                                        className="whitespace-nowrap font-bold text-sm tracking-wide"
+                                        className="whitespace-nowrap font-semibold text-sm"
                                     >
                                         Book a call
                                     </motion.span>

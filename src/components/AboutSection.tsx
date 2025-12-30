@@ -31,9 +31,9 @@ const AboutSection = () => {
   ];
 
   return (
-    <section className="relative bg-white py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6">
+    <section className="relative bg-white py-16 sm:py-20 md:py-24 lg:py-28">
       {/* Background Grid */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="about-grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -44,7 +44,7 @@ const AboutSection = () => {
         </svg>
       </div>
 
-      <div className="mx-auto relative z-10 w-full">
+      <div className="mx-auto relative z-10 w-full px-8 sm:px-12 md:px-16 lg:px-20">
         {/* Heading */}
         <div className="mb-8 sm:mb-12 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium" style={{
@@ -120,7 +120,7 @@ const AboutSection = () => {
 
             {/* Work History */}
             <div className="max-w-full sm:max-w-md">
-              <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4">My work history</h4>
+              <h4 className="text-base sm:text-lg font-semibold mb-3 sm:mb-4 uppercase tracking-wider text-gray-400">Design Experience</h4>
               <div className="relative min-h-[100px]">
                 <AnimatePresence mode='popLayout'>
                   {workHistory.map((job, idx) => {

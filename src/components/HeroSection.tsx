@@ -61,7 +61,7 @@ const HeroSection = () => {
     };
   }, []);
 
-  const heroHeight = 1400; // Reduced scroll range to finish animation before Testimonials
+  const heroHeight = 1400; // Snappier scroll duration for better alignment
   const scrollProgress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
   const mouseParallaxX = (mousePosition.x - (typeof window !== 'undefined' ? window.innerWidth : 1000) / 2) * 0.015;
   const mouseParallaxY = (mousePosition.y - (typeof window !== 'undefined' ? window.innerHeight : 800) / 2) * 0.015;
@@ -70,8 +70,8 @@ const HeroSection = () => {
   const heroBlur = scrollProgress * 8;
 
   return (
-    <section className="relative min-h-screen pt-20 sm:pt-24 md:pt-28 pb-8 px-4 sm:px-6 z-20">
-      <div className="w-full">
+    <section className="relative bg-background overflow-hidden z-20 pt-32 pb-20 sm:pt-36 sm:pb-24 md:pt-44 md:pb-32">
+      <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-0">
           {/* Left Content */}
           <div className="lg:w-[45%] relative z-10 transition-all duration-300 pt-8" style={{
@@ -117,11 +117,11 @@ const HeroSection = () => {
                 const row = Math.floor(idx / 2); // 0 or 1
                 const col = idx % 2; // 0 or 1
 
-                // Base State (Scatter Pile)
-                const baseRotations = [-12, 12, -5, 5];
-                const baseTranslateX = [-40, 40, -10, 10];
-                const baseTranslateY = [-20, -20, 10, 10];
-                const baseScale = 1 - (idx * 0.05);
+                // Base State (Scatter Pile) - 优化正常屏幕下的重叠
+                const baseRotations = [-12, 10, -6, 4];
+                const baseTranslateX = [-80, 70, -30, 40];
+                const baseTranslateY = [-40, -10, 30, 0];
+                const baseScale = 0.98 - (idx * 0.05);
 
                 const parallaxInfluence = Math.max(0, 1 - scrollProgress * 2);
                 const mouseX = mouseParallaxX * (idx + 1) * 0.8 * parallaxInfluence;
@@ -132,16 +132,15 @@ const HeroSection = () => {
                 // Destination: Projects Section Grid
                 // ~1200px vertical throw (tuned down from 1450px)
 
-                const landingInitialY = 1200;
-                const gridGapY = 450; // Vertical gap between grid items
+                const landingInitialY = 1220; // Re-calibrated for 1400 height
+                const gridGapY = 460;
                 const targetY = landingInitialY + (row * gridGapY);
 
-                // X Alignment
-                // Roughly tuned for 1200px container width
-                const targetX = col === 0 ? -560 : 40;
+                // X Alignment - Perfected for 2x2 grid
+                const targetX = col === 0 ? -535 : 15;
 
                 // Scale Logic
-                const targetScale = 1.55;
+                const targetScale = 1.45;
 
                 let scrollTransformX = 0;
                 let scrollTransformY = 0;
@@ -149,8 +148,9 @@ const HeroSection = () => {
                 let finalScale = 1;
 
                 if (scrollProgress > 0) {
-                  // Smooth easing
-                  const ease = scrollProgress * (2 - scrollProgress); // easeOutQuad-ish
+                  // Reach target at 90% scroll, then hold
+                  const animationProgress = Math.min(scrollProgress / 0.9, 1);
+                  const ease = animationProgress * (2 - animationProgress);
 
                   scrollTransformX = ease * targetX;
                   scrollTransformY = ease * targetY;
@@ -160,32 +160,31 @@ const HeroSection = () => {
 
                 const transform = `translate(${baseTranslateX[idx] + mouseX + scrollTransformX}px, ${baseTranslateY[idx] + mouseY + scrollTransformY}px) rotate(${baseRotations[idx] + scrollRotate}deg) scale(${finalScale})`;
 
-                // Handoff Opacity: Fade out near the end (0.8 -> 0.95 range)
-                const cardOpacity = 1 - Math.min(Math.max((scrollProgress - 0.8) / 0.15, 0), 1);
+                // Handoff Opacity: Stay 100% until 97%, then disappear instantly at 99%
+                const cardOpacity = 1 - Math.min(Math.max((scrollProgress - 0.97) / 0.02, 0), 1);
 
                 return (
-                  <div key={project.id} className="absolute transition-transform duration-75 ease-linear will-change-transform hidden sm:block" style={{
-                    transform,
-                    opacity: cardOpacity,
-                    width: 'clamp(280px, 80vw, 380px)',
-                    zIndex: 4 - idx,
-                    transformOrigin: 'center center'
-                  }}>
-                    {/* Device Frame - Laptop Style */}
-                    <div className="bg-foreground rounded-xl overflow-hidden shadow-2xl">
-                      {/* Screen bezel */}
-                      <div className="bg-foreground p-2 pt-3">
-                        {/* Browser bar */}
-                        <div className="flex items-center gap-1.5 mb-2 px-2">
-                          <div className="w-2 h-2 rounded-full bg-destructive/60" />
-                          <div className="w-2 h-2 rounded-full bg-yellow-500/60" />
-                          <div className="w-2 h-2 rounded-full bg-success/60" />
-                        </div>
-                        {/* Screen content */}
-                        <div className="relative aspect-[16/10] overflow-hidden rounded-sm">
-                          <img src={project.image} alt="Project preview" className="w-full h-full object-cover" loading="eager" />
-                        </div>
-                      </div>
+                  <div
+                    key={project.id}
+                    className="group absolute transition-transform duration-75 ease-linear will-change-transform hidden sm:block"
+                    style={{
+                      transform,
+                      opacity: cardOpacity,
+                      width: 'clamp(280px, 80vw, 380px)',
+                      zIndex: 4 - idx,
+                      transformOrigin: 'center center'
+                    }}
+                  >
+                    {/* Simplified Frame - Match reference Image 1 */}
+                    <div className="relative aspect-[16/10] bg-foreground rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/10">
+                      <img
+                        src={project.image}
+                        alt="Project preview"
+                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        loading="eager"
+                      />
+                      {/* Subtle overlay for depth */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
                     </div>
                   </div>
                 );

@@ -31,9 +31,9 @@ const FAQSection = () => {
   };
 
   return (
-    <section className="relative bg-white py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6">
+    <section className="relative bg-white py-16 sm:py-20 md:py-24 lg:py-28">
       {/* Background Grid */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <pattern id="faq-grid" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -44,7 +44,7 @@ const FAQSection = () => {
         </svg>
       </div>
 
-      <div className="mx-auto relative z-10 w-full">
+      <div className="mx-auto relative z-10 w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-start">
           {/* Left Column - FAQ Accordion */}
           <div>

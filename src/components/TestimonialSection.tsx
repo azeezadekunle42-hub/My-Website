@@ -1,7 +1,7 @@
 const TestimonialSection = () => {
   return (
-    <section className="relative bg-background py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 border-t border-b border-border">
-      <div className="w-full">
+    <section className="relative bg-background py-16 sm:py-20 md:py-24 lg:py-28">
+      <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="max-w-full sm:max-w-2xl md:max-w-4xl mx-auto text-center">
           {/* Testimonial Quote */}
           <blockquote className="mb-8 sm:mb-10 md:mb-12">

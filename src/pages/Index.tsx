@@ -16,26 +16,20 @@ const Index = () => {
       <AnimatedBackground />
       <Navigation />
 
-      {/* Grid Layout Container */}
-      <div className="w-[92%] sm:w-[90%] md:w-[85%] lg:w-[80%] lg:min-w-[1000px] xl:min-w-[1200px] mx-auto border-l border-r border-[#E5E7EB]">
+      {/* Main Container with vertical lines */}
+      <div className="w-[96%] sm:w-[94%] md:w-[92%] lg:w-[88%] max-w-[1600px] mx-auto border-l border-r border-[#E5E7EB] bg-background relative shadow-[0_0_50px_rgba(0,0,0,0.02)]">
         <HeroSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
-
         <LogoSlider />
         <div className="w-full h-px bg-[#E5E7EB]" />
-
         <ProjectsSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
-
         <TestimonialSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
-
         <ServicesSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
-
         <AboutSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
-
         <FAQSection />
       </div>
 
