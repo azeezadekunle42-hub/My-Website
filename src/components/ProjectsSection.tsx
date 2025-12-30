@@ -82,11 +82,9 @@ const ProjectCard = ({ project }: { project: Project }) => {
                 transform: 'translate(-50%, -50%)',
               }}
             >
-              <div className="bg-white/10 backdrop-blur-xl border border-white/20 px-6 py-3 rounded-full shadow-[0_20px_40px_rgba(0,0,0,0.4)] flex items-center gap-3 text-white font-bold text-sm tracking-tight whitespace-nowrap mix-blend-plus-lighter">
+              <div className="bg-black/80 backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-white font-medium text-sm whitespace-nowrap">
+                <ArrowUpRight size={14} strokeWidth={2.5} />
                 <span>View Project</span>
-                <div className="flex items-center justify-center bg-white/10 rounded-full w-5 h-5">
-                  <ArrowUpRight size={12} strokeWidth={3} />
-                </div>
               </div>
             </motion.div>
           )}

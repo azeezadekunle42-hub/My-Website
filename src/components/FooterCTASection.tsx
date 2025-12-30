@@ -127,10 +127,10 @@ const FooterCTASection = () => {
       </div>
 
       {/* Big Name Background - Half-cut at bottom */}
-      <div className="pointer-events-none w-full relative z-0">
+      <div className="pointer-events-none w-full relative z-0 -mt-8">
         <h2 className="text-white font-black text-center whitespace-nowrap select-none tracking-tighter leading-none" style={{
           fontSize: 'clamp(120px, 28vw, 500px)',
-          marginBottom: '-0.48em',
+          marginBottom: '-0.35em',
           opacity: '1',
           fontWeight: 900
         }}>
