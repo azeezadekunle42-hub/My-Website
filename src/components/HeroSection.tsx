@@ -70,7 +70,7 @@ const HeroSection = () => {
   const heroBlur = scrollProgress * 8;
 
   return (
-    <section className="relative bg-background overflow-hidden z-20 pt-28 pb-0 sm:pt-36 sm:pb-24 md:pt-44 md:pb-32">
+    <section className="relative bg-background overflow-hidden z-20 pt-28 pb-12 sm:pt-36 sm:pb-24 md:pt-44 md:pb-32">
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-0">
           {/* Left Content */}

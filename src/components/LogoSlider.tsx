@@ -11,9 +11,9 @@ const logos = [
 
 const LogoSlider = () => {
   return (
-    <section className="relative bg-background py-4 sm:py-6 overflow-hidden z-10 border-y border-gray-50">
+    <section className="relative bg-background py-10 sm:py-16 overflow-hidden z-10 border-y border-gray-100">
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
-        <div className="flex flex-col gap-4 sm:gap-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
           {/* Static Client Section - Top Aligned */}
           <div className="flex items-center gap-2 sm:gap-4 shrink-0 z-20">
             <div className="flex -space-x-2 sm:-space-x-3">
