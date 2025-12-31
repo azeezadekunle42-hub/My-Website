@@ -29,9 +29,7 @@ const Index = () => {
       {/* Main Container with vertical lines */}
       <div className="w-[96%] sm:w-[94%] md:w-[92%] lg:w-[88%] max-w-[1600px] mx-auto border-l border-r border-[#E5E7EB] bg-background relative shadow-[0_0_50px_rgba(0,0,0,0.02)]">
         <HeroSection />
-        <div className="w-full h-px bg-[#E5E7EB]" />
         <LogoSlider />
-        <div className="w-full h-px bg-[#E5E7EB]" />
         <ProjectsSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
         <TestimonialSection />
