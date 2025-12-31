@@ -180,8 +180,8 @@ const PricingSection = () => {
                     </div>
                 </div>
 
-                {/* Pricing Cards - Clipped together */}
-                <div className="flex flex-col lg:flex-row justify-center items-stretch max-w-5xl mx-auto">
+                {/* Pricing Cards - Gap on mobile, clipped on desktop */}
+                <div className="flex flex-col lg:flex-row gap-6 lg:gap-0 justify-center items-stretch max-w-5xl mx-auto">
                     {plans.map((plan, index) => (
                         <div
                             key={index}

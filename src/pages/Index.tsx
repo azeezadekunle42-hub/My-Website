@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import Navigation from '@/components/Navigation';
 import AnimatedBackground from '@/components/AnimatedBackground';
 import HeroSection from '@/components/HeroSection';
@@ -12,6 +13,14 @@ import FooterCTASection from "@/components/FooterCTASection";
 import FloatingActions from "@/components/FloatingActions";
 
 const Index = () => {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) return <div className="bg-background min-h-screen" />;
+
   return (
     <div className="relative bg-background overflow-x-hidden">
       <AnimatedBackground />

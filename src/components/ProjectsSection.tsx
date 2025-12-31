@@ -50,10 +50,10 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 0 }} // Remove y offset to avoid shifting during swap
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.99 }} // Only show when almost entirely in view
-      transition={{ duration: 0.05 }} // Near-instant swap
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
       className="group relative bg-secondary rounded-2xl overflow-hidden cursor-none"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovering(true)}
@@ -111,12 +111,9 @@ const ProjectsSection = () => {
     <section id="work" className="relative bg-card py-16 sm:py-20 md:py-24 lg:py-28 z-10">
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="mb-8 sm:mb-12 md:mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.1] tracking-tight text-foreground relative">
-            Latest <span className="text-muted-foreground mix-blend-difference">Projects</span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.1] tracking-tight text-[#16181D] relative">
+            Latest Projects
           </h2>
-          <p className="text-muted-foreground text-base sm:text-lg md:text-xl mt-3 sm:mt-4 max-w-full sm:max-w-2xl">
-            A curated selection of my recent work, showcasing creative solutions across various industries.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
