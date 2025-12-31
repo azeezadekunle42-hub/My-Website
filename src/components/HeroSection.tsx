@@ -78,68 +78,60 @@ const HeroSection = () => {
             opacity: heroOpacity,
             filter: `blur(${heroBlur}px)`
           }}>
-            <div className="inline-flex items-center gap-2 bg-gray-50 rounded-full px-4 py-2 mb-8 border border-gray-200 shadow-sm">
+            <div className="inline-flex items-center gap-2 bg-white rounded-full px-4 py-2 mb-10 border border-gray-100 shadow-[0_2px_15px_rgba(0,0,0,0.04)]">
               <div className="relative w-2 h-2">
                 <div className="absolute inset-0 bg-success rounded-full animate-ping opacity-75" />
-                <div className="relative w-2 h-2 bg-success rounded-full shadow-[0_0_8px_2px_rgba(34,197,94,0.6)] animate-pulse" />
+                <div className="relative w-2 h-2 bg-success rounded-full shadow-[0_0_8px_1px_rgba(34,197,94,0.4)]" />
               </div>
-              <span className="text-sm font-medium text-foreground">Available for {availableDate}</span>
+              <span className="text-xs font-bold text-gray-900 tracking-tight">Available for Feb'25</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl mb-4 sm:mb-6 leading-[1.1] tracking-tight" style={{
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[5.5rem] mb-6 sm:mb-8 leading-[1.05] tracking-tighter" style={{
               fontFamily: 'system-ui, -apple-system, sans-serif'
             }}>
-              <span className="text-muted-foreground font-normal">Design that</span>
+              <span className="text-gray-400 font-medium">Design that</span>
               <br />
-              <span className="text-foreground font-semibold">delivers results.</span>
+              <span className="text-gray-950 font-bold">delivers results.</span>
             </h1>
 
-            <p className="text-sm sm:text-base md:text-lg text-muted-foreground mb-6 sm:mb-8 md:mb-10 max-w-full sm:max-w-[420px] leading-relaxed">
-              <span className="font-semibold text-foreground">Strategic design that drives growth, not just looks good.</span>
+            <p className="text-sm sm:text-base md:text-lg text-gray-500 mb-8 sm:mb-10 md:mb-12 max-w-full sm:max-w-[460px] leading-relaxed">
+              <span className="font-bold text-gray-950">Strategic design that drives growth, not just looks good.</span>
               {' '}I create everything your brand needs to attract customers and turn them into sales.
             </p>
 
-            <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="group relative inline-flex items-center bg-gray-900 hover:bg-black text-white rounded-full transition-all duration-300 shadow-xl hover:shadow-2xl overflow-hidden pr-6 py-2 pl-2">
-              <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Smart Digital Idea" className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
+            <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="group relative inline-flex items-center bg-gray-950 hover:bg-black text-white rounded-full transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.15)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.2)] overflow-hidden pr-8 py-2.5 pl-2">
+              <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Avatar" className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
               <div className="flex items-center gap-2 max-w-0 opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 transition-all duration-300 ease-out overflow-hidden ml-3">
                 <span className="text-white text-base font-medium">+</span>
-                <span className="bg-white text-gray-900 text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0">YOU</span>
+                <span className="bg-white text-gray-950 text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0">YOU</span>
               </div>
-              <span className="font-bold text-sm whitespace-nowrap ml-3 tracking-tight">Book a call with me</span>
+              <span className="font-bold text-base whitespace-nowrap ml-4 tracking-tight">Book a call with me</span>
             </a>
           </div>
 
           {/* Right - Stacked Device Cards - Hidden on mobile, shown on large screens */}
-          <div className="hidden lg:flex lg:w-[55%] relative items-center justify-center min-h-[550px]">
+          <div className="hidden lg:flex lg:w-[50%] relative items-center justify-center min-h-[600px] pt-12">
             <div className="relative w-full h-full flex items-center justify-center">
               {projects.map((project, idx) => {
                 // Determine row/col for grid target (2x2)
                 const row = Math.floor(idx / 2); // 0 or 1
                 const col = idx % 2; // 0 or 1
 
-                // Base State (Scatter Pile) - 优化正常屏幕下的重叠
-                const baseRotations = [-12, 10, -6, 4];
-                const baseTranslateX = [-80, 70, -30, 40];
-                const baseTranslateY = [-40, -10, 30, 0];
-                const baseScale = 0.98 - (idx * 0.05);
+                // Base State (Scatter Pile) - EXACTLY LIKE REFERENCE
+                const baseRotations = [-15, 8, -5, 2];
+                const baseTranslateX = [-60, 40, -20, 10];
+                const baseTranslateY = [-30, -10, 20, 5];
+                const baseScale = 1 - (idx * 0.02);
 
                 const parallaxInfluence = Math.max(0, 1 - scrollProgress * 2);
-                const mouseX = mouseParallaxX * (idx + 1) * 0.8 * parallaxInfluence;
-                const mouseY = mouseParallaxY * (idx + 1) * 0.8 * parallaxInfluence;
-
-                // Scroll Animation Logic (Fly to Grid)
+                const mouseX = mouseParallaxX * (idx + 1) * 0.5 * parallaxInfluence;
+                const mouseY = mouseParallaxY * (idx + 1) * 0.5 * parallaxInfluence;
 
                 // Destination: Projects Section Grid
-                // ~1200px vertical throw (tuned down from 1450px)
-
-                const landingInitialY = 1220; // Re-calibrated for 1400 height
-                const gridGapY = 460;
+                const landingInitialY = 1250;
+                const gridGapY = 480;
                 const targetY = landingInitialY + (row * gridGapY);
-
-                // X Alignment - Perfected for 2x2 grid
-                const targetX = col === 0 ? -535 : 15;
-
-                // Scale Logic
+                const targetX = col === 0 ? -560 : 40;
                 const targetScale = 1.45;
 
                 let scrollTransformX = 0;
@@ -148,8 +140,7 @@ const HeroSection = () => {
                 let finalScale = 1;
 
                 if (scrollProgress > 0) {
-                  // Reach target at 90% scroll, then hold
-                  const animationProgress = Math.min(scrollProgress / 0.9, 1);
+                  const animationProgress = Math.min(scrollProgress / 0.85, 1);
                   const ease = animationProgress * (2 - animationProgress);
 
                   scrollTransformX = ease * targetX;
@@ -159,32 +150,28 @@ const HeroSection = () => {
                 }
 
                 const transform = `translate(${baseTranslateX[idx] + mouseX + scrollTransformX}px, ${baseTranslateY[idx] + mouseY + scrollTransformY}px) rotate(${baseRotations[idx] + scrollRotate}deg) scale(${finalScale})`;
-
-                // Handoff Opacity: Stay 100% until 97%, then disappear instantly at 99%
-                const cardOpacity = 1 - Math.min(Math.max((scrollProgress - 0.97) / 0.02, 0), 1);
+                const cardOpacity = 1 - Math.min(Math.max((scrollProgress - 0.96) / 0.03, 0), 1);
 
                 return (
                   <div
                     key={project.id}
-                    className="group absolute transition-transform duration-75 ease-linear will-change-transform hidden sm:block"
+                    className="group absolute transition-transform duration-100 ease-out will-change-transform"
                     style={{
                       transform,
                       opacity: cardOpacity,
-                      width: 'clamp(280px, 80vw, 380px)',
+                      width: '420px',
                       zIndex: 4 - idx,
-                      transformOrigin: 'center center'
+                      filter: `drop-shadow(0 20px 40px rgba(0,0,0,${0.1 + (idx * 0.05)}))`
                     }}
                   >
-                    {/* Simplified Frame - Match reference Image 1 */}
-                    <div className="relative aspect-[16/10] bg-foreground rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/10">
+                    <div className="relative aspect-[16/10] bg-white rounded-3xl overflow-hidden border border-gray-100">
                       <img
                         src={project.image}
                         alt="Project preview"
-                        className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         loading="eager"
                       />
-                      {/* Subtle overlay for depth */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </div>
                   </div>
                 );

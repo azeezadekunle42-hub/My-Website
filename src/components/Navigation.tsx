@@ -66,56 +66,50 @@ const Navigation = () => {
           <motion.div
             key="pill"
             layoutId="navigation-container"
-            className={`bg-white/10 backdrop-blur-2xl rounded-full border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] pointer-events-auto ${isCollapsed ? 'px-3 py-2' : 'px-4 py-2'
-              }`}
+            className={`bg-white/90 backdrop-blur-md rounded-full border border-gray-100 shadow-[0_2px_20px_rgba(0,0,0,0.04)] px-4 py-2 pointer-events-auto flex items-center justify-between gap-8 min-w-[340px] md:min-w-[600px] ${isCollapsed ? 'md:min-w-fit' : ''}`}
             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
           >
-            <div className="flex items-center justify-between gap-3 sm:gap-6">
-              <motion.div
-                layoutId="nav-header"
-                className="flex items-center gap-3"
+            <motion.div
+              layoutId="nav-header"
+              className="flex items-center gap-3 shrink-0"
+            >
+              <motion.img
+                layoutId="nav-avatar"
+                src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
+                alt="Rasheed Lekan"
+                className="w-8 h-8 rounded-full object-cover"
+              />
+              <motion.span
+                layoutId="nav-name"
+                className={`font-bold text-gray-900 transition-all duration-300 ${isCollapsed ? 'max-w-0 opacity-0 overflow-hidden' : 'max-w-[200px] opacity-100'}`}
               >
-                <motion.img
-                  layoutId="nav-avatar"
-                  src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
-                  alt="Smart Digital Idea"
-                  className="w-9 h-9 rounded-full object-cover"
-                />
-                <motion.span
-                  layoutId="nav-name"
-                  className={`font-semibold text-foreground overflow-hidden whitespace-nowrap ${isCollapsed ? 'max-w-[160px]' : 'max-w-[200px]'
-                    }`}
-                >
-                  Smart Digital Idea
-                </motion.span>
-              </motion.div>
+                Rasheed Lekan
+              </motion.span>
+            </motion.div>
 
-              {/* Desktop Navigation */}
-              <div
-                className={`hidden md:flex items-center gap-6 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${isCollapsed ? 'max-w-0 opacity-0' : 'max-w-[500px] opacity-100'
-                  }`}
-              >
-                {navLinks.map((link, index) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className={`text-foreground hover:text-muted-foreground transition-all font-medium text-sm whitespace-nowrap ${displayedLinks.includes(link.label) ? 'opacity-100' : 'opacity-0'
-                      }`}
-                    style={{
-                      transitionDelay: `${index * 50}ms`
-                    }}
-                  >
-                    {link.label}
-                  </a>
-                ))}
+            {/* Desktop Navigation - Centered */}
+            <div
+              className={`hidden md:flex items-center justify-center gap-8 flex-1 transition-all duration-700 ${isCollapsed ? 'max-w-0 opacity-0 overflow-hidden' : 'opacity-100'}`}
+            >
+              {navLinks.map((link) => (
                 <a
-                  href="#contact"
-                  className={`text-foreground font-medium text-sm px-4 py-1.5 rounded-full border border-border hover:bg-muted transition-all whitespace-nowrap ${displayedLinks.length === navLinks.length ? 'opacity-100' : 'opacity-0'
-                    }`}
+                  key={link.href}
+                  href={link.href}
+                  className="text-gray-500 hover:text-gray-900 transition-colors font-medium text-sm whitespace-nowrap"
                 >
-                  Contact
+                  {link.label}
                 </a>
-              </div>
+              ))}
+            </div>
+
+            {/* Contact Button & Menu Trigger */}
+            <div className="flex items-center gap-4 shrink-0">
+              <a
+                href="#contact"
+                className={`hidden md:block text-gray-900 font-bold text-sm px-5 py-2 rounded-full border border-gray-100 hover:bg-gray-50 transition-all whitespace-nowrap ${isCollapsed ? 'hidden' : ''}`}
+              >
+                Contact
+              </a>
 
               {/* Menu Trigger (Three Dots) - Visible on Mobile OR when Collapsed on Desktop */}
               <button
