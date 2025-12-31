@@ -41,16 +41,16 @@ const FloatingActions = () => {
 
     return (
         <>
-            {/* Subtle blur/fade gradient - ONLY shows on light sections, not footer */}
+            {/* Aggressive blur/fade gradient - Over-filled to 100px below screen to prevent ANY gap during mobile UI transitions */}
             {isVisible && !isOnDarkSection && (
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     className="fixed left-0 right-0 pointer-events-none z-40"
                     style={{
-                        height: 'max(100px, 12vh)',
-                        bottom: '-20px', // Over-fill to prevent gap on iOS Safari
-                        paddingBottom: 'calc(20px + env(safe-area-inset-bottom, 0px))',
+                        height: 'max(200px, 25vh)',
+                        bottom: '-100px', // Deep over-fill to cover browser bar jumps
+                        paddingBottom: 'calc(100px + env(safe-area-inset-bottom, 0px))',
                         backdropFilter: 'blur(16px)',
                         WebkitBackdropFilter: 'blur(16px)',
                         maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0) 100%)',
