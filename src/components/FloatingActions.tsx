@@ -48,13 +48,13 @@ const FloatingActions = () => {
                     animate={{ opacity: 1 }}
                     className="fixed left-0 right-0 pointer-events-none z-40"
                     style={{
-                        height: 'max(80px, 10vh)',
-                        bottom: 0,
-                        paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-                        backdropFilter: 'blur(12px)',
-                        WebkitBackdropFilter: 'blur(12px)',
-                        maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 100%)',
-                        WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0) 100%)'
+                        height: 'max(100px, 12vh)',
+                        bottom: '-20px', // Over-fill to prevent gap on iOS Safari
+                        paddingBottom: 'calc(20px + env(safe-area-inset-bottom, 0px))',
+                        backdropFilter: 'blur(16px)',
+                        WebkitBackdropFilter: 'blur(16px)',
+                        maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0) 100%)',
+                        WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0) 100%)'
                     }}
                 />
             )}
@@ -68,7 +68,7 @@ const FloatingActions = () => {
                         transition={{ duration: 0.3, ease: "easeOut" }}
                         className="fixed left-0 right-0 z-50 flex justify-center px-4"
                         style={{
-                            bottom: 'calc(24px + env(safe-area-inset-bottom, 0px))'
+                            bottom: 'max(20px, calc(16px + env(safe-area-inset-bottom, 0px)))'
                         }}
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
