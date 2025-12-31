@@ -86,7 +86,7 @@ const HeroSection = () => {
               <span className="text-sm font-medium text-foreground">Available for {availableDate}</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl mb-4 sm:mb-6 leading-[1.1] tracking-tight" style={{
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-6xl xl:text-7xl mb-4 sm:mb-6 leading-[1.1] tracking-tight" style={{
               fontFamily: 'system-ui, -apple-system, sans-serif'
             }}>
               <span className="text-muted-foreground font-normal">Design that</span>
