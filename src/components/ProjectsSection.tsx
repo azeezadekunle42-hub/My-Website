@@ -41,15 +41,15 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
   const [isHovering, setIsHovering] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // This section fades in after hero cards complete their animation
+  // Track when this card enters the viewport
   const { scrollYProgress } = useScroll({
     target: cardRef,
-    offset: ["start end", "start 0.6"]
+    offset: ["start end", "start 0.8"]
   });
 
-  // Cards fade in as the hero cards fade out
-  const cardOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0, 0, 1]);
-  const cardScale = useTransform(scrollYProgress, [0, 1], [0.95, 1]);
+  // Card reveals after hero animation completes
+  const cardOpacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const cardY = useTransform(scrollYProgress, [0, 1], [60, 0]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -64,7 +64,7 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
       ref={cardRef}
       style={{
         opacity: cardOpacity,
-        scale: cardScale
+        y: cardY
       }}
       className="group relative bg-secondary rounded-2xl overflow-hidden cursor-none"
       onMouseMove={handleMouseMove}
@@ -104,12 +104,17 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
 
         <div className="project-overlay opacity-0 group-hover:opacity-10 transition-opacity duration-500" />
 
-        {/* Category badge */}
-        <div className="absolute top-6 left-6">
+        {/* Category badge - hidden until card is visible */}
+        <motion.div 
+          className="absolute top-6 left-6"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 + index * 0.1 }}
+        >
           <span className="bg-foreground/90 backdrop-blur-sm text-background text-sm px-4 py-2 rounded-full font-medium">
             {project.category}
           </span>
-        </div>
+        </motion.div>
 
         {/* Title - revealed on hover with slide up */}
         <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-0 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
