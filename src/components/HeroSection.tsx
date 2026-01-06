@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 const projects = [{
   id: 1,
@@ -21,63 +22,69 @@ const getAvailableDate = () => {
   return `${month} '${day}`;
 };
 
+// Card initial positions (scattered pile)
+const baseRotations = [-12, 10, -6, 4];
+const baseTranslateX = [-80, 70, -30, 40];
+const baseTranslateY = [-40, -10, 30, 0];
+
 const HeroSection = () => {
   const [availableDate, setAvailableDate] = useState(getAvailableDate());
-  const [scrollY, setScrollY] = useState(0);
-  const [mousePosition, setMousePosition] = useState({
-    x: 0,
-    y: 0
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  // Use Framer Motion's useScroll for smooth scroll-linked animations
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"]
   });
 
+  // Smooth spring for scroll progress
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  // Hero content fade out
+  const heroOpacity = useTransform(smoothProgress, [0, 0.4], [1, 0]);
+  const heroBlur = useTransform(smoothProgress, [0, 0.4], [0, 8]);
+
+  // Card opacity - stay visible until 95%, then fade out for handoff
+  const cardOpacity = useTransform(smoothProgress, [0, 0.92, 0.98], [1, 1, 0]);
+
   useEffect(() => {
-    // Update date daily
-    const updateDate = () => {
-      setAvailableDate(getAvailableDate());
-    };
-
-    // Update immediately and then check daily
+    const updateDate = () => setAvailableDate(getAvailableDate());
     updateDate();
-    const dateInterval = setInterval(updateDate, 24 * 60 * 60 * 1000); // Check every 24 hours
+    const dateInterval = setInterval(updateDate, 24 * 60 * 60 * 1000);
 
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
     const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({
-        x: e.clientX,
-        y: e.clientY
-      });
+      setMousePosition({ x: e.clientX, y: e.clientY });
     };
-    window.addEventListener('scroll', handleScroll, {
-      passive: true
-    });
-    window.addEventListener('mousemove', handleMouseMove, {
-      passive: true
-    });
+    
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    
     return () => {
       clearInterval(dateInterval);
-      window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('mousemove', handleMouseMove);
     };
   }, []);
 
-  const heroHeight = 1400; // Snappier scroll duration for better alignment
-  const scrollProgress = Math.min(Math.max(scrollY / heroHeight, 0), 1);
-  const mouseParallaxX = (mousePosition.x - (typeof window !== 'undefined' ? window.innerWidth : 1000) / 2) * 0.015;
-  const mouseParallaxY = (mousePosition.y - (typeof window !== 'undefined' ? window.innerHeight : 800) / 2) * 0.015;
-
-  const heroOpacity = Math.max(1 - scrollProgress * 1.5, 0);
-  const heroBlur = scrollProgress * 8;
-
   return (
-    <section className="relative bg-background overflow-hidden z-20 pt-28 pb-12 sm:pt-36 sm:pb-24 md:pt-44 md:pb-32">
+    <section 
+      ref={sectionRef}
+      className="relative bg-background overflow-hidden z-20 pt-28 pb-12 sm:pt-36 sm:pb-24 md:pt-44 md:pb-32"
+      style={{ minHeight: '150vh' }} // Extended height for scroll animation
+    >
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-0">
           {/* Left Content */}
-          <div className="lg:w-[45%] relative z-10 transition-all duration-300 pt-8" style={{
-            opacity: heroOpacity,
-            filter: `blur(${heroBlur}px)`
-          }}>
+          <motion.div 
+            className="lg:w-[45%] relative z-10 pt-8"
+            style={{
+              opacity: heroOpacity,
+              filter: useTransform(heroBlur, (v) => `blur(${v}px)`)
+            }}
+          >
             <div className="inline-flex items-center gap-2 bg-gray-50 rounded-full px-4 py-2 mb-8 border border-gray-200 shadow-sm">
               <div className="relative w-2 h-2">
                 <div className="absolute inset-0 bg-success rounded-full animate-ping opacity-75" />
@@ -107,75 +114,67 @@ const HeroSection = () => {
               </div>
               <span className="font-bold text-sm whitespace-nowrap ml-3 tracking-tight">Book a call with me</span>
             </a>
-          </div>
+          </motion.div>
 
-          {/* Right - Stacked Device Cards - Hidden on mobile, shown on large screens */}
+          {/* Right - Animated Project Cards */}
           <div className="hidden lg:flex lg:w-[55%] relative items-center justify-center min-h-[550px]">
             <div className="relative w-full h-full flex items-center justify-center">
               {projects.map((project, idx) => {
-                // Determine row/col for grid target (2x2)
-                const row = Math.floor(idx / 2); // 0 or 1
-                const col = idx % 2; // 0 or 1
+                const row = Math.floor(idx / 2);
+                const col = idx % 2;
 
-                // Base State (Scatter Pile) - 优化正常屏幕下的重叠
-                const baseRotations = [-12, 10, -6, 4];
-                const baseTranslateX = [-80, 70, -30, 40];
-                const baseTranslateY = [-40, -10, 30, 0];
+                // Calculate mouse parallax (reduces as scroll progresses)
+                const windowWidth = typeof window !== 'undefined' ? window.innerWidth : 1000;
+                const windowHeight = typeof window !== 'undefined' ? window.innerHeight : 800;
+                const mouseParallaxX = (mousePosition.x - windowWidth / 2) * 0.015;
+                const mouseParallaxY = (mousePosition.y - windowHeight / 2) * 0.015;
+
+                // Target positions for the grid (matches ProjectsSection grid)
+                const targetY = 1220 + (row * 460);
+                const targetX = col === 0 ? -535 : 15;
+                const targetScale = 1.45;
                 const baseScale = 0.98 - (idx * 0.05);
 
-                const parallaxInfluence = Math.max(0, 1 - scrollProgress * 2);
-                const mouseX = mouseParallaxX * (idx + 1) * 0.8 * parallaxInfluence;
-                const mouseY = mouseParallaxY * (idx + 1) * 0.8 * parallaxInfluence;
+                // Create motion values for each card's transforms
+                const cardX = useTransform(
+                  smoothProgress,
+                  [0, 0.9],
+                  [baseTranslateX[idx], targetX]
+                );
+                const cardY = useTransform(
+                  smoothProgress,
+                  [0, 0.9],
+                  [baseTranslateY[idx], targetY]
+                );
+                const cardRotate = useTransform(
+                  smoothProgress,
+                  [0, 0.9],
+                  [baseRotations[idx], 0]
+                );
+                const cardScale = useTransform(
+                  smoothProgress,
+                  [0, 0.9],
+                  [baseScale, targetScale]
+                );
 
-                // Scroll Animation Logic (Fly to Grid)
-
-                // Destination: Projects Section Grid
-                // ~1200px vertical throw (tuned down from 1450px)
-
-                const landingInitialY = 1220; // Re-calibrated for 1400 height
-                const gridGapY = 460;
-                const targetY = landingInitialY + (row * gridGapY);
-
-                // X Alignment - Perfected for 2x2 grid
-                const targetX = col === 0 ? -535 : 15;
-
-                // Scale Logic
-                const targetScale = 1.45;
-
-                let scrollTransformX = 0;
-                let scrollTransformY = 0;
-                let scrollRotate = 0;
-                let finalScale = 1;
-
-                if (scrollProgress > 0) {
-                  // Reach target at 90% scroll, then hold
-                  const animationProgress = Math.min(scrollProgress / 0.9, 1);
-                  const ease = animationProgress * (2 - animationProgress);
-
-                  scrollTransformX = ease * targetX;
-                  scrollTransformY = ease * targetY;
-                  scrollRotate = ease * -baseRotations[idx];
-                  finalScale = baseScale + (ease * (targetScale - baseScale));
-                }
-
-                const transform = `translate(${baseTranslateX[idx] + mouseX + scrollTransformX}px, ${baseTranslateY[idx] + mouseY + scrollTransformY}px) rotate(${baseRotations[idx] + scrollRotate}deg) scale(${finalScale})`;
-
-                // Handoff Opacity: Stay 100% until 97%, then disappear instantly at 99%
-                const cardOpacity = 1 - Math.min(Math.max((scrollProgress - 0.97) / 0.02, 0), 1);
+                // Parallax influence decreases as we scroll
+                const parallaxInfluence = useTransform(smoothProgress, [0, 0.5], [1, 0]);
 
                 return (
-                  <div
+                  <motion.div
                     key={project.id}
-                    className="group absolute transition-transform duration-75 ease-linear will-change-transform hidden sm:block"
+                    className="group absolute will-change-transform hidden sm:block"
                     style={{
-                      transform,
+                      x: cardX,
+                      y: cardY,
+                      rotate: cardRotate,
+                      scale: cardScale,
                       opacity: cardOpacity,
                       width: 'clamp(280px, 80vw, 380px)',
                       zIndex: 4 - idx,
                       transformOrigin: 'center center'
                     }}
                   >
-                    {/* Simplified Frame - Match reference Image 1 */}
                     <div className="relative aspect-[16/10] bg-foreground rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/10">
                       <img
                         src={project.image}
@@ -183,10 +182,9 @@ const HeroSection = () => {
                         className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                         loading="eager"
                       />
-                      {/* Subtle overlay for depth */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
