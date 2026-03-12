@@ -43,6 +43,7 @@ const HeroSection = () => {
     <section
       ref={sectionRef}
       className="hero relative bg-background z-[1] pt-28 pb-12 sm:pt-36 sm:pb-24 md:pt-44 md:pb-32"
+      style={{ clipPath: 'inset(0 -200px 0 -200px)' }}
     >
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-16">
@@ -89,8 +90,8 @@ const HeroSection = () => {
             </a>
           </motion.div>
 
-          {/* Right Column - empty placeholder where project cards land */}
-          <div className="hidden projectPlaceholder lg:flex lg:w-[50%] xl:w-[52%] relative items-center justify-center min-h-[420px]" />
+          {/* Right Column - clip container for the hero card stack */}
+          <div className="hidden projectPlaceholder lg:flex lg:w-[50%] xl:w-[52%] relative items-center justify-center min-h-[420px] overflow-hidden" style={{ clipPath: 'inset(-200px -200px 0px -200px)' }} />
         </div>
       </div>
     </section>

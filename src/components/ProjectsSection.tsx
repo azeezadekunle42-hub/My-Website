@@ -36,35 +36,41 @@ const projects: Project[] = [
   }
 ];
 
-// Stronger stagger to match reference hero stack
+// Rotations to match reference hero stack
 const ROTATIONS = [
-  -4,  // Ecommerce (front, slight counter‑clockwise)
-  8,   // 3D / Motion (right/back)
-  -10, // Web App (left/back)
-  12   // Branding (farthest back)
+  -3,  // Ecommerce (front-left, slight tilt)
+  5,   // 3D / Motion (front-right, slight tilt)
+  -12, // Web App (back-left, more tilt)
+  14   // Branding (back-right, most tilt)
 ];
 
+// z-index in hero stack: higher = in front
+// Cards 0 & 1 are FRONT, cards 2 & 3 are BACK
+const HERO_Z_INDEX = [30, 20, 10, 5];
+
 const HERO_OFFSETS = [
-  // 0 - Ecommerce: front, slightly right / higher
-  { x: 12, y: -42 },
-  // 1 - 3D / Motion: right‑back, same vertical band
-  { x: 40, y: -40 },
-  // 2 - Web App: left‑back, aligned with band
-  { x: -32, y: -38 },
-  // 3 - Branding: highest‑back but very close
-  { x: 60, y: -44 }
+  // 0 - Ecommerce: front-left card — push it up to stay within hero
+  { x: -28, y: -80 },
+  // 1 - 3D / Motion: front-right card — push it up to stay within hero
+  { x: 28, y: -76 },
+  // 2 - Web App: back-left, peeks above/behind Ecommerce
+  { x: -55, y: -110 },
+  // 3 - Branding: back-right, peeks above/behind 3D card
+  { x: 72, y: -112 }
 ];
 
 const ProjectCard = ({
   project,
   index,
   initialRotation,
-  heroOffset
+  heroOffset,
+  heroZIndex
 }: {
   project: Project;
   index: number;
   initialRotation: number;
   heroOffset: { x: number; y: number };
+  heroZIndex: number;
 }) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
@@ -126,6 +132,9 @@ const ProjectCard = ({
   // Reveal details only once card has reached grid position
   const detailsOpacity = useTransform(travelProgress, [0, 0.25, 1], [1, 0, 0]);
 
+  // z-index: transitions from grid z (10) to hero z when in hero stack
+  const zIndexMotion = useTransform(travelProgress, [0, 1], [10, heroZIndex]);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setMousePos({
@@ -145,7 +154,7 @@ const ProjectCard = ({
           rotate,
           opacity,
           perspective: 1200,
-          zIndex: isHovering ? 50 : 10,
+          zIndex: isHovering ? 50 : heroZIndex,
           position: 'absolute',
           top: 0,
           left: 0,
@@ -189,23 +198,23 @@ const ProjectCard = ({
 
           <div className="project-overlay opacity-0 group-hover:opacity-10 transition-opacity duration-500" />
 
-          <div
+          <motion.div
             className="absolute top-6 left-6"
             style={{ opacity: detailsOpacity }}
           >
             <span className="bg-foreground/90 backdrop-blur-sm text-background text-sm px-4 py-2 rounded-full font-medium">
               {project.category}
             </span>
-          </div>
+          </motion.div>
 
-          <div
+          <motion.div
             className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-0 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0"
             style={{ opacity: detailsOpacity }}
           >
             <h3 className="text-card text-xl sm:text-2xl md:text-3xl font-bold">
               {project.title}
             </h3>
-          </div>
+          </motion.div>
         </div>
       </motion.div>
     </div>
@@ -242,6 +251,7 @@ const ProjectsSection = () => {
               index={index}
               initialRotation={ROTATIONS[index % ROTATIONS.length]}
               heroOffset={HERO_OFFSETS[index % HERO_OFFSETS.length]}
+              heroZIndex={HERO_Z_INDEX[index % HERO_Z_INDEX.length]}
             />
           ))}
         </div>
