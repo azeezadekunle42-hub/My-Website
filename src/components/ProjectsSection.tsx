@@ -1,6 +1,6 @@
+import { useState, useRef, useEffect, useLayoutEffect } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
-import { useState, useRef } from 'react';
 
 interface Project {
   id: number;
@@ -36,92 +36,179 @@ const projects: Project[] = [
   }
 ];
 
-const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
+// Stronger stagger to match reference hero stack
+const ROTATIONS = [
+  -4,  // Ecommerce (front, slight counter‑clockwise)
+  8,   // 3D / Motion (right/back)
+  -10, // Web App (left/back)
+  12   // Branding (farthest back)
+];
+
+const HERO_OFFSETS = [
+  // 0 - Ecommerce: front, slightly right / higher
+  { x: 12, y: -42 },
+  // 1 - 3D / Motion: right‑back, same vertical band
+  { x: 40, y: -40 },
+  // 2 - Web App: left‑back, aligned with band
+  { x: -32, y: -38 },
+  // 3 - Branding: highest‑back but very close
+  { x: 60, y: -44 }
+];
+
+const ProjectCard = ({
+  project,
+  index,
+  initialRotation,
+  heroOffset
+}: {
+  project: Project;
+  index: number;
+  initialRotation: number;
+  heroOffset: { x: number; y: number };
+}) => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
   const cardRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Track when this card enters the viewport
-  const { scrollYProgress } = useScroll({
-    target: cardRef,
-    offset: ["start end", "start 0.8"]
+  const { scrollYProgress: globalScroll } = useScroll({
+    target: containerRef,
+    offset: ['-200% end', 'start end']
   });
 
-  // Card reveals after hero animation completes
-  const cardOpacity = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const cardY = useTransform(scrollYProgress, [0, 1], [60, 0]);
+  useLayoutEffect(() => {
+    // Compute hero offset once after layout is ready so
+    // cards don't "jump" when images/fonts finish loading.
+    const calculateOffset = () => {
+      const placeholder = document.querySelector('.projectPlaceholder');
+      const container = containerRef.current;
+
+      if (!placeholder || !container) return;
+
+      const pRect = placeholder.getBoundingClientRect();
+      const cRect = container.getBoundingClientRect();
+
+      const homeX = cRect.left + cRect.width / 2;
+      const homeY = cRect.top + cRect.height / 2;
+
+      const placeholderX = pRect.left + pRect.width / 2;
+      const placeholderY = pRect.top + pRect.height / 2;
+
+      setOffset({
+        x: placeholderX - homeX + heroOffset.x,
+        y: placeholderY - homeY + heroOffset.y
+      });
+    };
+
+    // Use rAF so we read positions after initial paint.
+    const frame = requestAnimationFrame(calculateOffset);
+
+    return () => cancelAnimationFrame(frame);
+  }, [heroOffset]);
+
+  // Softer spring + eased mapping for smoother motion
+  const cardTravelProgress = useSpring(globalScroll, {
+    stiffness: 55,
+    damping: 26,
+    mass: 0.9,
+    restDelta: 0.001
+  });
+
+  // Start fully in the hero stack (1) and travel back to the grid (0)
+  const travelProgress = useTransform(cardTravelProgress, [0, 1], [1, 0]);
+
+  const translateX = useTransform(travelProgress, (p) => p * offset.x);
+  const translateY = useTransform(travelProgress, (p) => p * offset.y);
+  const scale = useTransform(travelProgress, [0, 1], [1, 0.78]);
+  const rotate = useTransform(travelProgress, [0, 1], [0, initialRotation]);
+  const opacity = useTransform(travelProgress, [0, 1], [1, 0.9]);
+  // Reveal details only once card has reached grid position
+  const detailsOpacity = useTransform(travelProgress, [0, 0.25, 1], [1, 0, 0]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     setMousePos({
       x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
+      y: e.clientY - rect.top
     });
   };
 
   return (
-    <motion.div
-      ref={cardRef}
-      style={{
-        opacity: cardOpacity,
-        y: cardY
-      }}
-      className="group relative bg-secondary rounded-2xl overflow-hidden cursor-none"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
-    >
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-foreground">
-        <img
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-          loading="lazy"
-        />
+    <div ref={containerRef} className="relative aspect-[16/10]">
+      <motion.div
+        ref={cardRef}
+        style={{
+          x: translateX,
+          y: translateY,
+          scale,
+          rotate,
+          opacity,
+          perspective: 1200,
+          zIndex: isHovering ? 50 : 10,
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%'
+        }}
+        className="group project-container bg-secondary rounded-2xl overflow-hidden cursor-none"
+        onMouseMove={handleMouseMove}
+        onMouseEnter={() => setIsHovering(true)}
+        onMouseLeave={() => setIsHovering(false)}
+      >
+        <div className="relative w-full h-full overflow-hidden rounded-2xl border border-white/10 shadow-2xl bg-foreground">
+          <img
+            src={project.image}
+            alt={project.title}
+            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            loading="lazy"
+          />
 
-        {/* Floating Mouse-Following Button */}
-        <AnimatePresence>
-          {isHovering && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.8 }}
-              className="fixed pointer-events-none z-50 flex items-center justify-center"
-              style={{
-                left: mousePos.x,
-                top: mousePos.y,
-                position: 'absolute',
-                transform: 'translate(-50%, -50%)',
-              }}
-            >
-              <div className="bg-black/80 backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-white font-medium text-sm whitespace-nowrap">
-                <ArrowUpRight size={14} strokeWidth={2.5} />
-                <span>View Project</span>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+          <AnimatePresence>
+            {isHovering && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                className="fixed pointer-events-none z-50 flex items-center justify-center"
+                style={{
+                  left: mousePos.x,
+                  top: mousePos.y,
+                  position: 'absolute',
+                  transform: 'translate(-50%, -50%)'
+                }}
+              >
+                <div className="bg-black/80 backdrop-blur-md px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-white font-medium text-sm whitespace-nowrap">
+                  <ArrowUpRight size={14} strokeWidth={2.5} />
+                  <span>View Project</span>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-        <div className="project-overlay opacity-0 group-hover:opacity-10 transition-opacity duration-500" />
+          <div className="project-overlay opacity-0 group-hover:opacity-10 transition-opacity duration-500" />
 
-        {/* Category badge - hidden until card is visible */}
-        <motion.div 
-          className="absolute top-6 left-6"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 + index * 0.1 }}
-        >
-          <span className="bg-foreground/90 backdrop-blur-sm text-background text-sm px-4 py-2 rounded-full font-medium">
-            {project.category}
-          </span>
-        </motion.div>
+          <div
+            className="absolute top-6 left-6"
+            style={{ opacity: detailsOpacity }}
+          >
+            <span className="bg-foreground/90 backdrop-blur-sm text-background text-sm px-4 py-2 rounded-full font-medium">
+              {project.category}
+            </span>
+          </div>
 
-        {/* Title - revealed on hover with slide up */}
-        <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-0 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
-          <h3 className="text-card text-xl sm:text-2xl md:text-3xl font-bold">{project.title}</h3>
+          <div
+            className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 sm:gap-0 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0"
+            style={{ opacity: detailsOpacity }}
+          >
+            <h3 className="text-card text-xl sm:text-2xl md:text-3xl font-bold">
+              {project.title}
+            </h3>
+          </div>
         </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </div>
   );
 };
 
@@ -129,13 +216,13 @@ const ProjectsSection = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
   return (
-    <section 
+    <section
       ref={sectionRef}
-      id="work" 
+      id="work"
       className="relative bg-card py-16 sm:py-20 md:py-24 lg:py-28 z-10"
     >
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
-        <motion.div 
+        <motion.div
           className="mb-8 sm:mb-12 md:mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -149,11 +236,17 @@ const ProjectsSection = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
           {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={index}
+              initialRotation={ROTATIONS[index % ROTATIONS.length]}
+              heroOffset={HERO_OFFSETS[index % HERO_OFFSETS.length]}
+            />
           ))}
         </div>
 
-        <motion.div 
+        <motion.div
           className="text-center mt-16"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -162,7 +255,10 @@ const ProjectsSection = () => {
         >
           <button className="group inline-flex items-center gap-2 text-lg font-semibold text-foreground hover:text-muted-foreground hover:gap-4 transition-all">
             <span>View all my projects</span>
-            <ArrowUpRight size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+            <ArrowUpRight
+              size={20}
+              className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+            />
           </button>
         </motion.div>
       </div>
@@ -171,3 +267,4 @@ const ProjectsSection = () => {
 };
 
 export default ProjectsSection;
+
