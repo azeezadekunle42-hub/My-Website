@@ -26,8 +26,8 @@ const ServicesSection = () => {
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
   return (
-    <section id="services" className="relative w-full py-24 sm:py-32 md:py-40 bg-white border-t border-[#dedede] z-10 overflow-hidden">
-      <div className="max-w-[1080px] mx-auto px-10 md:px-11 flex flex-col md:flex-row items-start gap-16 md:gap-24 relative">
+    <section id="services" className="relative w-full py-16 md:py-24 bg-white border-t border-[#dedede] z-10 overflow-hidden">
+      <div className="max-w-[1080px] mx-auto px-4 sm:px-12 md:px-11 flex flex-col md:flex-row items-start gap-16 md:gap-24 relative">
         
         {/* Left Column: Heading & Techstack */}
         <div className="flex-1 lg:flex-[1.5] flex flex-col gap-16 mt-24">
@@ -38,7 +38,7 @@ const ServicesSection = () => {
             transition={{ duration: 0.4 }}
             style={{ willChange: "transform, opacity" }}
           >
-            <h2 className="text-[44px] sm:text-[54px] md:text-[64px] font-medium leading-[0.98] tracking-[-0.03em] flex flex-col">
+            <h2 className="text-[clamp(1.75rem,8.5vw,4rem)] sm:text-[54px] md:text-[64px] font-medium leading-[0.98] tracking-[-0.03em] flex flex-col">
               <span className="text-[#828282]">Services</span>
               <span className="text-black">that supercharge your business.</span>
             </h2>

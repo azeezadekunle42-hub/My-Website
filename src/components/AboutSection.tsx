@@ -44,7 +44,7 @@ const AboutSection = () => {
         </svg>
       </div>
 
-      <div className="mx-auto relative z-10 w-full px-8 sm:px-12 md:px-16 lg:px-20">
+      <div className="mx-auto relative z-10 w-full px-4 sm:px-12 md:px-16 lg:px-20">
         {/* Heading */}
         <m.div
           initial={{ opacity: 0, y: 20 }}
@@ -54,7 +54,7 @@ const AboutSection = () => {
           className="mb-8 sm:mb-12 md:mb-16"
           style={{ willChange: "transform, opacity" }}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium" style={{
+          <h2 className="text-[clamp(1.5rem,7.8vw,3.75rem)] sm:text-4xl md:text-5xl lg:text-6xl font-medium" style={{
             fontFamily: 'system-ui, -apple-system, sans-serif',
             lineHeight: '1.1',
             letterSpacing: '-0.02em'

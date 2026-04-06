@@ -45,7 +45,7 @@ const FAQSection = () => {
         </svg>
       </div>
 
-      <div className="mx-auto relative z-10 w-full px-8 sm:px-12 md:px-16 lg:px-20">
+      <div className="mx-auto relative z-10 w-full px-4 sm:px-12 md:px-16 lg:px-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-start">
           {/* Left Column - FAQ Accordion */}
           <div>

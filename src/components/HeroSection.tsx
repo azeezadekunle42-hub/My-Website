@@ -45,7 +45,7 @@ const HeroSection = () => {
       className="hero relative bg-background z-[1] pt-36 pb-12 sm:pt-24 sm:pb-24 md:pt-32 md:pb-32"
       style={{ clipPath: 'inset(0 -200px 0 -200px)' }}
     >
-      <div className="w-full px-5 sm:px-12 md:px-16 lg:px-20">
+      <div className="w-full px-4 sm:px-12 md:px-16 lg:px-20">
         <div className="flex flex-col items-center justify-center gap-10 text-center">
           {/* Center Content */}
           <m.div
@@ -66,7 +66,7 @@ const HeroSection = () => {
             </div>
 
             <h1
-              className="text-[28px] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.3] mb-4 sm:mb-6 tracking-[-0.04em] text-[#111111] font-bold lg:max-w-[1000px]"
+              className="text-[clamp(1rem,6.2vw,1.75rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.3] mb-4 sm:mb-6 tracking-[-0.04em] text-[#111111] font-bold lg:max-w-[1000px]"
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif"
               }}

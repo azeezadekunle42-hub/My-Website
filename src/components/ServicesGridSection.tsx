@@ -48,7 +48,7 @@ const ServicesGridSection = () => {
           <m.div
             style={{ willChange: "transform, opacity" }}
           >
-            <h2 className="text-[28px] sm:text-[54px] md:text-[68px] font-bold leading-[1.3] tracking-[-0.04em] text-black">
+            <h2 className="text-[clamp(1.2rem,6.6vw,1.75rem)] sm:text-[54px] md:text-[68px] font-bold leading-[1.3] tracking-[-0.04em] text-black">
               Services Built to Drive<br />
               <span className="text-gray-400">Leads, Sales, and Growth</span>
             </h2>

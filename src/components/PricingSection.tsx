@@ -145,10 +145,10 @@ const PricingSection = () => {
 
     return (
         <section id="pricing" className="bg-card py-16 md:py-24">
-            <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20 max-w-[1600px] mx-auto">
+            <div className="w-full px-4 sm:px-12 md:px-16 lg:px-20 max-w-[1600px] mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12">
-                    <h2 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-foreground mb-4">
+                    <h2 className="text-[clamp(1.8rem,8.5vw,3.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight text-foreground mb-4">
                         My Pricing Plan
                     </h2>
                     <p className="text-muted-foreground text-lg">

@@ -23,7 +23,7 @@ const FooterCTASection = () => {
   return (
     <footer className="relative bg-black text-white w-full overflow-hidden">
       {/* Inner Alignment Container */}
-      <div className="mx-auto w-[96%] sm:w-[94%] md:w-[92%] lg:w-[88%] max-w-[1600px] border-l border-r border-white/5 relative z-10 px-6 sm:px-10 md:px-12 lg:px-16">
+      <div className="mx-auto w-[96%] sm:w-[94%] md:w-[92%] lg:w-[88%] max-w-[1600px] border-l border-r border-white/5 relative z-10 px-4 sm:px-10 md:px-12 lg:px-16">
 
         {/* Main CTA Section */}
         <div className="pt-16 md:pt-24">
