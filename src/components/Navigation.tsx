@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -63,43 +63,47 @@ const Navigation = () => {
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full flex justify-center px-4 md:px-0 pointer-events-none">
       <AnimatePresence mode="wait">
         {!isMenuOpen ? (
-          <motion.div
+          <m.div
             key="pill"
             layoutId="navigation-container"
-            className={`bg-white/10 backdrop-blur-2xl rounded-full border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.2)] pointer-events-auto ${isCollapsed ? 'px-3 py-2' : 'px-4 py-2'
+            className={`bg-white/50 backdrop-blur-[5px] rounded-[32px] border border-[#D9D9D9] shadow-sm pointer-events-auto ${isCollapsed ? 'px-3 py-2' : 'px-3 py-3'
               }`}
             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+            style={{ willChange: "transform, backdrop-filter" }}
           >
-            <div className="flex items-center justify-between gap-3 sm:gap-6">
-              <motion.div
+            <div className={`flex items-center gap-4 sm:gap-8 px-1 ${isCollapsed ? 'justify-start' : 'justify-between'
+              }`}>
+              <m.div
                 layoutId="nav-header"
-                className="flex items-center gap-3"
+                className="flex items-center gap-3 flex-shrink-0"
               >
-                <motion.img
-                  layoutId="nav-avatar"
-                  src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
-                  alt="Smart Digital Idea"
-                  className="w-9 h-9 rounded-full object-cover"
-                />
-                <motion.span
+                <div className="w-8 h-8 rounded-full overflow-hidden border border-black/5 shadow-inner flex-shrink-0 aspect-square relative">
+                  <m.img
+                    layoutId="nav-avatar"
+                    src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
+                    alt="Smart Digital Idea"
+                    className="absolute inset-0 w-full h-full object-cover rounded-full"
+                    style={{ translateZ: 0 }}
+                  />
+                </div>
+                <m.span
                   layoutId="nav-name"
-                  className={`font-semibold text-foreground overflow-hidden whitespace-nowrap ${isCollapsed ? 'max-w-[160px]' : 'max-w-[200px]'
-                    }`}
+                  className="font-semibold text-black overflow-hidden whitespace-nowrap text-[14px] tracking-tight max-w-[200px] opacity-100 ml-1"
                 >
                   Smart Digital Idea
-                </motion.span>
-              </motion.div>
+                </m.span>
+              </m.div>
 
               {/* Desktop Navigation */}
               <div
-                className={`hidden md:flex items-center gap-6 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${isCollapsed ? 'max-w-0 opacity-0' : 'max-w-[500px] opacity-100'
+                className={`hidden md:flex items-center gap-8 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${isCollapsed ? 'max-w-0 opacity-0' : 'max-w-[600px] opacity-100'
                   }`}
               >
                 {navLinks.map((link, index) => (
                   <a
                     key={link.href}
                     href={link.href}
-                    className={`text-foreground hover:text-muted-foreground transition-all font-medium text-sm whitespace-nowrap ${displayedLinks.includes(link.label) ? 'opacity-100' : 'opacity-0'
+                    className={`text-black hover:text-[#6b7280] transition-colors font-semibold text-[14px] whitespace-nowrap ${displayedLinks.includes(link.label) ? 'opacity-100' : 'opacity-0'
                       }`}
                     style={{
                       transitionDelay: `${index * 50}ms`
@@ -110,7 +114,7 @@ const Navigation = () => {
                 ))}
                 <a
                   href="#contact"
-                  className={`text-foreground font-medium text-sm px-4 py-1.5 rounded-full border border-border hover:bg-muted transition-all whitespace-nowrap ${displayedLinks.length === navLinks.length ? 'opacity-100' : 'opacity-0'
+                  className={`text-black font-semibold text-[14px] px-4 py-1.5 rounded-full border border-[#D9D9D9] bg-[#FAFAFA] hover:bg-muted transition-all shadow-sm whitespace-nowrap ${displayedLinks.length === navLinks.length ? 'opacity-100' : 'opacity-0'
                     }`}
                 >
                   Contact
@@ -126,49 +130,47 @@ const Navigation = () => {
                     setIsMenuOpen(true);
                   }
                 }}
-                className={`p-2 text-foreground hover:text-muted-foreground transition-all ${isCollapsed ? 'flex' : 'md:hidden'
+                className={`p-2 transition-all ${isCollapsed ? 'flex' : 'md:hidden'
                   }`}
                 aria-label="Open menu"
               >
-                <div className="flex items-center gap-1.5">
-                  <div className="w-1.5 h-1.5 rounded-full bg-foreground animate-rope-dot-1" />
-                  <div className="w-1.5 h-1.5 rounded-full bg-foreground animate-rope-dot-2" />
-                  <div className="w-1.5 h-1.5 rounded-full bg-foreground animate-rope-dot-3" />
+                <div className="flex items-center gap-1">
+                  <div className="w-[6px] h-[6px] rounded-full bg-[#828282] animate-rope-dot-1" />
+                  <div className="w-[6px] h-[6px] rounded-full bg-[#393939] animate-rope-dot-2" />
+                  <div className="w-[6px] h-[6px] rounded-full bg-[#828282] animate-rope-dot-3" />
                 </div>
               </button>
             </div>
-          </motion.div>
+          </m.div>
         ) : (
           /* Open Menu State */
           <>
-            {/* Backdrop for closing */}
-
-
-            <motion.div
+            <m.div
               key="menu"
               layoutId="navigation-container"
               className="relative w-full max-w-[340px] bg-white/70 backdrop-blur-3xl rounded-[32px] p-6 shadow-2xl border border-white/50 pointer-events-auto z-10"
               transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
+              style={{ willChange: "transform, backdrop-filter, opacity" }}
             >
               {/* Header */}
               <div className="flex items-center justify-between mb-8">
-                <motion.div
+                <m.div
                   layoutId="nav-header"
                   className="flex items-center gap-3"
                 >
-                  <motion.img
+                  <m.img
                     layoutId="nav-avatar"
                     src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
                     alt="Smart Digital Idea"
                     className="w-10 h-10 rounded-full object-cover"
                   />
-                  <motion.span
+                  <m.span
                     layoutId="nav-name"
                     className="font-bold text-lg text-foreground"
                   >
                     Smart Digital Idea
-                  </motion.span>
-                </motion.div>
+                  </m.span>
+                </m.div>
                 <button
                   onClick={() => setIsMenuOpen(false)}
                   className="p-2 rounded-full hover:bg-black/5 transition-colors"
@@ -182,12 +184,13 @@ const Navigation = () => {
               </div>
 
               {/* Links */}
-              <motion.nav
+              <m.nav
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ delay: 0.1, duration: 0.2 }}
                 className="flex flex-col gap-2"
+                style={{ willChange: "transform, opacity" }}
               >
                 {navLinks.map((link) => (
                   <a
@@ -199,15 +202,16 @@ const Navigation = () => {
                     {link.label}
                   </a>
                 ))}
-              </motion.nav>
+              </m.nav>
 
               {/* Footer / CTA */}
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ delay: 0.2, duration: 0.2 }}
                 className="mt-8 pt-6 border-t border-black/5"
+                style={{ willChange: "transform, opacity" }}
               >
                 <a
                   href="#contact"
@@ -216,8 +220,8 @@ const Navigation = () => {
                 >
                   Contact
                 </a>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           </>
         )}
       </AnimatePresence>
@@ -258,3 +262,4 @@ const Navigation = () => {
 };
 
 export default Navigation;
+

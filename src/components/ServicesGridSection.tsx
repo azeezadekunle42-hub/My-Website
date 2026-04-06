@@ -1,0 +1,94 @@
+import { m } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
+
+const Card = ({ title, img, tag }: { title: string; img: string; tag: string }) => {
+  return (
+    <m.div
+      className="group relative h-[380px] sm:h-[420px] md:h-[480px] lg:h-[500px] w-full rounded-[30px] overflow-hidden border border-black/5 shadow-sm"
+      style={{ willChange: "transform, opacity" }}
+    >
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0 bg-black">
+        <img 
+          src={img} 
+          alt={title} 
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-85 group-hover:opacity-65"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/20 to-transparent" />
+      </div>
+
+      {/* Floating Tag */}
+      <div className="absolute top-6 right-6 z-20">
+        <div className="bg-white/60 backdrop-blur-md border border-black/5 rounded-full px-3 py-1.5 flex items-center gap-2 shadow-sm">
+          <div className="w-1.5 h-1.5 rounded-full bg-[#FF6B36] shadow-[0_0_8px_rgba(255,107,54,0.4)]" />
+          <span className="text-[10px] uppercase tracking-widest font-bold text-black/80">{tag}</span>
+        </div>
+      </div>
+
+      {/* Title Overlay */}
+      <div className="absolute bottom-6 left-6 right-6 z-20">
+        <div className="bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl p-5 flex items-center justify-between group-hover:bg-black/90 transition-colors duration-300 shadow-2xl">
+          <h4 className="text-[20px] sm:text-[22px] font-semibold text-white tracking-tight">{title}</h4>
+        </div>
+      </div>
+    </m.div>
+  );
+};
+
+const ServicesGridSection = () => {
+  return (
+    <section className="relative w-full py-24 sm:py-32 md:py-40 bg-white overflow-hidden">
+      {/* Background Ambient Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[40%] bg-[#FF6B36]/5 blur-[120px] rounded-full pointer-events-none" />
+
+      <div className="max-w-[1200px] mx-auto px-8 sm:px-12 md:px-16 flex flex-col items-center text-center">
+        {/* Header Content */}
+        <div className="max-w-4xl flex flex-col items-center gap-8 mb-20 sm:mb-24">
+          {/* Heading */}
+          <m.div
+            style={{ willChange: "transform, opacity" }}
+          >
+            <h2 className="text-[42px] sm:text-[54px] md:text-[68px] font-medium leading-[0.95] tracking-[-0.04em] text-black">
+              Services Built to Drive <br />
+              <span className="text-gray-400">Leads, Sales, and Growth</span>
+            </h2>
+          </m.div>
+
+          {/* Description */}
+          <m.p
+            className="text-[16px] sm:text-[18px] text-gray-500 max-w-none font-medium tracking-tight whitespace-nowrap"
+          >
+            The same systems that run our business are the ones we implement for clients.
+          </m.p>
+        </div>
+
+        {/* Services Grid */}
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
+            <Card 
+              title="Website Development" 
+              img="https://framerusercontent.com/images/mr3a2qqE3yy096tdU5Q6zeZibYs.jpg?width=1688&height=2250" 
+              tag="Direct Response"
+            />
+            <Card 
+              title="Paid Ads" 
+              img="https://framerusercontent.com/images/kQEjOTleRdH9GT0pXUtuNQQlTk.png?width=1600&height=1280" 
+              tag="Scalability"
+            />
+            <Card 
+              title="SEO / Ranking" 
+              img="https://framerusercontent.com/images/6ebpp5jdcJxdwr4SFzyxsQidc4.jpg?width=1536&height=1024" 
+              tag="Search Authority"
+            />
+            <Card 
+              title="Custom Dashboards" 
+              img="https://framerusercontent.com/images/ZsAkA1grrcadmlSqRy56lBVslLo.png?width=1919&height=999" 
+              tag="Advanced Tech"
+            />
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
+export default ServicesGridSection;

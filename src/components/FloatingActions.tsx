@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence } from 'framer-motion';
 
 const FloatingActions = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -40,118 +40,118 @@ const FloatingActions = () => {
     if (!isMounted) return null;
 
     return (
-        <>
-            {/* Aggressive blur/fade gradient - Over-filled to 100px below screen to prevent ANY gap during mobile UI transitions */}
-            {isVisible && !isOnDarkSection && (
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="fixed left-0 right-0 pointer-events-none z-40"
+        <AnimatePresence>
+            {isVisible && (
+                <m.div
+                    initial={{ y: 50, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: 50, opacity: 0 }}
+                    transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
+                    className="fixed left-0 right-0 z-50 flex justify-center px-4"
                     style={{
-                        height: 'max(200px, 25vh)',
-                        bottom: '-100px', // Deep over-fill to cover browser bar jumps
-                        paddingBottom: 'calc(100px + env(safe-area-inset-bottom, 0px))',
-                        backdropFilter: 'blur(16px)',
-                        WebkitBackdropFilter: 'blur(16px)',
-                        maskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0) 100%)',
-                        WebkitMaskImage: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.8) 40%, rgba(0,0,0,0) 100%)'
+                        bottom: 'max(24px, calc(20px + env(safe-area-inset-bottom, 0px)))',
+                        willChange: "transform, opacity"
                     }}
-                />
-            )}
-
-            <AnimatePresence>
-                {isVisible && (
-                    <motion.div
-                        initial={{ y: 50, opacity: 0 }}
-                        animate={{ y: 0, opacity: 1 }}
-                        exit={{ y: 50, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: "easeOut" }}
-                        className="fixed left-0 right-0 z-50 flex justify-center px-4"
-                        style={{
-                            bottom: 'max(20px, calc(16px + env(safe-area-inset-bottom, 0px)))'
-                        }}
+                >
+                    {/* Framer-style pill container */}
+                    <div 
+                        className="flex items-center gap-3 p-3 rounded-[48px] border border-[#dedede] bg-white/50 backdrop-blur-[5px] shadow-sm transform-gpu"
                         onMouseEnter={() => setIsHovered(true)}
                         onMouseLeave={() => setIsHovered(false)}
                     >
-                        {/* Glassmorphism pill with black buttons */}
-                        <motion.div
-                            layout
-                            className={`flex items-center gap-1.5 sm:gap-2 p-1 sm:p-1.5 rounded-full transition-colors duration-300 ${isHovered
-                                ? 'bg-white/50 backdrop-blur-xl'
-                                : 'bg-white/40 backdrop-blur-lg'
-                                }`}
-                            style={{
-                                boxShadow: "0 4px 24px rgba(0, 0, 0, 0.1)",
-                                border: '1px solid rgba(255,255,255,0.5)'
-                            }}
-                        >
-                            {/* Email Button - Black */}
-                            <motion.a
+                        <div className="flex items-center gap-2">
+                            {/* Contact Button */}
+                            <m.a
                                 href="mailto:contact@smartdigitalidea.com"
-                                layout
-                                className="flex items-center justify-center bg-black text-white rounded-full transition-all"
+                                className="relative flex items-center justify-center gap-2 overflow-hidden bg-black rounded-full transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
                                 style={{
-                                    width: isHovered ? 'auto' : '36px',
-                                    height: '36px',
-                                    paddingLeft: isHovered ? '14px' : '0',
-                                    paddingRight: isHovered ? '14px' : '0',
-                                    gap: isHovered ? '6px' : '0',
-                                    boxShadow: "0 2px 8px rgba(0,0,0,0.25)"
+                                    height: '48px',
+                                    minWidth: isHovered ? 'auto' : '48px',
+                                    paddingLeft: isHovered ? '16px' : '0',
+                                    paddingRight: isHovered ? '20px' : '0',
+                                    willChange: "width, padding, box-shadow",
+                                    boxShadow: `
+                                        inset 0px 2px 4px 0px rgba(255, 255, 255, 0.4),
+                                        0px 0.74px 0.74px -0.75px rgba(0, 0, 0, 0.33),
+                                        0px 2.01px 2.01px -1.5px rgba(0, 0, 0, 0.32),
+                                        0px 4.43px 4.43px -2.25px rgba(0, 0, 0, 0.3),
+                                        0px 9.83px 9.83px -3px rgba(0, 0, 0, 0.25),
+                                        0px 25px 25px -3.75px rgba(0, 0, 0, 0.11),
+                                        0px 0px 0px 1px rgb(130, 130, 130)
+                                    `
                                 }}
                             >
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                                </svg>
-                                {isHovered && (
-                                    <motion.span
-                                        initial={{ opacity: 0, width: 0 }}
-                                        animate={{ opacity: 1, width: 'auto' }}
-                                        className="whitespace-nowrap font-semibold text-xs sm:text-sm"
-                                    >
-                                        Contact
-                                    </motion.span>
-                                )}
-                            </motion.a>
+                                <div className="w-6 h-6 flex flex-shrink-0 items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="white" className="w-full h-full">
+                                        <g>
+                                            <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z" />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <m.span
+                                    initial={false}
+                                    animate={{ 
+                                        width: isHovered ? 'auto' : 0,
+                                        opacity: isHovered ? 1 : 0,
+                                        display: isHovered ? 'inline' : 'none'
+                                    }}
+                                    className="text-white text-[14px] font-semibold whitespace-nowrap overflow-hidden"
+                                >
+                                    Contact
+                                </m.span>
+                            </m.a>
 
-                            {/* Calendar Button - Black */}
-                            <motion.a
+                            {/* Book a Call Button */}
+                            <m.a
                                 href="https://cal.com/smartdigitalidea/call"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                layout
-                                className="flex items-center justify-center bg-black text-white rounded-full transition-all"
+                                className="relative flex items-center justify-center gap-2 overflow-hidden bg-black rounded-full transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
                                 style={{
-                                    width: isHovered ? 'auto' : '36px',
-                                    height: '36px',
-                                    paddingLeft: isHovered ? '14px' : '0',
-                                    paddingRight: isHovered ? '14px' : '0',
-                                    gap: isHovered ? '6px' : '0',
-                                    boxShadow: "0 2px 8px rgba(0,0,0,0.25)"
+                                    height: '48px',
+                                    minWidth: isHovered ? 'auto' : '48px',
+                                    paddingLeft: isHovered ? '16px' : '0',
+                                    paddingRight: isHovered ? '20px' : '0',
+                                    willChange: "width, padding, box-shadow",
+                                    boxShadow: `
+                                        inset 0px 2px 4px 0px rgba(255, 255, 255, 0.4),
+                                        0px 0.74px 0.74px -0.75px rgba(0, 0, 0, 0.33),
+                                        0px 2.01px 2.01px -1.5px rgba(0, 0, 0, 0.32),
+                                        0px 4.43px 4.43px -2.25px rgba(0, 0, 0, 0.3),
+                                        0px 9.83px 9.83px -3px rgba(0, 0, 0, 0.25),
+                                        0px 25px 25px -3.75px rgba(0, 0, 0, 0.11),
+                                        0px 0px 0px 1px rgb(130, 130, 130)
+                                    `
                                 }}
                             >
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                    <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
-                                    <line x1="16" y1="2" x2="16" y2="6" />
-                                    <line x1="8" y1="2" x2="8" y2="6" />
-                                    <line x1="3" y1="10" x2="21" y2="10" />
-                                </svg>
-                                {isHovered && (
-                                    <motion.span
-                                        initial={{ opacity: 0, width: 0 }}
-                                        animate={{ opacity: 1, width: 'auto' }}
-                                        className="whitespace-nowrap font-semibold text-xs sm:text-sm"
-                                    >
-                                        Book a call
-                                    </motion.span>
-                                )}
-                            </motion.a>
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </>
+                                <div className="w-6 h-6 flex flex-shrink-0 items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="white" className="w-full h-full">
+                                        <g>
+                                            <path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z" />
+                                        </g>
+                                    </svg>
+                                </div>
+                                <m.span
+                                    initial={false}
+                                    animate={{ 
+                                        width: isHovered ? 'auto' : 0,
+                                        opacity: isHovered ? 1 : 0,
+                                        display: isHovered ? 'inline' : 'none'
+                                    }}
+                                    className="text-white text-[14px] font-semibold whitespace-nowrap overflow-hidden"
+                                >
+                                    Book a call
+                                </m.span>
+                            </m.a>
+
+                        </div>
+                    </div>
+                </m.div>
+            )}
+        </AnimatePresence>
     );
+
 };
 
 export default FloatingActions;
+

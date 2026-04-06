@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { m, useScroll, useTransform, useSpring } from 'framer-motion';
 
 const getAvailableDate = () => {
   const now = new Date();
@@ -46,13 +46,15 @@ const HeroSection = () => {
       style={{ clipPath: 'inset(0 -200px 0 -200px)' }}
     >
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-16">
-          {/* Left Content */}
-          <motion.div
-            className="lg:w-[50%] xl:w-[48%] relative z-10 pt-8"
+        <div className="flex flex-col items-center justify-center gap-10 text-center">
+          {/* Center Content */}
+          <m.div
+            className="w-full max-w-4xl lg:max-w-6xl relative z-10 pt-8 flex flex-col items-center"
             style={{
               opacity: heroOpacity,
-              filter: useTransform(heroBlur, (v) => `blur(${v}px)`)
+              filter: useTransform(heroBlur, (v) => `blur(${v}px)`),
+              willChange: "transform, opacity",
+              transform: "translateZ(0)"
             }}
           >
             <div className="inline-flex items-center gap-2 bg-gray-50 rounded-full px-4 py-2 mb-8 border border-gray-200 shadow-sm">
@@ -64,34 +66,50 @@ const HeroSection = () => {
             </div>
 
             <h1
-              className="text-[40px] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.02] mb-4 sm:mb-6 tracking-tight"
+              className="text-[40px] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.02] mb-4 sm:mb-6 tracking-tight text-[#111111] font-semibold lg:max-w-[1000px]"
               style={{
                 fontFamily: 'system-ui, -apple-system, sans-serif'
               }}
             >
-              <span className="text-[#a3a3a3] font-medium">Design that</span>
-              <br />
-              <span className="text-[#111111] font-semibold inline-block whitespace-nowrap">
-                delivers results.
-              </span>
+              Book More <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FF6B36] to-[#FF9066]">High-Value</span> Clients With A Website That Does The Selling For You
             </h1>
 
-            <p className="text-[15px] sm:text-[16px] leading-[26px] font-medium text-[#4b5563] mb-6 sm:mb-8 md:mb-10 max-w-full sm:max-w-[460px]">
-              Strategic design that drives growth, not just looks good. I create everything your brand needs to attract customers and turn them into sales.
+            <p className="text-[15px] sm:text-[16px] leading-[26px] font-medium text-[#4b5563] mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none">
+              We help service-based businesses attract clients with strategic branded websites + systems.
             </p>
 
-            <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="group relative inline-flex items-center bg-gray-900 hover:bg-black text-white rounded-full transition-all duration-300 shadow-xl hover:shadow-2xl overflow-hidden pr-6 py-2 pl-2">
-              <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Smart Digital Idea" className="w-10 h-10 rounded-full object-cover flex-shrink-0" />
-              <div className="flex items-center gap-2 max-w-0 opacity-0 group-hover:max-w-[100px] group-hover:opacity-100 transition-all duration-300 ease-out overflow-hidden ml-3">
-                <span className="text-white text-base font-medium">+</span>
-                <span className="bg-white text-gray-900 text-[10px] font-bold w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0">YOU</span>
+            <a 
+              href="https://cal.com/smartdigitalidea/call" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="group relative inline-flex items-center bg-black text-white rounded-[24px] transition-all duration-300 overflow-hidden pr-6 py-2 pl-2"
+              style={{
+                boxShadow: `
+                  inset 0px 2px 4px 0px rgba(255, 255, 255, 0.4), 
+                  0px 0.74097px 0.74097px -0.75px rgba(0, 0, 0, 0.33), 
+                  0px 2.01787px 2.01787px -1.5px rgba(0, 0, 0, 0.31), 
+                  0px 4.43051px 4.43051px -2.25px rgba(0, 0, 0, 0.29), 
+                  0px 9.83471px 9.83471px -3px rgba(0, 0, 0, 0.24), 
+                  0px 25px 25px -3.75px rgba(0, 0, 0, 0.11), 
+                  0px 0px 0px 1px rgb(130, 130, 130)
+                `,
+                border: '1px solid rgb(0, 0, 0)'
+              }}
+            >
+              <div className="w-10 h-10 rounded-full overflow-hidden border border-white/10 flex-shrink-0 shadow-sm relative">
+                <img 
+                  src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" 
+                  alt="Smart Digital Idea" 
+                  className="absolute inset-0 w-full h-full object-cover" 
+                />
               </div>
-              <span className="font-bold text-sm whitespace-nowrap ml-3 tracking-tight">Book a call with me</span>
+              <div className="flex items-center gap-2 max-w-0 opacity-0 group-hover:max-w-[120px] group-hover:opacity-100 transition-all duration-300 ease-out overflow-hidden ml-3">
+                <span className="text-white text-xl font-medium">+</span>
+                <span className="bg-white text-black text-[12px] font-extrabold w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 tracking-tighter">YOU</span>
+              </div>
+              <span className="font-bold text-sm whitespace-nowrap ml-3 tracking-tight">Get Clients On Autopilot</span>
             </a>
-          </motion.div>
-
-          {/* Right Column - clip container for the hero card stack */}
-          <div className="hidden projectPlaceholder lg:flex lg:w-[50%] xl:w-[52%] relative items-center justify-center min-h-[420px] overflow-hidden" style={{ clipPath: 'inset(-200px -200px 0px -200px)' }} />
+          </m.div>
         </div>
       </div>
     </section>
@@ -99,3 +117,4 @@ const HeroSection = () => {
 };
 
 export default HeroSection;
+

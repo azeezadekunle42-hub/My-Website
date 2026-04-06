@@ -1,8 +1,17 @@
+import { m } from 'framer-motion';
+
 const TestimonialSection = () => {
   return (
     <section className="relative bg-background py-16 sm:py-20 md:py-24 lg:py-28">
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
-        <div className="max-w-full sm:max-w-2xl md:max-w-4xl mx-auto text-center">
+        <m.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="max-w-full sm:max-w-2xl md:max-w-4xl mx-auto text-center"
+          style={{ willChange: "transform, opacity" }}
+        >
           {/* Testimonial Quote */}
           <blockquote className="mb-8 sm:mb-10 md:mb-12">
             <p className="text-lg sm:text-xl md:text-2xl lg:text-[28px] font-medium mb-6 sm:mb-8 text-foreground line-clamp-3 px-2 sm:px-0" style={{
@@ -28,10 +37,11 @@ const TestimonialSection = () => {
               <p className="text-xs sm:text-sm text-muted-foreground">Co-founder of Zazzle</p>
             </div>
           </div>
-        </div>
+        </m.div>
       </div>
     </section>
   );
 };
 
 export default TestimonialSection;
+

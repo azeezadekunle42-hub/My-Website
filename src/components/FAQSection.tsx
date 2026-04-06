@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { m, AnimatePresence } from 'framer-motion';
 
 const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState(0);
@@ -48,15 +49,23 @@ const FAQSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-start">
           {/* Left Column - FAQ Accordion */}
           <div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-8 sm:mb-10 md:mb-12" style={{
-              fontFamily: 'system-ui, -apple-system, sans-serif',
-              lineHeight: '1.1',
-              letterSpacing: '-0.02em'
-            }}>
-              <span className="text-black font-semibold">Your questions</span>
-              <br />
-              <span className="text-gray-400">answered.</span>
-            </h2>
+            <m.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4 }}
+              style={{ willChange: "transform, opacity" }}
+            >
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium mb-8 sm:mb-10 md:mb-12" style={{
+                fontFamily: 'system-ui, -apple-system, sans-serif',
+                lineHeight: '1.1',
+                letterSpacing: '-0.02em'
+              }}>
+                <span className="text-black font-semibold">Your questions</span>
+                <br />
+                <span className="text-gray-400">answered.</span>
+              </h2>
+            </m.div>
 
             <div className="space-y-4">
               {faqs.map((faq, index) => (
@@ -79,34 +88,42 @@ const FAQSection = () => {
                       </h3>
                     </div>
                     <div className="flex-shrink-0 w-6 h-6 flex items-center justify-center">
-                      <svg
+                      <m.svg
                         width="20"
                         height="20"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
-                        className={`transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`}
+                        animate={{ rotate: openIndex === index ? 180 : 0 }}
+                        transition={{ duration: 0.3 }}
                       >
                         {openIndex === index ? (
                           <path d="M5 12h14" strokeLinecap="round" />
                         ) : (
                           <path d="M12 5v14M5 12h14" strokeLinecap="round" />
                         )}
-                      </svg>
+                      </m.svg>
                     </div>
                   </button>
 
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ease-in-out ${openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                      }`}
-                  >
-                    <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-0">
-                      <p className="text-sm sm:text-base text-gray-700 leading-relaxed" style={{ paddingLeft: openIndex === index ? '0' : '28px' }}>
-                        {faq.answer}
-                      </p>
-                    </div>
-                  </div>
+                  <AnimatePresence initial={false}>
+                    {openIndex === index && (
+                      <m.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+                        style={{ willChange: "height, opacity" }}
+                      >
+                        <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-0">
+                          <p className="text-sm sm:text-base text-gray-700 leading-relaxed">
+                            {faq.answer}
+                          </p>
+                        </div>
+                      </m.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               ))}
             </div>
@@ -114,7 +131,14 @@ const FAQSection = () => {
 
           {/* Right Column - CTA Card */}
           <div className="lg:sticky lg:top-32">
-            <div className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-lg">
+            <m.div 
+              initial={{ opacity: 0, scale: 0.98 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4 }}
+              className="bg-white rounded-2xl sm:rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-lg"
+              style={{ willChange: "transform, opacity" }}
+            >
               <div className="mb-4 sm:mb-6">
                 <img
                   src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
@@ -154,7 +178,7 @@ const FAQSection = () => {
                   Cal.com
                 </a>
               </div>
-            </div>
+            </m.div>
           </div>
         </div>
       </div>
@@ -163,4 +187,5 @@ const FAQSection = () => {
 };
 
 export default FAQSection;
+
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { m, AnimatePresence, motion } from 'framer-motion';
 
 const AboutSection = () => {
   const [showAllWork, setShowAllWork] = useState(false);
@@ -46,7 +46,14 @@ const AboutSection = () => {
 
       <div className="mx-auto relative z-10 w-full px-8 sm:px-12 md:px-16 lg:px-20">
         {/* Heading */}
-        <div className="mb-8 sm:mb-12 md:mb-16">
+        <m.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="mb-8 sm:mb-12 md:mb-16"
+          style={{ willChange: "transform, opacity" }}
+        >
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium" style={{
             fontFamily: 'system-ui, -apple-system, sans-serif',
             lineHeight: '1.1',
@@ -56,12 +63,18 @@ const AboutSection = () => {
             <br />
             <span className="text-black font-semibold">that solve real problems.</span>
           </h2>
-        </div>
+        </m.div>
 
         {/* Two Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16">
           {/* Left Column - Image and Info */}
-          <div>
+          <m.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            style={{ willChange: "transform, opacity" }}
+          >
             {/* Profile Image with Social Links */}
             <div className="relative mb-4 sm:mb-6 group">
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[3/4] max-w-full sm:max-w-md shadow-2xl">
@@ -186,10 +199,17 @@ const AboutSection = () => {
                 </button>
               )}
             </div>
-          </div>
+          </m.div>
 
           {/* Right Column - About Text */}
-          <div className="space-y-6 sm:space-y-8">
+          <m.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="space-y-6 sm:space-y-8"
+            style={{ willChange: "transform, opacity" }}
+          >
             <div>
               <h4 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">
                 I love turning ideas into something real through design.
@@ -224,14 +244,11 @@ const AboutSection = () => {
                 className="h-20 sm:h-24 w-auto object-contain"
               />
             </div>
-          </div>
+          </m.div>
         </div>
       </div>
-
-
     </section>
   );
 };
 
 export default AboutSection;
-

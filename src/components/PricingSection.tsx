@@ -183,8 +183,12 @@ const PricingSection = () => {
                 {/* Pricing Cards - Gap on mobile, clipped on desktop */}
                 <div className="flex flex-col lg:flex-row gap-6 lg:gap-0 justify-center items-stretch max-w-5xl mx-auto">
                     {plans.map((plan, index) => (
-                        <div
+                        <motion.div
                             key={index}
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.4, delay: index * 0.1 }}
                             className={`rounded-3xl p-6 sm:p-8 flex-1 ${plan.featured
                                 ? 'bg-gradient-to-br from-[#2a2a2a] to-[#1a1a1a] text-white shadow-2xl lg:-ml-4 lg:z-10 relative'
                                 : 'bg-white text-foreground shadow-[0_4px_40px_rgba(0,0,0,0.08)] border border-gray-100 lg:z-0'
@@ -308,7 +312,7 @@ const PricingSection = () => {
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </div>

@@ -6,11 +6,13 @@ import LogoSlider from '@/components/LogoSlider';
 import ProjectsSection from '@/components/ProjectsSection';
 import TestimonialSection from '@/components/TestimonialSection';
 import ServicesSection from '@/components/ServicesSection';
+import ServicesGridSection from '@/components/ServicesGridSection';
 import AboutSection from '@/components/AboutSection';
 import PricingSection from '@/components/PricingSection';
 import FAQSection from '@/components/FAQSection';
 import FooterCTASection from "@/components/FooterCTASection";
 import FloatingActions from "@/components/FloatingActions";
+import BottomBlur from "@/components/BottomBlur";
 
 const Index = () => {
   const [isMounted, setIsMounted] = useState(false);
@@ -34,6 +36,8 @@ const Index = () => {
         <div className="w-full h-px bg-[#E5E7EB]" />
         <TestimonialSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
+        <ServicesGridSection />
+        <div className="w-full h-px bg-[#E5E7EB]" />
         <ServicesSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
         <AboutSection />
@@ -45,6 +49,7 @@ const Index = () => {
 
       <FooterCTASection />
       <FloatingActions />
+      <BottomBlur />
     </div>
   );
 };
