@@ -66,7 +66,14 @@ const Navigation = () => {
           <m.div
             key="pill"
             layoutId="navigation-container"
-            className={`bg-white/50 backdrop-blur-[5px] rounded-[32px] border border-[#D9D9D9] shadow-sm pointer-events-auto ${isCollapsed ? 'px-3 py-2' : 'px-3 py-3'
+            onClick={() => {
+              if (window.matchMedia('(min-width: 768px)').matches) {
+                if (isCollapsed) setIsCollapsed(false);
+              } else {
+                setIsMenuOpen(true);
+              }
+            }}
+            className={`bg-white/50 backdrop-blur-[5px] rounded-[32px] border border-[#D9D9D9] shadow-sm pointer-events-auto transition-all ${isCollapsed ? 'px-3 py-2 cursor-pointer' : 'px-3 py-3 md:cursor-default cursor-pointer'
               }`}
             transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
             style={{ willChange: "transform, backdrop-filter" }}
@@ -103,6 +110,7 @@ const Navigation = () => {
                   <a
                     key={link.href}
                     href={link.href}
+                    onClick={(e) => e.stopPropagation()}
                     className={`text-black hover:text-[#6b7280] transition-colors font-semibold text-[14px] whitespace-nowrap ${displayedLinks.includes(link.label) ? 'opacity-100' : 'opacity-0'
                       }`}
                     style={{
@@ -114,6 +122,7 @@ const Navigation = () => {
                 ))}
                 <a
                   href="#contact"
+                  onClick={(e) => e.stopPropagation()}
                   className={`text-black font-semibold text-[14px] px-4 py-1.5 rounded-full border border-[#D9D9D9] bg-[#FAFAFA] hover:bg-muted transition-all shadow-sm whitespace-nowrap ${displayedLinks.length === navLinks.length ? 'opacity-100' : 'opacity-0'
                     }`}
                 >
@@ -122,24 +131,16 @@ const Navigation = () => {
               </div>
 
               {/* Menu Trigger (Three Dots) - Visible on Mobile OR when Collapsed on Desktop */}
-              <button
-                onClick={() => {
-                  if (window.matchMedia('(min-width: 768px)').matches) {
-                    setIsCollapsed(false);
-                  } else {
-                    setIsMenuOpen(true);
-                  }
-                }}
+              <div
                 className={`p-2 transition-all ${isCollapsed ? 'flex' : 'md:hidden'
                   }`}
-                aria-label="Open menu"
               >
                 <div className="flex items-center gap-1">
                   <div className="w-[6px] h-[6px] rounded-full bg-[#828282] animate-rope-dot-1" />
                   <div className="w-[6px] h-[6px] rounded-full bg-[#393939] animate-rope-dot-2" />
                   <div className="w-[6px] h-[6px] rounded-full bg-[#828282] animate-rope-dot-3" />
                 </div>
-              </button>
+              </div>
             </div>
           </m.div>
         ) : (

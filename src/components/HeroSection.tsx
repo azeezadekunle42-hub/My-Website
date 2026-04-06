@@ -42,14 +42,14 @@ const HeroSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="hero relative bg-background z-[1] pt-28 pb-12 sm:pt-36 sm:pb-24 md:pt-44 md:pb-32"
+      className="hero relative bg-background z-[1] pt-16 pb-12 sm:pt-24 sm:pb-24 md:pt-32 md:pb-32"
       style={{ clipPath: 'inset(0 -200px 0 -200px)' }}
     >
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
         <div className="flex flex-col items-center justify-center gap-10 text-center">
           {/* Center Content */}
           <m.div
-            className="w-full max-w-4xl lg:max-w-6xl relative z-10 pt-8 flex flex-col items-center"
+            className="w-full max-w-4xl lg:max-w-6xl relative z-10 pt-0 flex flex-col items-center"
             style={{
               opacity: heroOpacity,
               filter: useTransform(heroBlur, (v) => `blur(${v}px)`),
