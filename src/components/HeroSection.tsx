@@ -42,7 +42,7 @@ const HeroSection = () => {
   return (
     <section
       ref={sectionRef}
-      className="hero relative bg-background z-[1] pt-28 pb-12 sm:pt-24 sm:pb-24 md:pt-32 md:pb-32"
+      className="hero relative bg-background z-[1] pt-36 pb-12 sm:pt-24 sm:pb-24 md:pt-32 md:pb-32"
       style={{ clipPath: 'inset(0 -200px 0 -200px)' }}
     >
       <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
