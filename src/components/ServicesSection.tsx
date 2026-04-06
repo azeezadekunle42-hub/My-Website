@@ -3,13 +3,13 @@ import { useState } from 'react';
 import { Zap, Palette, Laptop, FileText, Film, Box, Layout, ArrowUpRight } from 'lucide-react';
 
 const techStack = [
-  { name: 'Figma', color: '#F24E1E', path: 'M12 2C9.79 2 8 3.79 8 6s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm-4 8c-2.21 0-4 1.79-4 4s1.79 4 4 4h4V10H8zm8 0v8h4c2.21 0 4-1.79 4-4s-1.79-4-4-4h-4zM8 18c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-4H8z' },
-  { name: 'Framer', color: '#0055FF', path: 'M4 0h16v8H4V0zm0 8h16l-8 8-8-8z' },
-  { name: 'Webflow', color: '#4353FF', path: 'M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5' },
-  { name: 'Rive', color: '#272727', path: 'M12 2L2 22h20L12 2zm0 4.5L18.5 19H5.5L12 6.5z' },
-  { name: 'Blender', color: '#EA7600', path: 'M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z' },
-  { name: 'Trello', color: '#0079BF', path: 'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7V7h2v10zm4-4h-2V7h2v6zm4-2h-2V7h2v4z' },
-  { name: 'OpenAI', color: '#10A37F', path: 'M22.583 12.33a.625.625 0 0 1 .536.31.625.625 0 0 1-.035.617c-.12.18-.285.34-.486.471l-1.373.864a.62.62 0 0 1-.61.026.621.621 0 0 1-.353-.51l-.105-1.558a.621.621 0 0 1 .308-.592.621.621 0 0 1 .65.011l1.468.891zM12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z' }
+  { name: 'Gohighlevel', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3edd1171e15.34700345_1.png' },
+  { name: 'Antigravity', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3eddcdca105.52811750_2.png' },
+  { name: 'ChatGPT', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3ede2a9d863.71907008_3.png' },
+  { name: 'Figma', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3ede8c57538.23558550_4.png' },
+  { name: 'Github', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3ededaaded9.43494729_5.png' },
+  { name: 'Canva', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3edf1a69da9.15503438_6.png' },
+  { name: 'Kajabi', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3edf5d602d3.11330669_7.png' }
 ];
 
 const services = [
@@ -30,7 +30,7 @@ const ServicesSection = () => {
       <div className="max-w-[1080px] mx-auto px-4 sm:px-12 md:px-11 flex flex-col md:flex-row items-start gap-16 md:gap-24 relative">
         
         {/* Left Column: Heading & Techstack */}
-        <div className="flex-1 lg:flex-[1.5] flex flex-col gap-16 mt-24">
+        <div className="flex-1 lg:flex-[1.5] flex flex-col gap-16 md:mt-24 mt-0">
           <m.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -60,12 +60,11 @@ const ServicesSection = () => {
                       boxShadow: '0 0.5px 0.5px -0.9px rgba(0,0,0,0.075), 0 1.8px 1.8px -1.8px rgba(0,0,0,0.07), 0 4.7px 4.7px -2.8px rgba(0,0,0,0.06), 0 15px 15px -3.7px rgba(0,0,0,0.024)'
                     }}
                   >
-                    <svg 
-                      viewBox="0 0 24 24" 
-                      className="w-6 h-6 fill-black opacity-100 group-hover:scale-110 transition-transform duration-300"
-                    >
-                      <path d={tech.path} />
-                    </svg>
+                    <img 
+                      src={tech.image} 
+                      alt={tech.name}
+                      className="w-8 h-8 object-contain opacity-100 group-hover:scale-110 transition-transform duration-300"
+                    />
                   </div>
                   
                   {/* Tooltip */}

@@ -14,25 +14,25 @@ const projects: Project[] = [
     id: 1,
     title: 'Axiom',
     category: 'Ecommerce Site',
-    image: 'https://framerusercontent.com/images/oTsVXvmDN1kciGuDCMd1tX8nw.jpg'
+    image: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d3f83f2e01d2.36860382_4.png'
   },
   {
     id: 2,
     title: 'Quantum',
     category: '3D / Motion Graphics',
-    image: 'https://framerusercontent.com/images/uXaGkwFh6iWdgkKkKyumuHjtaqs.jpg'
+    image: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d3f832e2d262.93279731_1.png'
   },
   {
     id: 3,
     title: 'Orbital',
     category: 'Web App',
-    image: 'https://framerusercontent.com/images/ML47oNgBeID0LRhJSC1Hm2rc.jpg'
+    image: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d3f8373695b8.58111062_2.png'
   },
   {
     id: 4,
     title: 'Infinity',
     category: 'Branding',
-    image: 'https://framerusercontent.com/images/Uw6398ll6kGi7RkIvGfPB98ktq0.jpg'
+    image: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d3f83b2581a8.93607099_3.png'
   }
 ];
 
