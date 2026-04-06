@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 const Card = ({ title, img, tag }: { title: string; img: string; tag: string }) => {
   return (
     <m.div
-      className="group relative h-[380px] sm:h-[420px] md:h-[480px] lg:h-[500px] w-full rounded-[30px] overflow-hidden border border-black/5 shadow-sm"
+      className="group relative h-[380px] sm:h-[420px] md:h-[480px] lg:h-[500px] w-full rounded-[24px] overflow-hidden border border-black/5 shadow-sm"
       style={{ willChange: "transform, opacity" }}
     >
       {/* Background Image */}
@@ -37,26 +37,26 @@ const Card = ({ title, img, tag }: { title: string; img: string; tag: string }) 
 
 const ServicesGridSection = () => {
   return (
-    <section className="relative w-full py-24 sm:py-32 md:py-40 bg-white overflow-hidden">
+    <section className="relative w-full py-16 md:py-24 bg-white overflow-hidden">
       {/* Background Ambient Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[40%] bg-[#FF6B36]/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="max-w-[1200px] mx-auto px-8 sm:px-12 md:px-16 flex flex-col items-center text-center">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-12 md:px-16 flex flex-col items-center text-center">
         {/* Header Content */}
-        <div className="max-w-4xl flex flex-col items-center gap-8 mb-20 sm:mb-24">
+        <div className="max-w-[calc(100vw-80px)] flex flex-col items-center gap-8 mb-20 sm:mb-24">
           {/* Heading */}
           <m.div
             style={{ willChange: "transform, opacity" }}
           >
-            <h2 className="text-[42px] sm:text-[54px] md:text-[68px] font-medium leading-[0.95] tracking-[-0.04em] text-black">
-              Services Built to Drive <br />
+            <h2 className="text-[28px] sm:text-[54px] md:text-[68px] font-bold leading-[1.3] tracking-[-0.04em] text-black">
+              Services Built to Drive<br />
               <span className="text-gray-400">Leads, Sales, and Growth</span>
             </h2>
           </m.div>
 
           {/* Description */}
           <m.p
-            className="text-[16px] sm:text-[18px] text-gray-500 max-w-none font-medium tracking-tight whitespace-nowrap"
+            className="text-[16px] sm:text-[18px] text-gray-500 max-w-none font-medium tracking-tight"
           >
             The same systems that run our business are the ones we implement for clients.
           </m.p>

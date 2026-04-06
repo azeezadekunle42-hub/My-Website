@@ -45,7 +45,7 @@ const HeroSection = () => {
       className="hero relative bg-background z-[1] pt-36 pb-12 sm:pt-24 sm:pb-24 md:pt-32 md:pb-32"
       style={{ clipPath: 'inset(0 -200px 0 -200px)' }}
     >
-      <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
+      <div className="w-full px-5 sm:px-12 md:px-16 lg:px-20">
         <div className="flex flex-col items-center justify-center gap-10 text-center">
           {/* Center Content */}
           <m.div
@@ -66,17 +66,19 @@ const HeroSection = () => {
             </div>
 
             <h1
-              className="text-[clamp(1.5rem,8vw,2.8rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.02] mb-4 sm:mb-6 tracking-tight text-[#111111] font-semibold lg:max-w-[1000px]"
+              className="text-[28px] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.3] mb-4 sm:mb-6 tracking-[-0.04em] text-[#111111] font-bold lg:max-w-[1000px]"
               style={{
-                fontFamily: 'system-ui, -apple-system, sans-serif'
+                fontFamily: "'Plus Jakarta Sans', sans-serif"
               }}
             >
               Book More <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FF6B36] to-[#FF9066]">High-Value</span><br className="sm:hidden" />
-              Clients With A Website<br className="sm:hidden" />
-              That Does The Selling For You
+              Clients With A Website That<br className="sm:hidden" />
+              Does The Selling For You
             </h1>
 
-            <p className="text-[clamp(0.875rem,4vw,1.1rem)] sm:text-[16px] leading-[26px] font-medium text-[#4b5563] mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none">
+            <p className="text-[clamp(0.875rem,4vw,1.1rem)] sm:text-[16px] leading-[26px] font-medium text-[#4b5563] mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none"
+              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+            >
               We help service-based businesses attract clients with strategic branded websites + systems.
             </p>
 

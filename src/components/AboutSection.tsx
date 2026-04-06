@@ -31,7 +31,7 @@ const AboutSection = () => {
   ];
 
   return (
-    <section className="relative bg-white py-16 sm:py-20 md:py-24 lg:py-28">
+    <section className="relative bg-white py-16 md:py-24">
       {/* Background Grid */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-10">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">

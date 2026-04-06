@@ -2,8 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
 @layer base {
   :root {
+    /* Framer Style Tokens */
+    --framer-dark: rgb(43, 43, 43);
+    --framer-white: rgb(255, 255, 255);
+    --framer-gray-light: rgb(222, 222, 222);
+    --framer-black: rgb(0, 0, 0);
+    --framer-off-white: rgb(250, 250, 250);
+
     --background: 0 0% 100%;
     --foreground: 220 15% 10%;
 
@@ -106,6 +115,10 @@
 
   html {
     scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
   }
 }
 

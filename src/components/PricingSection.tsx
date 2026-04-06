@@ -144,7 +144,7 @@ const PricingSection = () => {
     const plans = activeTab === 'website' ? websitePlans : brandingPlans;
 
     return (
-        <section id="pricing" className="bg-card py-20 md:py-28">
+        <section id="pricing" className="bg-card py-16 md:py-24">
             <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20 max-w-[1600px] mx-auto">
                 {/* Header */}
                 <div className="text-center mb-12">

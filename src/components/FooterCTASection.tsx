@@ -26,7 +26,7 @@ const FooterCTASection = () => {
       <div className="mx-auto w-[96%] sm:w-[94%] md:w-[92%] lg:w-[88%] max-w-[1600px] border-l border-r border-white/5 relative z-10 px-6 sm:px-10 md:px-12 lg:px-16">
 
         {/* Main CTA Section */}
-        <div className="pt-16 sm:pt-20 md:pt-24">
+        <div className="pt-16 md:pt-24">
           {/* Animated Heading */}
           <div className="mb-12 sm:mb-16 md:mb-20">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-medium leading-[1.1] tracking-tight" style={{

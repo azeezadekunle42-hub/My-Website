@@ -65,13 +65,13 @@ const ProjectCard = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
-      className="relative aspect-[16/10] overflow-hidden rounded-2xl group cursor-none"
+      className="relative aspect-[16/10] overflow-hidden rounded-[24px] group cursor-none"
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovering(true)}
       onMouseLeave={() => setIsHovering(false)}
       style={{ willChange: "transform, opacity" }}
     >
-      <div className="relative w-full h-full overflow-hidden rounded-2xl border border-white/10 shadow-xl bg-foreground">
+      <div className="relative w-full h-full overflow-hidden rounded-[24px] border border-white/10 shadow-xl bg-foreground">
         <img
           src={project.image}
           alt={project.title}
@@ -127,9 +127,9 @@ const ProjectsSection = () => {
     <section
       ref={sectionRef}
       id="work"
-      className="relative bg-card py-16 sm:py-20 md:py-24 lg:py-28 z-10"
+      className="relative bg-card py-16 md:py-24 z-10"
     >
-      <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
+      <div className="w-full px-4 sm:px-12 md:px-16 lg:px-20">
         <m.div
           className="mb-8 sm:mb-12 md:mb-16"
           initial={{ opacity: 0, y: 20 }}
@@ -143,7 +143,7 @@ const ProjectsSection = () => {
           </h2>
         </m.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mb-12">
           {projects.map((project, index) => (
             <ProjectCard
               key={project.id}

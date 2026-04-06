@@ -149,74 +149,79 @@ const Navigation = () => {
             <m.div
               key="menu"
               layoutId="navigation-container"
-              className="relative w-full max-w-[340px] bg-white/70 backdrop-blur-3xl rounded-[32px] p-6 shadow-2xl border border-white/50 pointer-events-auto z-10"
+              className="relative w-full max-w-[340px] bg-[rgb(43,43,43)] rounded-[32px] p-4 shadow-2xl border border-[rgb(222,222,222)]/20 pointer-events-auto z-10"
               transition={{ type: "spring", bounce: 0.25, duration: 0.6 }}
-              style={{ willChange: "transform, backdrop-filter, opacity" }}
+              style={{ 
+                willChange: "transform, backdrop-filter, opacity",
+                fontSize: '12px',
+                fontFamily: 'sans-serif'
+              }}
             >
               {/* Header */}
-              <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center justify-between mb-4 px-2">
                 <m.div
-                  layoutId="nav-header"
-                  className="flex items-center gap-3"
+                   layoutId="nav-header"
+                   className="flex items-center gap-2"
                 >
                   <m.img
                     layoutId="nav-avatar"
                     src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
                     alt="Smart Digital Idea"
-                    className="w-10 h-10 rounded-full object-cover"
+                    className="w-10 h-10 rounded-full object-cover border border-white/10"
                   />
                   <m.span
                     layoutId="nav-name"
-                    className="font-bold text-lg text-foreground"
+                    className="font-bold text-[14px] text-white tracking-tight"
                   >
                     Smart Digital Idea
                   </m.span>
                 </m.div>
                 <button
                   onClick={() => setIsMenuOpen(false)}
-                  className="p-2 rounded-full hover:bg-black/5 transition-colors"
+                  className="relative w-8 h-8 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors"
                   aria-label="Close menu"
                 >
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
+                  <div className="absolute w-4 h-[2px] bg-white rounded-full rotate-45 transform" />
+                  <div className="absolute w-4 h-[2px] bg-white rounded-full -rotate-45 transform" />
                 </button>
               </div>
 
-              {/* Links */}
-              <m.nav
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                transition={{ delay: 0.1, duration: 0.2 }}
-                className="flex flex-col gap-2"
+              <m.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ delay: 0.1, duration: 0.3 }}
+                className="bg-[rgb(250,250,250)] rounded-[24px] p-2 flex flex-col gap-1 border border-[rgb(222,222,222)] shadow-[0_0.5px_0.5px_-0.9px_rgba(0,0,0,0.08),0_1.8px_1.8px_-1.8px_rgba(0,0,0,0.07),0_4.8px_4.8px_-2.8px_rgba(0,0,0,0.06),0_15px_15px_-3.7px_rgba(0,0,0,0.02)]"
                 style={{ willChange: "transform, opacity" }}
               >
                 {navLinks.map((link) => (
                   <a
                     key={link.href}
                     href={link.href}
-                    className="text-xl font-semibold text-foreground py-3 px-4 rounded-xl hover:bg-white/50 transition-all text-left"
+                    className="text-[14px] font-bold text-black py-3 px-4 rounded-[16px] hover:bg-black/5 transition-all text-left flex items-center justify-between group"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {link.label}
+                    <div className="opacity-0 group-hover:opacity-30 transition-opacity">
+                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                          <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                       </svg>
+                    </div>
                   </a>
                 ))}
-              </m.nav>
+              </m.div>
 
-              {/* Footer / CTA */}
               <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 10 }}
                 transition={{ delay: 0.2, duration: 0.2 }}
-                className="mt-8 pt-6 border-t border-black/5"
+                className="mt-4 pt-4 border-t border-white/5"
                 style={{ willChange: "transform, opacity" }}
               >
                 <a
                   href="#contact"
-                  className="flex items-center justify-center w-full bg-white text-black font-bold py-4 rounded-full shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all text-lg"
+                  className="flex items-center justify-center w-full bg-white text-black font-bold py-3.5 rounded-[24px] shadow-lg hover:shadow-xl transition-all text-[14px] uppercase tracking-wider"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Contact
