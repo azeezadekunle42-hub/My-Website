@@ -66,12 +66,14 @@ const HeroSection = () => {
             </div>
 
             <h1
-              className="text-[clamp(1.9rem,10vw,3.2rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.02] mb-4 sm:mb-6 tracking-tight text-[#111111] font-semibold lg:max-w-[1000px]"
+              className="text-[clamp(1.5rem,8vw,2.8rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.02] mb-4 sm:mb-6 tracking-tight text-[#111111] font-semibold lg:max-w-[1000px]"
               style={{
                 fontFamily: 'system-ui, -apple-system, sans-serif'
               }}
             >
-              Book More <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FF6B36] to-[#FF9066]">High-Value</span> Clients With A Website That Does The Selling For You
+              Book More <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FF6B36] to-[#FF9066]">High-Value</span><br className="sm:hidden" />
+              Clients With A Website<br className="sm:hidden" />
+              That Does The Selling For You
             </h1>
 
             <p className="text-[clamp(0.875rem,4vw,1.1rem)] sm:text-[16px] leading-[26px] font-medium text-[#4b5563] mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none">
