@@ -9,12 +9,13 @@ const avatars = [
 ];
 
 const logos = [
-  'Digital Ventures',
-  'Logoipsum',
-  'Logoipsum',
-  'Logoipsum University',
-  'NexaTech',
-  'Quantum Labs'
+  'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed7596ebe1.74834980_OdunayoAjayi.png',
+  'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed81389b98.98349659_OdunayoAjayi2.png',
+  'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4eff3889b10.64959079_OdunayoAjayi7.png',
+  'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed8c6e4de0.93344874_OdunayoAjayi4.png',
+  'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4efe502ee08.62125173_OdunayoAjayi8.png',
+  'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed97643b83.27809996_OdunayoAjayi6.png',
+  'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed7bbe1d07.98169165_OdunayoAjayi1.png'
 ];
 
 const LogoSlider = () => {
@@ -70,14 +71,17 @@ const LogoSlider = () => {
             }}
             style={{ willChange: "transform" }}
           >
-            {[...logos, ...logos].map((logo, i) => (
-              <span 
+            {[...logos, ...logos].map((logoUrl, i) => (
+              <img 
                 key={i} 
-                className="text-[20px] font-bold text-[#111111]/40 tracking-tight"
-                style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
-              >
-                {logo}
-              </span>
+                src={logoUrl}
+                alt="Client Logo"
+                className={`h-10 md:h-12 object-contain transition-all duration-300 ${
+                  logoUrl.includes('OdunayoAjayi7.png')
+                    ? 'opacity-60 hover:opacity-100'
+                    : 'opacity-60 filter grayscale brightness-0 hover:grayscale-0 hover:brightness-100 hover:opacity-100'
+                }`}
+              />
             ))}
           </m.div>
         </div>

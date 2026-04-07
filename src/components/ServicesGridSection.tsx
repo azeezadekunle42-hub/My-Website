@@ -66,7 +66,7 @@ const ServicesGridSection = () => {
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
             <Card 
               title="Website Development" 
-              img="https://framerusercontent.com/images/mr3a2qqE3yy096tdU5Q6zeZibYs.jpg?width=1688&height=2250" 
+              img="https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4b7b8dfc885.24557023_IMG_5829.JPG" 
               tag="Direct Response"
             />
             <Card 

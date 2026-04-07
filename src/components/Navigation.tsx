@@ -1,10 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
+import { ShoppingBag } from 'lucide-react';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
-  const [displayedLinks, setDisplayedLinks] = useState<string[]>([]);
   const lastScrollY = useRef(0);
   const isAnimating = useRef(false);
 
@@ -12,7 +12,7 @@ const Navigation = () => {
     { href: '#work', label: 'Work' },
     { href: '#services', label: 'Services' },
     { href: '#pricing', label: 'Pricing' },
-    { href: '#blog', label: 'Blog' },
+    { href: '/template', label: 'Shop', hasHover: true },
   ];
 
   useEffect(() => {
@@ -21,13 +21,12 @@ const Navigation = () => {
 
       if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
         // Scrolling down - collapse
-        if (!isCollapsed && !isAnimating.current) {
+        if (!isCollapsed) {
           setIsCollapsed(true);
-          setDisplayedLinks([]);
         }
       } else if (currentScrollY < lastScrollY.current) {
         // Scrolling up - expand
-        if (isCollapsed && !isAnimating.current) {
+        if (isCollapsed) {
           setIsCollapsed(false);
         }
       }
@@ -39,25 +38,7 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isCollapsed]);
 
-  // Typing effect for nav links
-  useEffect(() => {
-    if (!isCollapsed && displayedLinks.length < navLinks.length) {
-      isAnimating.current = true;
-      const timer = setTimeout(() => {
-        setDisplayedLinks(prev => [...prev, navLinks[prev.length].label]);
-      }, 80);
-      return () => clearTimeout(timer);
-    } else if (!isCollapsed && displayedLinks.length === navLinks.length) {
-      isAnimating.current = false;
-    }
-  }, [isCollapsed, displayedLinks.length]);
 
-  // Initialize links on mount
-  useEffect(() => {
-    if (!isCollapsed) {
-      setDisplayedLinks(navLinks.map(l => l.label));
-    }
-  }, []);
 
   return (
     <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full flex justify-center px-4 md:px-0 pointer-events-none">
@@ -80,26 +61,28 @@ const Navigation = () => {
           >
             <div className={`flex items-center gap-4 sm:gap-8 px-1 ${isCollapsed ? 'justify-start' : 'justify-between'
               }`}>
-              <m.div
-                layoutId="nav-header"
-                className="flex items-center gap-3 flex-shrink-0"
-              >
-                <div className="w-8 h-8 rounded-full overflow-hidden border border-black/5 shadow-inner flex-shrink-0 aspect-square relative">
-                  <m.img
-                    layoutId="nav-avatar"
-                    src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
-                    alt="Smart Digital Idea"
-                    className="absolute inset-0 w-full h-full object-cover rounded-full"
-                    style={{ translateZ: 0 }}
-                  />
-                </div>
-                <m.span
-                  layoutId="nav-name"
-                  className="font-semibold text-black overflow-hidden whitespace-nowrap text-[14px] tracking-tight max-w-[200px] opacity-100 ml-1"
+              <a href="/">
+                <m.div
+                  layoutId="nav-header"
+                  className="flex items-center gap-3 flex-shrink-0 cursor-pointer"
                 >
-                  Smart Digital Idea
-                </m.span>
-              </m.div>
+                  <div className="w-8 h-8 rounded-full overflow-hidden border border-black/5 shadow-inner flex-shrink-0 aspect-square relative">
+                    <m.img
+                      layoutId="nav-avatar"
+                      src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
+                      alt="Smart Digital Idea"
+                      className="absolute inset-0 w-full h-full object-cover rounded-full"
+                      style={{ translateZ: 0 }}
+                    />
+                  </div>
+                  <m.span
+                    layoutId="nav-name"
+                    className="font-semibold text-black overflow-hidden whitespace-nowrap text-[14px] tracking-tight max-w-[200px] opacity-100 ml-1"
+                  >
+                    Smart Digital Idea
+                  </m.span>
+                </m.div>
+              </a>
 
               {/* Desktop Navigation */}
               <div
@@ -107,24 +90,49 @@ const Navigation = () => {
                   }`}
               >
                 {navLinks.map((link, index) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={(e) => e.stopPropagation()}
-                    className={`text-black hover:text-[#6b7280] transition-colors font-semibold text-[14px] whitespace-nowrap ${displayedLinks.includes(link.label) ? 'opacity-100' : 'opacity-0'
+                  <div key={link.href} className="relative group flex items-center">
+                    <a
+                      href={link.href}
+                      onClick={(e) => e.stopPropagation()}
+                      className={`text-black hover:text-[#6b7280] transition-all duration-300 font-semibold text-[14px] whitespace-nowrap flex items-center gap-1.5 ${!isCollapsed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[10px]'
                       }`}
-                    style={{
-                      transitionDelay: `${index * 50}ms`
-                    }}
-                  >
-                    {link.label}
-                  </a>
+                      style={{
+                        transitionDelay: `${index * 50}ms`
+                      }}
+                    >
+                      {link.label}
+                      {link.hasHover && <ShoppingBag className="w-4 h-4 text-[#828282] group-hover:text-black transition-colors" />}
+                    </a>
+                    
+                    {/* Shop Hover Card Wrapper */}
+                    {link.hasHover && (
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                        {/* Custom Card Styling based on user's Framer example */}
+                        <div className="w-[230px] h-[250px] bg-[#f0f0f0] rounded-[10px] p-2 pb-[13px] flex flex-col items-center gap-3 shadow-[0px_20px_60px_10px_rgba(181,181,181,0.2)] relative">
+                          {/* Image Box */}
+                          <div className="w-full flex-1 relative rounded-[6px] overflow-hidden">
+                            <img src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" alt="gif" className="w-full h-full object-cover" />
+                          </div>
+                          {/* Center Icon Absolute overlap */}
+                          <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-1.5 shadow-md z-10 w-9 h-9 flex items-center justify-center">
+                            <ShoppingBag className="w-5 h-5 text-black" strokeWidth={1.5} />
+                          </div>
+                          {/* Text Area */}
+                          <div className="flex flex-col items-center mt-auto whitespace-pre">
+                            <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#292929]" style={{ fontFamily: "'Inter', sans-serif" }}>Kim Jong Un</p>
+                            <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#2d2d2d]" style={{ fontFamily: "'Inter', sans-serif" }}>Shop Coming Soon</p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 ))}
                 <a
                   href="#contact"
                   onClick={(e) => e.stopPropagation()}
-                  className={`text-black font-semibold text-[14px] px-4 py-1.5 rounded-full border border-[#D9D9D9] bg-[#FAFAFA] hover:bg-muted transition-all shadow-sm whitespace-nowrap ${displayedLinks.length === navLinks.length ? 'opacity-100' : 'opacity-0'
+                  className={`text-black font-semibold text-[14px] px-4 py-1.5 rounded-full border border-[#D9D9D9] bg-[#FAFAFA] hover:bg-muted transition-all duration-300 shadow-sm whitespace-nowrap ${!isCollapsed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[10px]'
                     }`}
+                  style={{ transitionDelay: `${navLinks.length * 50}ms` }}
                 >
                   Contact
                 </a>

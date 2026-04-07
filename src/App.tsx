@@ -8,6 +8,8 @@ import Index from "./pages/Index";
 import ComingSoon from "./pages/ComingSoon";
 import NotFound from "./pages/NotFound";
 
+import Template from "./pages/Template";
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -20,9 +22,11 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/coming-soon" element={<ComingSoon />} />
+            <Route path="/template" element={<Template />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+
         </BrowserRouter>
       </TooltipProvider>
     </LazyMotion>
