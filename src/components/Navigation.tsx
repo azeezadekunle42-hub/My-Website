@@ -12,7 +12,7 @@ const Navigation = () => {
   const isAnimating = useRef(false);
 
   const navLinks = [
-    { href: '#work', label: 'Work' },
+    { href: '/work', label: 'Work' },
     { href: '#services', label: 'Services' },
     { href: '#pricing', label: 'Pricing' },
     { href: '/template', label: 'Shop', hasHover: true },
@@ -193,7 +193,7 @@ const Navigation = () => {
 
           {/* Portfolio */}
           <a 
-            href="#work" 
+            href="/work" 
             onClick={() => setActiveTab('#work')} 
             className={`flex items-center justify-center transition-all ${activeTab === '#work' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
           >

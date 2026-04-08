@@ -31,6 +31,8 @@ const TestimonialSection = () => {
               src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
               alt="Thomas Weber"
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-border"
+              loading="lazy"
+              decoding="async"
             />
             <div className="text-left">
               <p className="text-base sm:text-lg font-semibold text-foreground">Thomas Weber</p>

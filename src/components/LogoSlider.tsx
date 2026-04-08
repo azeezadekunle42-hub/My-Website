@@ -31,7 +31,13 @@ const LogoSlider = () => {
                 key={i} 
                 className="w-10 h-10 rounded-full border-[3px] border-white shadow-sm overflow-hidden bg-gray-100"
               >
-                <img src={url} alt={`Client ${i}`} className="w-full h-full object-cover" />
+                <img 
+                  src={url} 
+                  alt={`Client ${i}`} 
+                  className="w-full h-full object-cover" 
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             ))}
           </div>
@@ -76,6 +82,8 @@ const LogoSlider = () => {
                 key={i} 
                 src={logoUrl}
                 alt="Client Logo"
+                loading="lazy"
+                decoding="async"
                 className={`h-10 md:h-12 object-contain transition-all duration-300 ${
                   logoUrl.includes('OdunayoAjayi7.png')
                     ? 'opacity-60 hover:opacity-100'

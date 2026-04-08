@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { m, useScroll, useTransform, useSpring } from 'framer-motion';
+import AnimatedText from './AnimatedText';
 
 const getAvailableDate = () => {
   const now = new Date();
@@ -65,22 +66,28 @@ const HeroSection = () => {
               <span className="text-sm font-medium text-foreground">Available for {availableDate}</span>
             </div>
 
-            <h1
-              className="text-[clamp(1rem,6.2vw,1.75rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.3] mb-4 sm:mb-6 tracking-[-0.04em] text-[#111111] font-bold lg:max-w-[1000px]"
+            <AnimatedText
+              as="h1"
+              segments={[
+                { text: "Book More " },
+                { text: "High-Value ", className: "bg-gradient-to-r from-[#FF6B36] to-[#16181D] bg-clip-text text-transparent" },
+                { text: "Clients With A Website That Does The Selling For You" }
+              ]}
+              className="text-[clamp(1rem,6.2vw,1.75rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.3] mb-4 sm:mb-6 tracking-[-0.04em] text-[#111111] font-bold lg:max-w-[1000px] justify-center"
               style={{
                 fontFamily: "'Plus Jakarta Sans', sans-serif"
               }}
-            >
-              Book More <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FF6B36] to-[#FF9066]">High-Value</span><br className="sm:hidden" />
-              Clients With A Website That<br className="sm:hidden" />
-              Does The Selling For You
-            </h1>
+              mode="word"
+            />
 
-            <p className="text-[clamp(0.875rem,4vw,1.1rem)] sm:text-[16px] leading-[26px] font-medium text-[#4b5563] mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none"
+            <AnimatedText
+              as="p"
+              text="We help service-based businesses attract clients with strategic branded websites + systems."
+              className="text-[clamp(0.875rem,4vw,1.1rem)] sm:text-[16px] leading-[26px] font-medium text-[#4b5563] mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none text-center"
               style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
-            >
-              We help service-based businesses attract clients with strategic branded websites + systems.
-            </p>
+              mode="line"
+              delay={0.6}
+            />
 
             <a 
               href="https://cal.com/smartdigitalidea/call" 
@@ -105,6 +112,7 @@ const HeroSection = () => {
                   src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" 
                   alt="Smart Digital Idea" 
                   className="absolute inset-0 w-full h-full object-cover" 
+                  decoding="async"
                 />
               </div>
               <div className="flex items-center gap-2 max-w-0 opacity-0 group-hover:max-w-[120px] group-hover:opacity-100 transition-all duration-300 ease-out overflow-hidden ml-3">

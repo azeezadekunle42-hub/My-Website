@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { m, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import AnimatedText from './AnimatedText';
 
 interface Project {
   id: number;
@@ -77,6 +78,7 @@ const ProjectCard = ({
           alt={project.title}
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           loading="lazy"
+          decoding="async"
           style={{ willChange: "transform" }}
         />
 
@@ -130,18 +132,16 @@ const ProjectsSection = () => {
       className="relative bg-card py-16 md:py-24 z-10"
     >
       <div className="w-full px-4 sm:px-12 md:px-16 lg:px-20">
-        <m.div
+        <div
           className="mb-8 sm:mb-12 md:mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          style={{ willChange: "transform, opacity" }}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.1] tracking-tight text-[#16181D] relative">
-            Latest Projects
-          </h2>
-        </m.div>
+          <AnimatedText
+            as="h2"
+            text="Latest Projects"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-semibold leading-[1.1] tracking-tight text-[#16181D]"
+            mode="word"
+          />
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-8 mb-12">
           {projects.map((project, index) => (

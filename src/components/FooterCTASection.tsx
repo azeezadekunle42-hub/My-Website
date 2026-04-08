@@ -1,155 +1,211 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { motion as m, AnimatePresence } from 'framer-motion';
+import AnimatedText from './AnimatedText';
+
+const cyclingWords = ['design', 'build', 'create'];
+
+const socialLinks = [
+  {
+    label: 'X / Twitter',
+    href: 'https://x.com/smartdigitalidea',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="w-[14px] h-[14px] fill-black flex-shrink-0">
+        <path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/smartdigitalidea',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="w-[14px] h-[14px] fill-black flex-shrink-0">
+        <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Dribbble',
+    href: 'https://dribbble.com/smartdigitalidea',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="w-[14px] h-[14px] fill-black flex-shrink-0">
+        <path d="M93.27,36.86a4,4,0,0,1,.82-7.19,103.94,103.94,0,0,1,88.66,9.95,4,4,0,0,1,1,5.87,153.32,153.32,0,0,1-41.89,37A169.43,169.43,0,0,0,93.27,36.86ZM127.58,90a153,153,0,0,0-56-46.91,3.94,3.94,0,0,0-4,.33,104.41,104.41,0,0,0-38.34,52,4,4,0,0,0,3,5.16A152.34,152.34,0,0,0,64,104,151,151,0,0,0,127.58,90Zm103.8,26.69A103.81,103.81,0,0,0,202.19,55.2a4,4,0,0,0-6,.34,169.15,169.15,0,0,1-45.69,40.4,167.73,167.73,0,0,1,13.55,29.9A167.64,167.64,0,0,1,208,120,169.35,169.35,0,0,1,227,121.07,4,4,0,0,0,231.38,116.72Zm-62.91,24.5a167.7,167.7,0,0,1,4.45,38.47,168,168,0,0,1-4.11,36.85A4,4,0,0,0,174.5,221a104.25,104.25,0,0,0,56.57-79.25,4,4,0,0,0-3.49-4.49,152.44,152.44,0,0,0-59.11,4Zm-19.64-10.45a151.76,151.76,0,0,0-12.39-27.21A167,167,0,0,1,64,120a168.4,168.4,0,0,1-34.88-3.65,4,4,0,0,0-4.81,3.56q-.31,4-.32,8.09a103.72,103.72,0,0,0,33,75.91,4,4,0,0,0,6.15-.92A169,169,0,0,1,148.83,130.77ZM75.69,213.25a4,4,0,0,0,1.52,5.48,103.88,103.88,0,0,0,68.85,11.69,3.93,3.93,0,0,0,3.06-2.65,152.6,152.6,0,0,0,7.8-48.08,151.3,151.3,0,0,0-3.74-33.46A152.94,152.94,0,0,0,75.69,213.25Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Behance',
+    href: 'https://www.behance.net/smartdigitalidea',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="w-[14px] h-[14px] fill-black flex-shrink-0">
+        <path d="M92,120H64V96H92a12,12,0,0,1,0,24Zm4,16H64v32H96a16,16,0,0,0,0-32Zm80-16a24,24,0,0,0-22.62,16h45.24A24,24,0,0,0,176,120Zm64-64V200a16,16,0,0,1-16,16H32a16,16,0,0,1-16-16V56A16,16,0,0,1,32,40H224A16,16,0,0,1,240,56ZM144,88a8,8,0,0,0,8,8h48a8,8,0,0,0,0-16H152A8,8,0,0,0,144,88Zm-16,64a32,32,0,0,0-14.13-26.53A28,28,0,0,0,92,80H56a8,8,0,0,0-8,8v88a8,8,0,0,0,8,8H96A32,32,0,0,0,128,152Zm88-8a40,40,0,1,0-13.54,30,8,8,0,0,0-10.59-12,24,24,0,0,1-38.49-10H208A8,8,0,0,0,216,144Z" />
+      </svg>
+    ),
+  },
+  {
+    label: 'Threads',
+    href: 'https://www.threads.net/@smartdigitalidea',
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="w-[14px] h-[14px] fill-black flex-shrink-0">
+        <path d="M138.62,128a53.54,53.54,0,0,1,13.1,1.63c-.57,8.21-3.34,15-8.11,19.61A23.89,23.89,0,0,1,127,156c-11.87,0-15-7.58-15-12.07C112,133,125.8,128,138.62,128ZM224,128c0,65.12-35.89,104-96,104S32,193.12,32,128,67.89,24,128,24,224,62.88,224,128ZM72,128c0-43.07,18.32-64,56-64,26.34,0,43,10.08,50.81,30.83a8,8,0,0,0,15-5.66C180.9,55.14,150.9,48,128,48c-26.1,0-45.52,8.7-57.72,25.86C60.8,87.19,56,105.4,56,128s4.8,40.81,14.28,54.14C82.48,199.3,101.9,208,128,208c24.45,0,39.82-8.8,48.41-16.18,10.76-9.25,17.19-21.89,17.19-33.82,0-14.3-6.59-26.79-18.56-35.17a54.16,54.16,0,0,0-7.77-4.5c-2.09-14.65-10-25.75-22.34-31.07C130.43,81,112,83.93,101.21,94.19a8,8,0,0,0,11,11.62c5.43-5.14,16.79-8,26.4-3.85a20.05,20.05,0,0,1,10.77,10.92,68.89,68.89,0,0,0-10.76-.85C113.53,112,96,125.15,96,143.93c0,16.27,13,28.07,31,28.07a40,40,0,0,0,27.75-11.29c4.7-4.59,10.11-12.2,12.17-24A25.55,25.55,0,0,1,177.6,158c0,13.71-15.76,34-49.6,34C90.32,192,72,171.07,72,128Z" />
+      </svg>
+    ),
+  },
+];
 
 const FooterCTASection = () => {
   const [wordIndex, setWordIndex] = useState(0);
-  const words = ['create', 'build', 'design'];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % words.length);
+      setWordIndex((prev) => (prev + 1) % cyclingWords.length);
     }, 2000);
-
     return () => clearInterval(interval);
-  }, [words.length]);
-
-  const socialLinks = [
-    { icon: 'X', label: 'Twitter', count: '347' },
-    { icon: 'in', label: 'LinkedIn' },
-    { icon: 'dribbble', label: 'Dribbble' },
-    { icon: 'mail', label: 'Email' },
-    { icon: 'threads', label: 'Threads' }
-  ];
+  }, []);
 
   return (
-    <footer className="relative bg-black text-white w-full overflow-hidden">
-      {/* Inner Alignment Container */}
-      <div className="mx-auto w-[96%] sm:w-[94%] md:w-[92%] lg:w-[88%] max-w-[1600px] border-l border-r border-white/5 relative z-10 px-4 sm:px-10 md:px-12 lg:px-16">
+    <footer
+      className="relative w-full overflow-hidden border-t border-[#DEDEDE]"
+      style={{ backgroundColor: 'rgb(0,0,0)' }}
+    >
+      {/* Main inner container */}
+      <div className="relative z-10 mx-auto w-full max-w-[1080px] px-6 md:px-11 pt-24 pb-0 flex flex-col gap-16">
 
-        {/* Main CTA Section */}
-        <div className="pt-16 md:pt-24">
-          {/* Animated Heading */}
-          <div className="mb-12 sm:mb-16 md:mb-20">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-medium leading-[1.1] tracking-tight" style={{
-              fontFamily: 'system-ui, -apple-system, sans-serif'
-            }}>
-              <span className="text-white">Lets </span>
-              <span
-                className="inline-block transition-all duration-700 ease-in-out relative text-white"
-                style={{
-                  filter: 'blur(0px)',
-                  animation: 'blurPulse 2s ease-in-out infinite'
-                }}
-                key={wordIndex}
-              >
-                {words[wordIndex]}
-              </span>
-              <br />
-              <span className="text-[#666666]">incredible work together.</span>
-            </h2>
+        {/* ── TOP SECTION ── */}
+        <div className="flex flex-col gap-12 pb-6 border-b border-[#828282]">
+
+          {/* Animated heading */}
+          <div className="w-full">
+            {/* "Lets design" row */}
+            <div className="flex items-baseline gap-3 flex-wrap">
+              <AnimatedText
+                as="p"
+                text="Lets"
+                className="font-medium tracking-[-0.03em] leading-[95%] text-white"
+                style={{ fontSize: 'clamp(48px, 7vw, 72px)' }}
+                mode="word"
+              />
+              {/* Cycling word */}
+              <div className="relative overflow-hidden" style={{ height: 'clamp(60px, 9vw, 92px)' }}>
+                <AnimatePresence mode="wait">
+                  <m.p
+                    key={cyclingWords[wordIndex]}
+                    initial={{ opacity: 0, filter: 'blur(8px)', y: 10 }}
+                    animate={{ opacity: 1, filter: 'blur(0px)', y: 0 }}
+                    exit={{ opacity: 0, filter: 'blur(8px)', y: -10 }}
+                    transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
+                    className="font-medium tracking-[-0.03em] leading-[95%] text-white whitespace-nowrap will-change-transform"
+                    style={{ fontSize: 'clamp(48px, 7vw, 72px)' }}
+                  >
+                    {cyclingWords[wordIndex]}
+                  </m.p>
+                </AnimatePresence>
+              </div>
+            </div>
+            {/* "incredible work together." */}
+            <AnimatedText
+              as="p"
+              text="incredible work together."
+              className="font-medium tracking-[-0.03em] leading-[95%] mt-1"
+              style={{ fontSize: 'clamp(48px, 7vw, 72px)', color: 'rgb(130,130,130)' }}
+              mode="word"
+              delay={0.4}
+            />
           </div>
 
-          {/* Contact Info - Three Columns */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-16 mb-12 sm:mb-16 pb-10 sm:pb-12 border-b border-white/10">
+          {/* Info columns: Email | Call Me | Social */}
+          <div className="flex flex-wrap gap-10 justify-between">
             {/* Email */}
-            <div>
-              <p className="text-gray-500 text-[10px] sm:text-xs mb-2 uppercase tracking-[0.15em] font-medium">Email</p>
-              <a href="mailto:contact@smartdigitalidea.com" className="text-base sm:text-lg font-medium hover:text-gray-300 transition-colors block break-all">
+            <div className="flex flex-col gap-2">
+              <p className="text-[14px] font-semibold text-[#828282] leading-none">Email</p>
+              <a
+                href="mailto:contact@smartdigitalidea.com"
+                className="text-[18px] font-medium tracking-[-0.02em] leading-[140%] text-white hover:text-[#828282] transition-colors no-underline"
+              >
                 contact@smartdigitalidea.com
               </a>
             </div>
 
-            {/* Call to Action */}
-            <div className="md:border-l md:border-white/10 md:pl-8 lg:pl-16">
-              <p className="text-gray-500 text-[10px] sm:text-xs mb-2 uppercase tracking-[0.15em] font-medium">Call Me</p>
-              <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="text-base sm:text-lg font-semibold hover:text-gray-300 transition-colors block">
+            {/* Call Me */}
+            <div className="flex flex-col gap-2">
+              <p className="text-[14px] font-semibold text-[#828282] leading-none">Call Me</p>
+              <a
+                href="https://cal.com/smartdigitalidea/call"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[18px] font-medium tracking-[-0.02em] leading-[140%] text-white hover:text-[#828282] transition-colors no-underline"
+              >
                 Book Now
               </a>
             </div>
 
-            {/* Social Links */}
-            <div className="md:border-l md:border-white/10 md:pl-8 lg:pl-16">
-              <p className="text-gray-500 text-[10px] sm:text-xs mb-3 uppercase tracking-[0.15em] font-medium">Social</p>
-              <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
-                {socialLinks.map((social, idx) => (
-                  <button
-                    key={idx}
-                    className={`flex items-center justify-center bg-white text-black hover:bg-gray-200 transition-all hover:scale-105 font-medium ${social.icon === 'X' ? 'px-3 py-1.5 rounded-full gap-1.5' : 'w-8 h-8 rounded-full'
-                      }`}
+            {/* Social */}
+            <div className="flex flex-col gap-4">
+              <p className="text-[14px] font-semibold text-[#828282] leading-none">Social</p>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {socialLinks.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    className="flex items-center justify-center w-8 h-8 rounded-[24px] bg-white hover:bg-white/80 transition-colors"
+                    style={{ backdropFilter: 'blur(10px)' }}
                   >
-                    {social.icon === 'X' ? (
-                      <>
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                        </svg>
-                        <span className="text-xs font-semibold">{social.count}</span>
-                      </>
-                    ) : (
-                      <>
-                        {social.icon === 'in' && (
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                          </svg>
-                        )}
-                        {social.icon === 'dribbble' && (
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0C5.375 0 0 5.375 0 12s5.375 12 12 12 12-5.375 12-12S18.625 0 12 0zm8.5 6.5c1.438 1.75 2.312 3.938 2.438 6.313-2.563-.563-4.875-.563-6.875-.25.188-.438.313-.875.5-1.375 2.375-1 4.313-2.625 5.938-4.688zM12 2.063c2.188 0 4.188.75 5.813 2-1.5 1.875-3.25 3.375-5.438 4.313-1.313-2.375-2.75-4.5-4.375-6.313A9.863 9.863 0 0 1 12 2.063zm-6.5 1.375c1.563 1.75 3 3.875 4.313 6.188-2.563.813-5.313 1.188-8.188 1.188-.125 0-.25 0-.375-.063.375-2.938 1.813-5.5 4.25-7.313zM2.063 12v-.5c3.063 0 6-.438 8.75-1.313.313.625.625 1.313.875 2-3.375 1.063-6.125 3.125-8.25 6.125A9.934 9.934 0 0 1 2.063 12zm9.938 9.938c-2.25 0-4.313-.75-6-2 1.938-2.813 4.5-4.75 7.688-5.75.938 2.563 1.625 5.25 2.063 8.063a9.863 9.863 0 0 1-3.75-.313zm5.563-1.313c-.5-2.688-1.188-5.25-2.063-7.688 1.875-.313 3.938-.313 6.25.188a9.896 9.896 0 0 1-4.188 7.5z" />
-                          </svg>
-                        )}
-                        {social.icon === 'mail' && (
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                            <path d="M22 7l-10 7L2 7" />
-                          </svg>
-                        )}
-                        {social.icon === 'threads' && (
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 14.5c-.85 2.368-2.758 3.25-5.894 3.25-3.136 0-5.043-.882-5.894-3.25-.425-1.184-.425-2.816 0-4C7.957 8.132 9.864 7.25 13 7.25c3.136 0 5.043.882 5.894 3.25.425 1.184.425 2.816 0 4z" />
-                          </svg>
-                        )}
-                      </>
-                    )}
-                  </button>
+                    {s.icon}
+                  </a>
                 ))}
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Footer Bottom */}
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs sm:text-sm pb-8 sm:pb-10">
-            <div className="flex items-center gap-6 flex-wrap">
-              <p className="text-gray-500 font-medium">Based in <span className="text-white">West Africa</span></p>
-              <a href="#terms" className="text-gray-500 hover:text-white transition-colors">Terms of service</a>
-              <a href="#privacy" className="text-gray-500 hover:text-white transition-colors">Privacy Policy</a>
+        {/* ── BOTTOM BAR ── */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pb-8">
+          {/* Left: location + legal links */}
+          <div className="flex flex-wrap items-center gap-6">
+            <p className="text-[12px] font-semibold text-white leading-none whitespace-nowrap">
+              Based in West Africa
+            </p>
+            <div className="flex items-center gap-3">
+              <a href="/terms" className="text-[12px] font-semibold text-white hover:text-[#828282] transition-colors no-underline whitespace-nowrap">
+                Terms of service
+              </a>
+              <a href="/privacy-policy" className="text-[12px] font-semibold text-white hover:text-[#828282] transition-colors no-underline whitespace-nowrap">
+                Privacy Policy
+              </a>
             </div>
-            <p className="text-gray-500 font-medium">© 2025 Rasheed Lekan</p>
           </div>
+
+          {/* Right: copyright */}
+          <p className="text-[12px] font-semibold whitespace-nowrap" style={{ color: 'rgb(184,184,184)' }}>
+            © 2026 Smart Digital Idea
+          </p>
         </div>
       </div>
 
-      {/* Big Name Background - Half-cut at bottom */}
-      <div className="pointer-events-none w-full relative z-0 -mt-8">
-        <h2 className="text-white font-black text-center whitespace-nowrap select-none tracking-tighter leading-none" style={{
-          fontSize: 'clamp(120px, 28vw, 500px)',
-          marginBottom: '-0.35em',
-          opacity: '1',
-          fontWeight: 900
-        }}>
-          LEKAN
-        </h2>
+      {/* ── LARGE WATERMARK TEXT ── */}
+      <div
+        className="relative z-10 mx-auto w-full max-w-[1080px] px-6 md:px-11 pointer-events-none select-none"
+        aria-hidden="true"
+        style={{ marginTop: '48px', marginBottom: '-54px' }}
+      >
+        <div 
+          className="flex justify-between items-center w-full font-black tracking-tight leading-none text-white whitespace-nowrap"
+          style={{
+            fontSize: 'clamp(100px, 22vw, 380px)',
+          }}
+        >
+          <span>L</span>
+          <span>E</span>
+          <span>K</span>
+          <span>A</span>
+          <span>N</span>
+        </div>
       </div>
 
-      <style>{`
-        @keyframes blurPulse {
-          0%, 100% { 
-            filter: blur(0px);
-            opacity: 1;
-          }
-          50% { 
-            filter: blur(1px);
-            opacity: 0.95;
-          }
-        }
-      `}</style>
+      {/* Bottom mobile nav spacer */}
+      <div className="h-20 md:h-0" />
     </footer>
   );
 };

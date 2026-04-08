@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { m, AnimatePresence, motion } from 'framer-motion';
+import AnimatedText from './AnimatedText';
 
 const AboutSection = () => {
   const [showAllWork, setShowAllWork] = useState(false);
@@ -46,24 +47,31 @@ const AboutSection = () => {
 
       <div className="mx-auto relative z-10 w-full px-4 sm:px-12 md:px-16 lg:px-20">
         {/* Heading */}
-        <m.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="mb-8 sm:mb-12 md:mb-16"
-          style={{ willChange: "transform, opacity" }}
-        >
-          <h2 className="text-[clamp(1.5rem,7.8vw,3.75rem)] sm:text-4xl md:text-5xl lg:text-6xl font-medium" style={{
-            fontFamily: 'system-ui, -apple-system, sans-serif',
-            lineHeight: '1.1',
-            letterSpacing: '-0.02em'
-          }}>
-            <span className="text-gray-400">Designing experiences</span>
-            <br />
-            <span className="text-black font-semibold">that solve real problems.</span>
-          </h2>
-        </m.div>
+        <div className="mb-8 sm:mb-12 md:mb-16">
+          <AnimatedText
+            as="h2"
+            text="Designing experiences"
+            className="text-[clamp(1.575rem,7.5vw,4rem)] font-medium text-[#808080]"
+            style={{
+              fontFamily: '"Switzer", sans-serif',
+              lineHeight: '95%',
+              letterSpacing: '-0.03em'
+            }}
+            mode="word"
+          />
+          <AnimatedText
+            as="h2"
+            text="that solve real problems."
+            className="text-[clamp(1.575rem,7.5vw,4rem)] font-extrabold text-[#000000]"
+            style={{
+              fontFamily: '"Switzer", sans-serif',
+              lineHeight: '95%',
+              letterSpacing: '-0.03em'
+            }}
+            mode="word"
+            delay={0.2}
+          />
+        </div>
 
         {/* Two Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16">
@@ -82,6 +90,8 @@ const AboutSection = () => {
                   src="https://i.ibb.co/Z6shK7HJ/Untitled-design-22.png"
                   alt="Rasheed Lekan"
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
 
                 {/* Social Links Overlay */}
@@ -127,8 +137,19 @@ const AboutSection = () => {
 
             {/* Name and Title */}
             <div className="mb-6 sm:mb-8">
-              <h3 className="text-2xl sm:text-3xl font-semibold mb-1">Rasheed Lekan</h3>
-              <p className="text-base sm:text-lg text-gray-600">Full-stack Designer</p>
+              <AnimatedText
+                as="h3"
+                text="Rasheed Lekan"
+                className="text-2xl sm:text-3xl font-semibold mb-1"
+                mode="word"
+              />
+              <AnimatedText
+                as="p"
+                text="Full-stack Designer"
+                className="text-base sm:text-lg text-gray-600"
+                mode="line"
+                delay={0.2}
+              />
             </div>
 
             {/* Work History */}
@@ -202,39 +223,49 @@ const AboutSection = () => {
           </m.div>
 
           {/* Right Column - About Text */}
-          <m.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="space-y-6 sm:space-y-8"
-            style={{ willChange: "transform, opacity" }}
-          >
+          <div className="space-y-6 sm:space-y-8">
             <div>
-              <h4 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">
-                I love turning ideas into something real through design.
-              </h4>
-              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                What started as a hobby turned into a career when I discovered how design can make things both look great and work better.
-              </p>
+              <AnimatedText
+                as="h4"
+                text="I love turning ideas into something real through design."
+                className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4"
+                mode="word"
+              />
+              <AnimatedText
+                as="p"
+                text="What started as a hobby turned into a career when I discovered how design can make things both look great and work better."
+                className="text-base sm:text-lg text-gray-600 leading-relaxed"
+                mode="line"
+                delay={0.2}
+              />
             </div>
 
             <div>
-              <h4 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">
-                I focus on creating user interfaces that serve a real purpose
-              </h4>
+              <AnimatedText
+                as="h4"
+                text="I focus on creating user interfaces that serve a real purpose"
+                className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4"
+                mode="word"
+              />
               <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
                 <span className="font-semibold text-black">– making sure they're not just pretty, but actually solve problems.</span> Whether I'm working on a mobile app or a website, my goal is to make something that feels natural and easy to use.
               </p>
             </div>
 
             <div>
-              <h4 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4">
-                I'm a bit of a perfectionist when it comes to the small stuff,
-              </h4>
-              <p className="text-base sm:text-lg text-gray-600 leading-relaxed">
-                but I think that's what makes good design great. This attention to detail helps me build strong relationships with clients, as they know I'll put the same care into their project that they would.
-              </p>
+              <AnimatedText
+                as="h4"
+                text="I'm a bit of a perfectionist when it comes to the small stuff,"
+                className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4"
+                mode="word"
+              />
+              <AnimatedText
+                as="p"
+                text="but I think that's what makes good design great. This attention to detail helps me build strong relationships with clients, as they know I'll put the same care into their project that they would."
+                className="text-base sm:text-lg text-gray-600 leading-relaxed"
+                mode="line"
+                delay={0.2}
+              />
             </div>
 
             <div className="pt-8">
@@ -242,9 +273,11 @@ const AboutSection = () => {
                 src="https://i.ibb.co/F42n7GnZ/Untitled-design-23.png"
                 alt="Signature"
                 className="h-20 sm:h-24 w-auto object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
-          </m.div>
+          </div>
         </div>
       </div>
     </section>

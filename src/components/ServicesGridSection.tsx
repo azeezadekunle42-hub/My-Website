@@ -1,5 +1,6 @@
 import { m } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import AnimatedText from './AnimatedText';
 
 const Card = ({ title, img, tag }: { title: string; img: string; tag: string }) => {
   return (
@@ -43,23 +44,32 @@ const ServicesGridSection = () => {
 
       <div className="max-w-[1200px] mx-auto px-4 sm:px-12 md:px-16 flex flex-col items-center text-center">
         {/* Header Content */}
-        <div className="max-w-[calc(100vw-80px)] flex flex-col items-center gap-8 mb-20 sm:mb-24">
+        <div className="max-w-[calc(100vw-80px)] flex flex-col items-center gap-8 mb-20 sm:mb-24 text-center">
           {/* Heading */}
-          <m.div
-            style={{ willChange: "transform, opacity" }}
-          >
-            <h2 className="text-[clamp(1.2rem,6.6vw,1.75rem)] sm:text-[54px] md:text-[68px] font-bold leading-[1.3] tracking-[-0.04em] text-black">
-              Services Built to Drive<br />
-              <span className="text-gray-400">Leads, Sales, and Growth</span>
-            </h2>
-          </m.div>
+          <div className="flex flex-col items-center">
+            <AnimatedText
+              as="h2"
+              text="Services Built to Drive"
+              className="text-[clamp(1.2rem,6.6vw,1.75rem)] sm:text-[54px] md:text-[68px] font-bold leading-[1.1] tracking-[-0.04em] text-black justify-center"
+              mode="word"
+            />
+            <AnimatedText
+              as="h2"
+              text="Leads, Sales, and Growth"
+              className="text-[clamp(1.2rem,6.6vw,1.75rem)] sm:text-[54px] md:text-[68px] font-bold leading-[1.1] tracking-[-0.04em] text-gray-400 justify-center"
+              mode="word"
+              delay={0.4}
+            />
+          </div>
 
           {/* Description */}
-          <m.p
-            className="text-[16px] sm:text-[18px] text-gray-500 max-w-none font-medium tracking-tight"
-          >
-            The same systems that run our business are the ones we implement for clients.
-          </m.p>
+          <AnimatedText
+            as="p"
+            text="The same systems that run our business are the ones we implement for clients."
+            className="text-[16px] sm:text-[18px] text-gray-500 max-w-none font-medium tracking-tight text-center"
+            mode="line"
+            delay={0.4}
+          />
         </div>
 
         {/* Services Grid */}
