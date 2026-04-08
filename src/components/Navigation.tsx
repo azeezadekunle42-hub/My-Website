@@ -162,16 +162,24 @@ const Navigation = () => {
       </nav>
 
 
-      {/* Mobile Pill Navigation — top on load, bottom on scroll */}
-      <nav
+      {/* Mobile Pill Navigation — Slides from top to bottom on load */}
+      <m.nav
+        initial={{ y: -100, x: '-50%', opacity: 0 }}
+        animate={{ 
+          y: 0, 
+          x: '-50%', 
+          opacity: mobileVisible ? 1 : 0,
+        }}
+        transition={{ 
+          type: "spring",
+          stiffness: 260,
+          damping: 20,
+          delay: 0.5
+        }}
         className="md:hidden fixed z-50 w-[90%] max-w-[380px] left-1/2 pointer-events-auto"
         style={{
-          transform: 'translateX(-50%)',
-          top: mobileScrolled ? 'auto' : '24px',
-          bottom: mobileScrolled ? '24px' : 'auto',
-          opacity: mobileVisible ? 1 : 0,
+          bottom: '24px',
           pointerEvents: mobileVisible ? 'auto' : 'none',
-          transition: 'top 0.5s cubic-bezier(0.23,1,0.32,1), bottom 0.5s cubic-bezier(0.23,1,0.32,1), opacity 0.3s ease',
         }}
       >
         <div
@@ -227,7 +235,7 @@ const Navigation = () => {
             <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Profile" className="w-full h-full object-cover" />
           </a>
         </div>
-      </nav>
+      </m.nav>
     </>
 
 
