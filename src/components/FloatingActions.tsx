@@ -47,7 +47,7 @@ const FloatingActions = () => {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: 50, opacity: 0 }}
                     transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                    className="fixed left-0 right-0 z-50 flex justify-center px-4"
+                    className="hidden md:flex fixed left-0 right-0 z-50 justify-center px-4"
                     style={{
                         bottom: 'max(24px, calc(20px + env(safe-area-inset-bottom, 0px)))',
                         willChange: "transform, opacity"
