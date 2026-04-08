@@ -6,6 +6,8 @@ const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [activeTab, setActiveTab] = useState('/');
+  const [mobileScrolled, setMobileScrolled] = useState(false);
+  const [mobileVisible, setMobileVisible] = useState(true);
   const lastScrollY = useRef(0);
   const isAnimating = useRef(false);
 
@@ -38,6 +40,31 @@ const Navigation = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isCollapsed]);
+
+  // Mobile nav: moves from top to bottom on scroll, hides near footer
+  useEffect(() => {
+    const handleMobileScroll = () => {
+      const currentScrollY = window.scrollY;
+      const windowHeight = window.innerHeight;
+      const documentHeight = document.documentElement.scrollHeight;
+      const nearFooter = currentScrollY + windowHeight >= documentHeight - 120;
+
+      if (nearFooter) {
+        setMobileVisible(false);
+      } else {
+        setMobileVisible(true);
+      }
+
+      if (currentScrollY > 80) {
+        setMobileScrolled(true);
+      } else {
+        setMobileScrolled(false);
+      }
+    };
+
+    window.addEventListener('scroll', handleMobileScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleMobileScroll);
+  }, []);
 
 
 
@@ -135,8 +162,18 @@ const Navigation = () => {
       </nav>
 
 
-      {/* Mobile Bottom Pill Navigation */}
-      <nav className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] pointer-events-auto">
+      {/* Mobile Pill Navigation — top on load, bottom on scroll */}
+      <nav
+        className="md:hidden fixed z-50 w-[90%] max-w-[380px] left-1/2 pointer-events-auto"
+        style={{
+          transform: 'translateX(-50%)',
+          top: mobileScrolled ? 'auto' : '24px',
+          bottom: mobileScrolled ? '24px' : 'auto',
+          opacity: mobileVisible ? 1 : 0,
+          pointerEvents: mobileVisible ? 'auto' : 'none',
+          transition: 'top 0.5s cubic-bezier(0.23,1,0.32,1), bottom 0.5s cubic-bezier(0.23,1,0.32,1), opacity 0.3s ease',
+        }}
+      >
         <div
           className="flex items-center justify-between px-6 py-4 rounded-[48px] border border-[#DEDEDE] shadow-sm"
           style={{ backdropFilter: 'blur(5px)', backgroundColor: 'rgba(255, 255, 255, 0.5)' }}
