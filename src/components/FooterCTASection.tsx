@@ -6,12 +6,15 @@ const cyclingWords = ['design', 'build', 'create'];
 
 const socialLinks = [
   {
-    label: 'X / Twitter',
-    href: 'https://x.com/smartdigitalidea',
+    label: 'TikTok',
+    href: 'https://www.tiktok.com/@smartdigitalidea',
     icon: (
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" className="w-[14px] h-[14px] fill-black flex-shrink-0">
-        <path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29ZM164.39,208,62.57,48h29L193.43,208Z" />
-      </svg>
+      <div className="flex items-center gap-1.5 px-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-[14px] h-[14px] fill-black flex-shrink-0">
+          <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.9-.32-1.9-.23-2.71.32-.86.62-1.33 1.66-1.3 2.72.01 1.05.7 2.05 1.67 2.48.96.44 2.12.35 2.99-.24.77-.55 1.22-1.48 1.23-2.43-.02-3.89-.04-7.78-.04-11.67z" />
+        </svg>
+        <span className="text-[10px] font-bold text-black whitespace-nowrap">2k+</span>
+      </div>
     ),
   },
   {
@@ -149,7 +152,7 @@ const FooterCTASection = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="flex items-center justify-center w-8 h-8 rounded-[24px] bg-white hover:bg-white/80 transition-colors"
+                    className="flex items-center justify-center min-w-[32px] w-auto h-8 rounded-[24px] bg-white hover:bg-white/80 transition-colors"
                     style={{ backdropFilter: 'blur(10px)' }}
                   >
                     {s.icon}

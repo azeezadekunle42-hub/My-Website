@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation';
 import AnimatedBackground from '@/components/AnimatedBackground';
 import HeroSection from '@/components/HeroSection';
 import LogoSlider from '@/components/LogoSlider';
+import WorkExperienceSection from '@/components/WorkExperienceSection';
 import ProjectsSection from '@/components/ProjectsSection';
 import TestimonialSection from '@/components/TestimonialSection';
 import ServicesSection from '@/components/ServicesSection';
@@ -32,6 +33,7 @@ const Index = () => {
       <div className="w-[96%] sm:w-[94%] md:w-[92%] lg:w-[88%] max-w-[1600px] mx-auto border-l border-r border-[#E5E7EB] bg-background relative shadow-[0_0_50px_rgba(0,0,0,0.02)]">
         <HeroSection />
         <LogoSlider />
+        <WorkExperienceSection />
         <ProjectsSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
         <TestimonialSection />

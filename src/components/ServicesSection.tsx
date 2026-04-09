@@ -1,6 +1,6 @@
 import { m, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
-import { Zap, Palette, Laptop, FileText, Film, Box, Layout, ArrowUpRight } from 'lucide-react';
+import { Zap, Palette, Laptop, FileText, Film, Box, Layout, ArrowUpRight, MapPin, Cpu, Share2, Mail, Target } from 'lucide-react';
 
 const techStack = [
   { name: 'Gohighlevel', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3edd1171e15.34700345_1.png' },
@@ -13,13 +13,13 @@ const techStack = [
 ];
 
 const services = [
-  { icon: Zap, label: 'Framer Development' },
-  { icon: Palette, label: 'Brand Design' },
-  { icon: Laptop, label: 'Web Apps' },
+  { icon: Target, label: 'Website & Sales Funnels' },
+  { icon: MapPin, label: 'GMB Optimization' },
+  { icon: Cpu, label: 'Ai Web Apps' },
   { icon: FileText, label: 'Landing Pages' },
-  { icon: Film, label: 'Motion Graphics' },
+  { icon: Share2, label: 'Meta & TikTok Ads' },
   { icon: Box, label: '3D Design' },
-  { icon: Layout, label: 'UX / UI Consultation' },
+  { icon: Mail, label: 'Professional Email' },
 ];
 
 const ServicesSection = () => {

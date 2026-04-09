@@ -26,10 +26,6 @@ const HeroSection = () => {
     restDelta: 0.001
   });
 
-  // Hero content fade out
-  const heroOpacity = useTransform(smoothProgress, [0, 0.4], [1, 0]);
-  const heroBlur = useTransform(smoothProgress, [0, 0.4], [0, 8]);
-
   useEffect(() => {
     const updateDate = () => setAvailableDate(getAvailableDate());
     updateDate();
@@ -52,9 +48,7 @@ const HeroSection = () => {
           <m.div
             className="w-full max-w-4xl lg:max-w-6xl relative z-10 pt-0 flex flex-col items-center"
             style={{
-              opacity: heroOpacity,
-              filter: useTransform(heroBlur, (v) => `blur(${v}px)`),
-              willChange: "transform, opacity",
+              willChange: "transform",
               transform: "translateZ(0)"
             }}
           >
@@ -93,7 +87,7 @@ const HeroSection = () => {
               href="https://cal.com/smartdigitalidea/call" 
               target="_blank" 
               rel="noopener noreferrer" 
-              className="group relative inline-flex items-center bg-black text-white rounded-[24px] transition-all duration-300 overflow-hidden pr-6 py-2 pl-2"
+              className="group relative inline-flex items-center bg-black text-white rounded-[24px] transition-all duration-300 overflow-hidden pr-6 py-2 pl-2 mb-12"
               style={{
                 boxShadow: `
                   inset 0px 2px 4px 0px rgba(255, 255, 255, 0.4), 
@@ -121,6 +115,23 @@ const HeroSection = () => {
               </div>
               <span className="font-bold text-sm whitespace-nowrap ml-3 tracking-tight">Get Clients On Autopilot</span>
             </a>
+
+            {/* Video Testimonial Section */}
+            <m.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1, duration: 0.8 }}
+              className="w-full max-w-[640px] aspect-video rounded-[32px] overflow-hidden border border-[#DEDEDE] shadow-2xl relative group bg-black"
+            >
+              <iframe
+                src="https://www.youtube.com/embed/KdDSsIXVQYY?si=qT3lTj-M_v7vYpXT"
+                title="Testimonial Video"
+                className="w-full h-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              ></iframe>
+              <div className="absolute inset-0 pointer-events-none border-[1px] border-white/10 rounded-[32px] shadow-inner" />
+            </m.div>
           </m.div>
         </div>
       </div>
