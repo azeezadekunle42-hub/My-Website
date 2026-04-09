@@ -4,7 +4,7 @@ import AnimatedBackground from '@/components/AnimatedBackground';
 import HeroSection from '@/components/HeroSection';
 import LogoSlider from '@/components/LogoSlider';
 import WorkExperienceSection from '@/components/WorkExperienceSection';
-import ProjectsSection from '@/components/ProjectsSection';
+import ExpertiseSection from '@/components/ExpertiseSection';
 import TestimonialSection from '@/components/TestimonialSection';
 import ServicesSection from '@/components/ServicesSection';
 import ServicesGridSection from '@/components/ServicesGridSection';
@@ -34,7 +34,7 @@ const Index = () => {
         <HeroSection />
         <LogoSlider />
         <WorkExperienceSection />
-        <ProjectsSection />
+        <ExpertiseSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
         <TestimonialSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
