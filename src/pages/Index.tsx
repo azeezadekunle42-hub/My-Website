@@ -11,6 +11,7 @@ import ServicesGridSection from '@/components/ServicesGridSection';
 import AboutSection from '@/components/AboutSection';
 import PricingSection from '@/components/PricingSection';
 import FAQSection from '@/components/FAQSection';
+import ContactSection from "@/components/ContactSection";
 import FooterCTASection from "@/components/FooterCTASection";
 import FloatingActions from "@/components/FloatingActions";
 import BottomBlur from "@/components/BottomBlur";
@@ -47,6 +48,8 @@ const Index = () => {
         <PricingSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
         <FAQSection />
+        <div className="w-full h-px bg-[#E5E7EB]" />
+        <ContactSection />
       </div>
 
       <FooterCTASection />
