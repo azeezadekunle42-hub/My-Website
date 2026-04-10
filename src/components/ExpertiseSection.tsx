@@ -51,7 +51,7 @@ const ExpertiseSection = () => {
         </div>
 
         {/* Websites Row */}
-        <div className="row flex flex-wrap -mx-[15px] pt-10 pb-5">
+        <div className="row flex flex-wrap -mx-[15px] pt-10 pb-5 overflow-hidden">
           {mockups.map((mockup, idx) => (
             <div 
               key={idx} 
