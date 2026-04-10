@@ -1,10 +1,8 @@
 import React from 'react';
-import { motion as m } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import FooterCTASection from '../components/FooterCTASection';
 import ScheduleCallSection from '../components/ScheduleCallSection';
-import AnimatedText from '../components/AnimatedText';
 
 const projectImages = [
   "https://d1yei2z3i6k35z.cloudfront.net/2480677/69d79bc3a19f69.56808371_AbdulRashedPortfolio.png",
@@ -43,15 +41,9 @@ const projectImages = [
   "https://d1yei2z3i6k35z.cloudfront.net/2480677/69d79dcc86fe94.06302763_ProfessionalDogTraining3.png"
 ];
 
-const WorkImage = ({ url, index }: { url: string; index: number }) => {
+const WorkImage = ({ url }: { url: string }) => {
   return (
-    <m.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.6, delay: (index % 10) * 0.1, ease: [0.23, 1, 0.32, 1] }}
-      className="relative w-full aspect-square overflow-hidden rounded-[24px] border border-[#EEEEEE] bg-[#f9f9f9] group shadow-sm hover:shadow-xl transition-all duration-500"
-    >
+    <div className="relative w-full aspect-square overflow-hidden rounded-[24px] border border-[#EEEEEE] bg-[#f9f9f9] group shadow-sm hover:shadow-xl transition-all duration-500">
       <img
         src={url}
         alt="Work project"
@@ -59,7 +51,7 @@ const WorkImage = ({ url, index }: { url: string; index: number }) => {
         loading="lazy"
         decoding="async"
       />
-    </m.div>
+    </div>
   );
 };
 
@@ -72,37 +64,29 @@ const Portfolio = () => {
       <section className="w-full flex flex-col items-center pt-36 pb-16 px-6">
         <div className="w-full max-w-[1080px] px-0 md:px-11 flex flex-col gap-8 items-center">
           {/* Back button */}
-          <m.a
+          <a
             href="/"
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
             className="self-start flex items-center gap-2 text-black/40 hover:text-black/70 transition-colors text-sm font-medium"
           >
             <ArrowLeft className="w-4 h-4" />
             Back home
-          </m.a>
+          </a>
 
           {/* Heading */}
-          <div className="w-full max-w-[580px] self-center text-center flex flex-col gap-6">
-            <AnimatedText
-              as="h1"
-              text="My most recent work"
-              className="font-medium leading-[0.95] tracking-[-0.03em] justify-center"
-              style={{ fontSize: 'clamp(44px, 8vw, 72px)', color: 'rgb(0,0,0)' }}
-              mode="word"
-            />
+          <div className="w-full self-center text-center flex flex-col gap-6">
+            <h1
+              className="font-medium leading-[0.95] tracking-[-0.03em] whitespace-nowrap"
+              style={{ fontSize: 'clamp(32px, 6vw, 72px)', color: 'rgb(0,0,0)' }}
+            >
+              My most recent work
+            </h1>
 
-            {/* Subtitle */}
-            <m.p
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6, ease: [0.23, 1, 0.32, 1] }}
+            <p
               className="text-center font-medium tracking-[-0.02em] leading-[140%] text-black/50"
               style={{ fontSize: 'clamp(15px, 2.5vw, 18px)' }}
             >
               No fluff, just hard-hitting design projects.
-            </m.p>
+            </p>
           </div>
         </div>
       </section>
@@ -114,7 +98,7 @@ const Portfolio = () => {
       <section className="w-full max-w-[1120px] mx-auto px-6 md:px-11 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {projectImages.map((url, i) => (
-            <WorkImage key={`${url}-${i}`} url={url} index={i} />
+            <WorkImage key={`${url}-${i}`} url={url} />
           ))}
         </div>
       </section>
