@@ -48,6 +48,8 @@ const Index = () => {
         <PricingSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
         <FAQSection />
+        <div className="w-full h-px bg-[#E5E7EB]" />
+        <ContactSection />
       </div>
 
       <FooterCTASection />
