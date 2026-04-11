@@ -1,45 +1,300 @@
-import { m } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { m, AnimatePresence } from 'framer-motion';
+import './TestimonialSection.css';
+
+const tabsData = [
+  {
+    isBlack: false,
+    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    categories: ['Website Design', 'App Design', 'Branding'],
+    starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
+    text: '"Orbix Studio has created remarkable work for The Whitney building that helped us define not just this individual building but the new direction in which we are heading as a group"',
+    clientName: 'Tiyahnn Bryant',
+    clientInfo: 'CEO at RollUpLife Inc',
+    results: [
+      { title: '4X', text: 'Increase in design capacity' },
+      { title: '60%', text: 'Reduction in time to market' },
+      { title: '40+', text: 'Number of brands' }
+    ],
+    project: {
+      img: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69ce51a739f6cb07e47ab820_Thumb.avif',
+      title: 'GiveHub -',
+      text: 'Transparent Donation & Charity Platform'
+    },
+    navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699827c4746bbdc2b4eb2340_Mask%20group%20(2).svg'
+  },
+  {
+    isBlack: true,
+    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    categories: ['Website Design', 'App Design', 'Branding'],
+    starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
+    text: '"Understood what I needed and provided a professional and quick service. I would recommend."',
+    clientName: 'Daniel Proper',
+    clientInfo: 'CEO',
+    results: [
+      { title: '4X', text: 'Increase in design capacity' },
+      { title: '60%', text: 'Reduction in time to market' },
+      { title: '40+', text: 'Number of brands' }
+    ],
+    project: null,
+    navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830d2cecc16276f9148fb_Group%202087325261.svg'
+  },
+  {
+    isBlack: false,
+    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69a7f7ff11a9898f9ff9021f_ddd%202.svg',
+    categories: ['Website Design', 'App Design', 'Branding'],
+    starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
+    text: '"The team was very solution-oriented, proactive, engaged, and came up with intelligent workarounds for our specific requirements."',
+    clientName: 'Brynjar Glimsdal',
+    clientInfo: 'Product Manager E-Mobility, Circle K',
+    results: [
+      { title: '5.0', text: 'Rating', isStar: true },
+      { title: '60%', text: 'Reduction in time to market' },
+      { title: '38+', text: 'Number of brands' }
+    ],
+    project: null,
+    navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830adce7164e7db656296_Mask%20group%20(3).svg'
+  },
+  {
+    isBlack: true,
+    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69a80105b218e2913bdda027_ddd%201.svg',
+    categories: ['Website Design', 'App Design', 'Branding'],
+    starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
+    text: '"They were extremely easy to work with."',
+    clientName: 'Alexander Levit',
+    clientInfo: null,
+    results: [
+      { title: '5.0', text: null, isStar: true },
+      { title: '60%', text: 'Reduction in time to market' },
+      { title: '38+', text: 'Number of brands' }
+    ],
+    project: null,
+    navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830adcf7665bdd0de47fd_Group%202087325262.svg'
+  },
+  {
+    isBlack: false,
+    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    categories: ['Website Design', 'Website Design', 'Website Design'],
+    starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
+    text: '"Their service delivery and attention to detail were top-notch."',
+    clientName: 'Jessica Epley',
+    clientInfo: null,
+    results: [
+      { title: '4X', text: 'Increase in design capacity' },
+      { title: '60%', text: 'Reduction in time to market' },
+      { title: '40+', text: 'Number of brands' }
+    ],
+    project: null,
+    navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830add8dae04e23aa0742_Mask%20group%20(4).svg'
+  },
+  {
+    isBlack: true,
+    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    categories: ['Website Design', 'Website Design', 'Website Design'],
+    starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
+    text: '"The expertise of the designer and developer assigned to the project was clear."',
+    clientName: 'Robel Yemane',
+    clientInfo: 'Engineering Leader, Privilee',
+    results: [
+      { title: '4X', text: 'Increase in design capacity' },
+      { title: '60%', text: 'Reduction in time to market' },
+      { title: '40+', text: 'Number of brands' }
+    ],
+    project: null,
+    navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830ad357af7c68557c20f_Layer_1.svg'
+  },
+  {
+    isBlack: false,
+    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    categories: ['Website Design', 'Website Design', 'Website Design'],
+    starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
+    text: '"They\'re a multidimensional team that enables us to share and work with the team successfully."',
+    clientName: 'Laura Kornhauser',
+    clientInfo: null,
+    results: [
+      { title: '5.0', text: null, isStar: true },
+      { title: '60%', text: 'Reduction in time to market' },
+      { title: '38+', text: 'Number of brands' }
+    ],
+    project: null,
+    navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830adadfd9845374b5403_Mask%20group%20(5).svg'
+  },
+  {
+    isBlack: true,
+    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    categories: ['Website Design', 'Website Design', 'Website Design'],
+    starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
+    text: '"The team was very solution-oriented, proactive, engaged, and came up with intelligent workarounds for our specific requirements."',
+    clientName: 'Carlos Baltazar',
+    clientInfo: 'Office Operations & HR Manager, Provida Family Medicine',
+    results: [
+      { title: '5.0', text: null, isStar: true },
+      { title: '60%', text: 'Reduction in time to market' },
+      { title: '38+', text: 'Number of brands' }
+    ],
+    project: null,
+    navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699bc8763daa3c06f8f18dbf_Frame%20(18).svg'
+  }
+];
 
 const TestimonialSection = () => {
-  return (
-    <section className="relative bg-background py-16 sm:py-20 md:py-24 lg:py-28">
-      <div className="w-full px-8 sm:px-12 md:px-16 lg:px-20">
-        <m.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="max-w-full sm:max-w-2xl md:max-w-4xl mx-auto text-center"
-          style={{ willChange: "transform, opacity" }}
-        >
-          {/* Testimonial Quote */}
-          <blockquote className="mb-8 sm:mb-10 md:mb-12">
-            <p className="text-lg sm:text-xl md:text-2xl lg:text-[28px] font-medium mb-6 sm:mb-8 text-foreground line-clamp-3 px-2 sm:px-0" style={{
-              fontFamily: 'system-ui, -apple-system, sans-serif',
-              letterSpacing: '-0.01em',
-              lineHeight: '1.4'
-            }}>
-              "Working with Rasheed felt like having a seasoned design<br />
-              partner <span className="font-semibold">who truly understood our vision for Zazzle</span><br />
-              and brought it to life in ways we hadn't even imagined."
-            </p>
-          </blockquote>
+  const [activeTab, setActiveTab] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const DURATION = 4000;
+  
+  useEffect(() => {
+    let startTime = performance.now();
+    let rafId: number;
 
-          {/* Author Info */}
-          <div className="flex items-center justify-center gap-3 sm:gap-4">
-            <img
-              src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
-              alt="Thomas Weber"
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-border"
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="text-left">
-              <p className="text-base sm:text-lg font-semibold text-foreground">Thomas Weber</p>
-              <p className="text-xs sm:text-sm text-muted-foreground">Co-founder of Zazzle</p>
-            </div>
+    const frame = (now: number) => {
+      const elapsed = now - startTime;
+      const pct = Math.min(100, (elapsed / DURATION) * 100);
+      setProgress(pct);
+      
+      if (pct < 100) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+         setActiveTab(prev => (prev + 1) % tabsData.length);
+      }
+    };
+    
+    rafId = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(rafId);
+  }, [activeTab]);
+
+  return (
+    <section className="w-full bg-transparent py-[80px] px-6 font-sans min-h-[800px]">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-[92px]">
+      
+        {/* Heading */}
+        <h2 className="text-[clamp(40px,6vw,78px)] font-medium leading-[1.1] tracking-[-0.64px] capitalize m-0 text-[#000]">
+          Real results. Real stories. See why clients trust{' '}
+          <span className="font-ivyoradisplay">Orbix Studio.</span>
+        </h2>
+
+        {/* Tabs Wrapper */}
+        <div className="w-full max-w-[1080px] mx-auto relative pt-[90px]">
+          
+          <div className="relative overflow-visible">
+            <AnimatePresence mode="wait">
+              <m.div
+                key={activeTab}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4 }}
+                className="relative flex justify-center items-center w-full"
+              >
+                {/* Background Cards */}
+                <div className="absolute top-[-90px] w-[90%] h-[400px] bg-[#f1f1f1] rounded-[16px] z-[2] shadow-[0_-4px_20px_rgba(0,0,0,0.03)] border border-black/5"></div>
+                <div className={`absolute top-[-68px] w-[95%] h-[400px] rounded-[16px] z-[2] shadow-[0_-4px_25px_rgba(0,0,0,0.05)] border border-black/5 transition-colors duration-300 ${tabsData[activeTab].isBlack ? 'bg-[#e6e6e6]' : 'bg-[#010101]'}`}></div>
+
+                {/* Main Card */}
+                <div className={`relative z-[3] flex flex-col gap-6 w-full rounded-[16px] min-h-[485px] p-[24px_12px_12px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-black/5 transition-colors duration-300 ${
+                  tabsData[activeTab].isBlack ? 'bg-[#010101]' : 'bg-[#f1f1f1]'
+                }`}>
+                  
+                  {/* Top Bar */}
+                  <div className="flex justify-between items-center px-4">
+                    <div className="flex flex-wrap items-center gap-6">
+                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[28px] w-auto object-contain" />
+                      <div className="flex flex-wrap items-center gap-3">
+                        {tabsData[activeTab].categories.map((cat, i) => (
+                          <React.Fragment key={i}>
+                            <div className={`text-[13px] md:text-[16px] font-normal ${tabsData[activeTab].isBlack ? 'text-white/70' : 'text-black/55'}`}>
+                              {cat}
+                            </div>
+                            {i < tabsData[activeTab].categories.length - 1 && (
+                              <div className={`w-[5px] h-[5px] rounded-full shrink-0 ${tabsData[activeTab].isBlack ? 'bg-white' : 'bg-[#797979]'}`}></div>
+                            )}
+                          </React.Fragment>
+                        ))}
+                      </div>
+                    </div>
+                    <img 
+                      src={tabsData[activeTab].starIcon} 
+                      alt="Stars" 
+                      className={`w-[96px] h-[20px] hidden md:block shrink-0 ${tabsData[activeTab].isBlack ? 'invert' : ''}`} 
+                    />
+                  </div>
+
+                  {/* Bottom Content */}
+                  <div className={`flex flex-col gap-10 rounded-[12px] h-full min-h-[400px] p-[24px] md:p-[24px_40px] flex-1 shadow-sm transition-colors duration-300 ${
+                    tabsData[activeTab].isBlack ? 'bg-[#181818]' : 'bg-white'
+                  }`}>
+                    
+                    {/* Text */}
+                    <div className={`text-[clamp(20px,3vw,32px)] leading-[1.4] transition-colors ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
+                      {tabsData[activeTab].text}
+                    </div>
+
+                    {/* Client Info */}
+                    <div className="flex flex-wrap items-center gap-[12px]">
+                      <div className={`text-[18px] font-medium transition-colors ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
+                        {tabsData[activeTab].clientName}
+                      </div>
+                      {tabsData[activeTab].clientInfo && (
+                         <div className={`text-[16px] font-normal transition-colors ${tabsData[activeTab].isBlack ? 'text-white/60' : 'text-black/55'}`}>
+                           {tabsData[activeTab].clientInfo}
+                         </div>
+                      )}
+                    </div>
+
+                    {/* Project/Results Grid */}
+                    <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mt-auto w-full">
+                      
+                      <div className="flex flex-wrap items-end gap-6 md:gap-[42px]">
+                        {tabsData[activeTab].results.map((res, i) => (
+                          <div key={i} className="flex flex-col gap-1 md:gap-2.5">
+                            <div className={`font-ivyoradisplay text-[32px] md:text-[40px] font-medium leading-[0.9] transition-colors ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
+                              {res.title}
+                            </div>
+                            {res.text && (
+                              <div className={`text-[14px] leading-[1.28] transition-colors ${tabsData[activeTab].isBlack ? 'text-white/60' : 'text-black/54'}`}>
+                                {res.text}
+                              </div>
+                            )}
+                            {res.isStar && (
+                               <img src="https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69a7f6d239eb830aa7907708_Frame%202147241076.svg" alt="Rating" className="w-[127px] h-[23px] mt-2" />
+                            )}
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Project Card */}
+                      {tabsData[activeTab].project && (
+                         <div className="flex items-center gap-4 bg-[#f7f7f7] rounded-[12px] p-2.5 w-full max-w-[365px] shrink-0 border border-black/5 shadow-sm">
+                            <div className="w-[118px] shrink-0">
+                               <img src={tabsData[activeTab].project.img} alt="Project" className="w-full rounded-[8px] block shadow-sm" />
+                            </div>
+                            <div className="flex flex-col">
+                               <h3 className="text-[#636363] text-[18px] md:text-[20px] font-normal tracking-[-0.2px] m-0 mb-1 opacity-80">
+                                 {tabsData[activeTab].project.title}
+                               </h3>
+                               <div className="text-[14px] md:text-[16px] font-normal tracking-[-0.16px] text-black">
+                                 {tabsData[activeTab].project.text}
+                               </div>
+                            </div>
+                         </div>
+                      )}
+
+                    </div>
+
+                  </div>
+                </div>
+              </m.div>
+            </AnimatePresence>
           </div>
-        </m.div>
+
+          {/* Progress Bar */}
+          <div className="w-full h-[3px] bg-[#e0e0e0] rounded-[2px] overflow-hidden mt-12 mb-4">
+            <div 
+              className="h-full bg-[#010101] rounded-[2px] transition-all duration-[50ms] ease-linear"
+              style={{ width: `${progress}%` }}
+            ></div>
+          </div>
+
+        </div>
       </div>
     </section>
   );

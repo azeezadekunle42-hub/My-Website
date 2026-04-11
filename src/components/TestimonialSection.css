@@ -1,0 +1,19 @@
+@font-face {
+  font-family: 'Ivyoradisplay';
+  src: url('https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69b794c6d5fcd26f90d16a61_fonnts.com-Ivy-Ora-Text-%20%5C(3%5C).woff2') format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivyoradisplay';
+  src: url('https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69b91b694fde0c6a0c60f722_fonnts.com-Ivy-Ora-Display-%20%5C(2%5C).woff2') format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+.font-ivyoradisplay {
+  font-family: 'Ivyoradisplay', Arial, sans-serif;
+  font-style: italic;
+  font-weight: 400;
+}
