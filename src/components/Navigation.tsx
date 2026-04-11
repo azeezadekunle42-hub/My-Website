@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, Home, LayoutGrid, MessageCircle, Mail, CalendarDays } from 'lucide-react';
+import { ShoppingBag, Home, LayoutGrid, MessageCircle, Mail, CalendarDays, MonitorSmartphone, LayoutTemplate } from 'lucide-react';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,8 +13,8 @@ const Navigation = () => {
 
   const navLinks = [
     { href: '/work', label: 'Work' },
-    { href: '#services', label: 'Services' },
-    { href: '#pricing', label: 'Pricing' },
+    { href: '/#services', label: 'Services' },
+    { href: '/#pricing', label: 'Pricing' },
     { href: '/template', label: 'Shop', hasHover: true },
   ];
 
@@ -101,61 +101,92 @@ const Navigation = () => {
                   </div>
                   <m.span
                     layoutId="nav-name"
-                    className="font-semibold text-black overflow-hidden whitespace-nowrap text-[14px] tracking-tight max-w-[200px] opacity-100 ml-1"
+                    className="font-semibold text-black overflow-hidden whitespace-nowrap text-[14px] tracking-tight opacity-100 ml-1 flex items-center"
                   >
                     Smart Digital Idea
                   </m.span>
                 </m.div>
               </a>
 
-              {/* Desktop Links */}
-              <div
-                className={`hidden md:flex items-center gap-8 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${isCollapsed ? 'max-w-0 opacity-0' : 'max-w-[600px] opacity-100'
-                  }`}
-              >
-                {navLinks.map((link, index) => (
-                  <div key={link.href} className="relative group flex items-center">
-                    <a
-                      href={link.href}
-                      onClick={(e) => e.stopPropagation()}
-                      className={`text-black hover:text-[#6b7280] transition-all duration-300 font-semibold text-[14px] whitespace-nowrap flex items-center gap-1.5 ${!isCollapsed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[10px]'
-                      }`}
-                      style={{
-                        transitionDelay: `${index * 50}ms`
-                      }}
-                    >
-                      {link.label}
-                      {link.hasHover && <ShoppingBag className="w-4 h-4 text-[#828282] group-hover:text-black transition-colors" />}
-                    </a>
-                    
-                    {/* Shop Hover Card Wrapper */}
-                    {link.hasHover && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 z-50">
-                        <div className="w-[230px] h-[250px] bg-[#f0f0f0] rounded-[10px] p-2 pb-[13px] flex flex-col items-center gap-3 shadow-[0px_20px_60px_10px_rgba(181,181,181,0.2)] relative">
-                          <div className="w-full flex-1 relative rounded-[6px] overflow-hidden">
-                            <img src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" alt="gif" className="w-full h-full object-cover" />
-                          </div>
-                          <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-1.5 shadow-md z-10 w-9 h-9 flex items-center justify-center">
-                            <ShoppingBag className="w-5 h-5 text-black" strokeWidth={1.5} />
-                          </div>
-                          <div className="flex flex-col items-center mt-auto whitespace-pre">
-                            <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#292929]" style={{ fontFamily: "'Inter', sans-serif" }}>Kim Jong Un</p>
-                            <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#2d2d2d]" style={{ fontFamily: "'Inter', sans-serif" }}>Shop Coming Soon</p>
+              {/* Desktop Links Container */}
+              <div className="flex items-center overflow-hidden">
+                <div
+                  className={`hidden md:flex items-center overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${isCollapsed ? 'max-w-0 opacity-0 gap-0' : 'max-w-[600px] opacity-100 gap-8'
+                    }`}
+                >
+                  {navLinks.map((link, index) => (
+                    <div key={link.href} className="relative group flex items-center">
+                      <a
+                        href={link.href}
+                        onClick={(e) => e.stopPropagation()}
+                        className={`text-black hover:text-[#6b7280] transition-all duration-300 font-semibold text-[14px] whitespace-nowrap flex items-center gap-1.5 ${!isCollapsed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[10px]'
+                        }`}
+                        style={{
+                          transitionDelay: `${index * 50}ms`
+                        }}
+                      >
+                        {link.label}
+                        {link.hasHover && <ShoppingBag className="w-4 h-4 text-[#828282] group-hover:text-black transition-colors" />}
+                      </a>
+                      
+                      {/* Shop Hover Card Wrapper */}
+                      {link.hasHover && (
+                        <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 z-50">
+                          <div className="w-[230px] h-[250px] bg-[#f0f0f0] rounded-[10px] p-2 pb-[13px] flex flex-col items-center gap-3 shadow-[0px_20px_60px_10px_rgba(181,181,181,0.2)] relative">
+                            <div className="w-full flex-1 relative rounded-[6px] overflow-hidden">
+                              <img src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" alt="gif" className="w-full h-full object-cover" />
+                            </div>
+                            <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-1.5 shadow-md z-10 w-9 h-9 flex items-center justify-center">
+                              <ShoppingBag className="w-5 h-5 text-black" strokeWidth={1.5} />
+                            </div>
+                            <div className="flex flex-col items-center mt-auto whitespace-pre">
+                              <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#292929]" style={{ fontFamily: "'Inter', sans-serif" }}>Kim Jong Un</p>
+                              <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#2d2d2d]" style={{ fontFamily: "'Inter', sans-serif" }}>Shop Coming Soon</p>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
-                ))}
-                <a
-                  href="#contact"
-                  onClick={(e) => e.stopPropagation()}
-                  className={`text-black font-semibold text-[14px] px-4 py-1.5 rounded-full border border-[#D9D9D9] bg-[#FAFAFA] hover:bg-muted transition-all duration-300 shadow-sm whitespace-nowrap ${!isCollapsed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[10px]'
-                    }`}
-                  style={{ transitionDelay: `${navLinks.length * 50}ms` }}
-                >
-                  Contact
-                </a>
+                      )}
+                    </div>
+                  ))}
+                  <a
+                    href="/contact"
+                    onClick={(e) => e.stopPropagation()}
+                    className={`text-black font-semibold text-[14px] px-4 py-1.5 rounded-full border border-[#D9D9D9] bg-[#FAFAFA] hover:bg-muted transition-all duration-300 shadow-sm whitespace-nowrap ${!isCollapsed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[10px]'
+                      }`}
+                    style={{ transitionDelay: `${navLinks.length * 50}ms` }}
+                  >
+                    Contact
+                  </a>
+                </div>
+
+                {/* Collapsed Dot Indicator */}
+                <AnimatePresence>
+                  {isCollapsed && (
+                    <m.div
+                      initial={{ opacity: 0, width: 0, scale: 0.5 }}
+                      animate={{ opacity: 1, width: 'auto', scale: 1 }}
+                      exit={{ opacity: 0, width: 0, scale: 0.5 }}
+                      transition={{ duration: 0.4 }}
+                      className="hidden md:flex items-center gap-[4px] ml-1 pr-1 overflow-visible w-[24px] h-[24px]"
+                    >
+                      <m.div 
+                        animate={{ y: [0, -3, 0] }} 
+                        transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut", delay: 0 }} 
+                        className="w-[6px] h-[6px] rounded-full bg-[#828282]" 
+                      />
+                      <m.div 
+                        animate={{ y: [0, -3, 0] }} 
+                        transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut", delay: 0.2 }} 
+                        className="w-[6px] h-[6px] rounded-full bg-[#141414]" 
+                      />
+                      <m.div 
+                        animate={{ y: [0, -3, 0] }} 
+                        transition={{ repeat: Infinity, duration: 0.8, ease: "easeInOut", delay: 0.4 }} 
+                        className="w-[6px] h-[6px] rounded-full bg-[#828282]" 
+                      />
+                    </m.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </m.div>
@@ -202,37 +233,51 @@ const Navigation = () => {
           {/* Portfolio */}
           <a 
             href="/work" 
-            onClick={() => setActiveTab('#work')} 
-            className={`flex items-center justify-center transition-all ${activeTab === '#work' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
+            onClick={() => setActiveTab('/work')} 
+            className={`relative flex items-center justify-center transition-all ${activeTab === '/work' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
           >
-             <LayoutGrid className="w-6 h-6" strokeWidth={activeTab === '#work' ? 2.5 : 2} />
+            {activeTab === '/work' && (
+               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
+            )}
+             <MonitorSmartphone className="w-6 h-6" strokeWidth={activeTab === '/work' ? 2.5 : 2} />
           </a>
 
           {/* Shop */}
           <a 
             href="/template" 
             onClick={() => setActiveTab('/template')} 
-            className={`flex items-center justify-center transition-all ${activeTab === '/template' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
+            className={`relative flex items-center justify-center transition-all ${activeTab === '/template' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
           >
-             <ShoppingBag className="w-6 h-6" strokeWidth={activeTab === '/template' ? 2.5 : 2} />
+            {activeTab === '/template' && (
+               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
+            )}
+             <LayoutTemplate className="w-6 h-6" strokeWidth={activeTab === '/template' ? 2.5 : 2} />
           </a>
 
           {/* Contact */}
           <a 
-            href="#contact" 
-            onClick={() => setActiveTab('#contact')} 
-            className={`flex items-center justify-center transition-all ${activeTab === '#contact' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
+            href="/contact" 
+            onClick={() => setActiveTab('/contact')} 
+            className={`relative flex items-center justify-center transition-all ${activeTab === '/contact' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
           >
-             <MessageCircle className="w-6 h-6" strokeWidth={activeTab === '#contact' ? 2.5 : 2} />
+            {activeTab === '/contact' && (
+               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
+            )}
+             <MessageCircle className="w-6 h-6" strokeWidth={activeTab === '/contact' ? 2.5 : 2} />
           </a>
 
           {/* Profile Image */}
           <a 
             href="/" 
             onClick={() => setActiveTab('profile')} 
-            className={`w-7 h-7 rounded-full overflow-hidden flex-shrink-0 transition-all ${activeTab === 'profile' ? 'border-2 border-black' : 'border-2 border-transparent'}`}
+            className="relative flex items-center justify-center transition-all"
           >
-            <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Profile" className="w-full h-full object-cover" />
+            {activeTab === 'profile' && (
+               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
+            )}
+            <div className={`w-7 h-7 rounded-full overflow-hidden flex-shrink-0 transition-all ${activeTab === 'profile' ? 'border-2 border-black' : 'border-2 border-transparent'}`}>
+              <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Profile" className="w-full h-full object-cover" />
+            </div>
           </a>
         </div>
       </m.nav>

@@ -70,7 +70,7 @@ const WorkExperienceSection = () => {
         </div>
 
         {/* Upwork Reviews Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
           {reviews.map((img, idx) => (
             <m.div
               key={idx}
@@ -78,15 +78,56 @@ const WorkExperienceSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: idx * 0.1 }}
-              className="rounded-2xl overflow-hidden border border-[#E5E7EB] shadow-sm hover:shadow-md transition-shadow group"
+              className="bg-white rounded-[32px] border border-[#E5E7EB] shadow-[0px_10px_30px_-10px_rgba(0,0,0,0.05)] p-6 md:p-8 flex flex-col gap-6 group hover:shadow-xl transition-all duration-500"
             >
-              <img
-                src={img}
-                alt={`Upwork Review ${idx + 1}`}
-                className="w-full h-auto object-contain group-hover:scale-[1.02] transition-transform duration-500"
-                loading="lazy"
-                decoding="async"
-              />
+              {/* Header */}
+              <div className="flex items-center justify-between border-b border-[#F5F5F7] pb-4">
+                <div className="flex items-center gap-3">
+                  <img 
+                    src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/1280px-Upwork-logo.svg.png" 
+                    className="h-[18px] md:h-[22px] object-contain" 
+                    alt="Upwork"
+                  />
+                  <div className="hidden sm:flex items-center gap-2 text-[#A1A1AA] text-[11px] font-medium uppercase tracking-wider">
+                    <span className="w-1 h-1 rounded-full bg-[#DEDEDE]" />
+                    <span>Website Design</span>
+                    <span className="w-1 h-1 rounded-full bg-[#DEDEDE]" />
+                    <span>Sales Funnel</span>
+                    <span className="w-1 h-1 rounded-full bg-[#DEDEDE]" />
+                    <span>Strategy</span>
+                  </div>
+                </div>
+                <div className="flex gap-0.5">
+                  {[1, 2, 3, 4, 5].map((i) => (
+                    <svg key={i} className="w-3.5 h-3.5 fill-black" viewBox="0 0 20 20">
+                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                    </svg>
+                  ))}
+                </div>
+              </div>
+
+              {/* Middle Image (The Review Screenshot) */}
+              <div className="flex flex-col items-center justify-center flex-1 py-4">
+                <div className="relative w-full rounded-xl overflow-hidden shadow-sm border border-[#F0F0F0] bg-white group-hover:shadow-md transition-shadow">
+                  <img
+                    src={img}
+                    alt={`Upwork Review ${idx + 1}`}
+                    className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-[1.03]"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+
+              {/* Text Under It */}
+              <div className="flex flex-col gap-1 text-center border-t border-[#F5F5F7] pt-4">
+                <p className="text-[13px] font-bold text-black uppercase tracking-tight" style={{ fontFamily: '"Outfit", sans-serif' }}>
+                  Verifed 5.0 Star Project
+                </p>
+                <p className="text-[12px] text-[#71717A] font-medium">
+                  Successful Collaboration on Upwork
+                </p>
+              </div>
             </m.div>
           ))}
         </div>

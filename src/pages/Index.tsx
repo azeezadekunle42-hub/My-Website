@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import AnimatedBackground from '@/components/AnimatedBackground';
 import HeroSection from '@/components/HeroSection';
@@ -11,17 +12,37 @@ import ServicesGridSection from '@/components/ServicesGridSection';
 import AboutSection from '@/components/AboutSection';
 import PricingSection from '@/components/PricingSection';
 import FAQSection from '@/components/FAQSection';
-import ContactSection from "@/components/ContactSection";
-import FooterCTASection from "@/components/FooterCTASection";
+import FooterCTASection from '@/components/FooterCTASection';
 import FloatingActions from "@/components/FloatingActions";
 import BottomBlur from "@/components/BottomBlur";
 
 const Index = () => {
   const [isMounted, setIsMounted] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (isMounted && location.hash) {
+      const id = location.hash.replace('#', '');
+      const element = document.getElementById(id);
+      if (element) {
+        // Initial quick scroll
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+        
+        // Wait longer for images/layout to settle and scroll again for accuracy
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 600);
+      }
+    } else if (isMounted && !location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [isMounted, location.hash]);
 
   if (!isMounted) return <div className="bg-background min-h-screen" />;
 
@@ -48,8 +69,7 @@ const Index = () => {
         <PricingSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
         <FAQSection />
-        <div className="w-full h-px bg-[#E5E7EB]" />
-        <ContactSection />
+        <div className="pb-20" />
       </div>
 
       <FooterCTASection />
