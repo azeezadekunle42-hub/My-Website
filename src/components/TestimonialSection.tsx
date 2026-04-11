@@ -201,7 +201,7 @@ const TestimonialSection = () => {
                   {/* Top Bar */}
                   <div className="flex justify-between items-center px-4">
                     <div className="flex flex-wrap items-center gap-6">
-                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[28px] w-auto object-contain" />
+                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[36px] w-auto object-contain" />
                       <div className="flex flex-wrap items-center gap-3">
                         {tabsData[activeTab].categories.map((cat, i) => (
                           <React.Fragment key={i}>
