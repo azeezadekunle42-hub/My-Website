@@ -93,8 +93,8 @@ const PricingSection = () => {
     const leftReviewName = isWebsite ? 'Paul Wachu' : 'Imran Alif';
     const leftReviewCompany = isWebsite ? 'Founder at Pagapol' : 'Founder at Itevs';
     const leftReviewText = isWebsite 
-        ? "Working with Tanvir was an absolute joy. His ability to capture and bring to life my ideas into visually was amazing for exceptional job." 
-        : "Tanvir is perhaps the most professional and nice experience I've heard had in the design market. I would highly recommend him.";
+        ? "Working with Lekan was an absolute joy. His ability to capture and bring to life my ideas into visually was amazing for exceptional job." 
+        : "Lekan is perhaps the most professional and nice experience I've heard had in the design market. I would highly recommend him.";
 
     const leftFeaturesBase = isWebsite ? [
         '2 Week Delivery + Revision',
@@ -160,7 +160,7 @@ const PricingSection = () => {
     const rightReviewCompany = isWebsite ? 'Founder at Clymb' : 'Fiverr Client';
     const rightReviewText = isWebsite 
         ? "He worked really hard to make sure I was satisfied. Even provided additional work & made everything easy for me."
-        : "Tanvir delivered excellent work and was super patient with me till I was happy with the results. Will come again & want to work with him.";
+        : "Lekan delivered excellent work and was super patient with me till I was happy with the results. Will come again & want to work with him.";
 
     const rightFeaturesBase = isWebsite ? [
         { text: '3 Week Delivery + Revision', type: 'light' },
@@ -331,8 +331,8 @@ const PricingSection = () => {
                                 </div>
 
                                 {/* CTA Button Left */}
-                                <a href="https://cal.com/heytanvir/30m" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 px-6 py-[19px] rounded-[14px] cursor-pointer w-full transition-opacity duration-150 hover:opacity-90 bg-black shadow-[inset_0_0_30px_rgba(255,255,255,0.4)] mt-[5px]">
-                                    <span className="text-[18px] font-medium tracking-tight text-white whitespace-nowrap">Book a Call with Tanvir</span>
+                                <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 px-6 py-[19px] rounded-[14px] cursor-pointer w-full transition-opacity duration-150 hover:opacity-90 bg-black shadow-[inset_0_0_30px_rgba(255,255,255,0.4)] mt-[5px]">
+                                    <span className="text-[18px] font-medium tracking-tight text-white whitespace-nowrap">Book a Call with Lekan</span>
                                     <svg className="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M15.0378 6.34317L13.6269 7.76069L16.8972 11.0157L3.29211 11.0293L3.29413 13.0293L16.8619 13.0157L13.6467 16.2459L15.0643 17.6568L20.7079 11.9868L15.0378 6.34317Z" fill="white"/>
                                     </svg>
@@ -453,11 +453,11 @@ const PricingSection = () => {
                                 </div>
 
                                 {/* CTA Button Right */}
-                                <a href="https://cal.com/heytanvir/30m" target="_blank" rel="noopener noreferrer" 
+                                <a href="https://cal.com/smartdigitalidea/call" target="_blank" rel="noopener noreferrer" 
                                     className="flex items-center justify-center gap-2 px-6 py-[19px] rounded-[14px] cursor-pointer w-full transition-opacity duration-150 hover:opacity-90 shadow-[inset_0_0_30px_rgba(255,255,255,0.6)] mt-[5px]"
                                     style={isWebsite ? { backgroundColor: '#ff6b35', boxShadow: 'none' } : { backgroundColor: 'transparent' }}
                                 >
-                                    <span className="text-[18px] font-medium tracking-tight text-white whitespace-nowrap">Book a Call with Tanvir</span>
+                                    <span className="text-[18px] font-medium tracking-tight text-white whitespace-nowrap">Book a Call with Lekan</span>
                                     <svg className="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M15.0378 6.34317L13.6269 7.76069L16.8972 11.0157L3.29211 11.0293L3.29413 13.0293L16.8619 13.0157L13.6467 16.2459L15.0643 17.6568L20.7079 11.9868L15.0378 6.34317Z" fill="white"/>
                                     </svg>
