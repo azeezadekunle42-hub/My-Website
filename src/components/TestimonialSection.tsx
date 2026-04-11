@@ -41,7 +41,7 @@ const tabsData = [
   },
   {
     isBlack: false,
-    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69a7f7ff11a9898f9ff9021f_ddd%202.svg',
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69da7651dfa5c7.87932243_603459ac924304141037f63c_google-review-removebg-preview.png',
     categories: ['Website Design', 'App Design', 'Branding'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"The team was very solution-oriented, proactive, engaged, and came up with intelligent workarounds for our specific requirements."',
@@ -201,7 +201,7 @@ const TestimonialSection = () => {
                   {/* Top Bar */}
                   <div className="flex justify-between items-center px-4">
                     <div className="flex flex-wrap items-center gap-6">
-                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[36px] w-auto object-contain" />
+                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[47px] w-auto object-contain" />
                       <div className="flex flex-wrap items-center gap-3">
                         {tabsData[activeTab].categories.map((cat, i) => (
                           <React.Fragment key={i}>
