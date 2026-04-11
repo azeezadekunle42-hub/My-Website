@@ -6,35 +6,31 @@ const tabsData = [
   {
     isBlack: false,
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
-    categories: ['Website Design', 'App Design', 'Branding'],
+    categories: ['ClickFunnels', 'Sales Funnel', 'Website Design'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"Orbix Studio has created remarkable work for The Whitney building that helped us define not just this individual building but the new direction in which we are heading as a group"',
-    clientName: 'Tiyahnn Bryant',
-    clientInfo: 'CEO at RollUpLife Inc',
+    text: '"⚠️⚠️ attention everybody⚠️⚠️ Rasheed is probably one of the best freelancer I EVER worked with⚡⚡💯💯 I am not being dramatic once again this is my second amazing review I have to give to this guy!!! He is truly an expert when it comes to clickfunnels he helped me out a guide me we even did a zoom call!!! He walk me through the process and boy I am so grateful he\'s in my life he\'s helping me out and I\'m going to 100% work with him again if I need any help on clickfunnels!!!💯💯"',
+    clientName: 'Raheen',
+    clientInfo: 'Verified Upwork Client',
     results: [
-      { title: '4X', text: 'Increase in design capacity' },
-      { title: '60%', text: 'Reduction in time to market' },
-      { title: '40+', text: 'Number of brands' }
+      { title: '5.0', text: null, isStar: true },
+      { title: '2nd', text: 'Repeat hire' },
+      { title: '100%', text: 'Job success' }
     ],
-    project: {
-      img: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69ce51a739f6cb07e47ab820_Thumb.avif',
-      title: 'GiveHub -',
-      text: 'Transparent Donation & Charity Platform'
-    },
+    project: null,
     navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699827c4746bbdc2b4eb2340_Mask%20group%20(2).svg'
   },
   {
     isBlack: true,
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
-    categories: ['Website Design', 'App Design', 'Branding'],
+    categories: ['Groovekart', 'E-commerce', 'Website Design'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"Understood what I needed and provided a professional and quick service. I would recommend."',
-    clientName: 'Daniel Proper',
-    clientInfo: 'CEO',
+    text: '"Rasheed was a pleasure to work with. He built out our Groovekart site quickly and to spec. We will be back to use him again!"',
+    clientName: 'Steven Sims',
+    clientInfo: 'Verified Upwork Client',
     results: [
-      { title: '4X', text: 'Increase in design capacity' },
-      { title: '60%', text: 'Reduction in time to market' },
-      { title: '40+', text: 'Number of brands' }
+      { title: '5.0', text: null, isStar: true },
+      { title: 'Fast', text: 'Delivery speed' },
+      { title: '100%', text: 'Job success' }
     ],
     project: null,
     navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830d2cecc16276f9148fb_Group%202087325261.svg'
@@ -74,15 +70,15 @@ const tabsData = [
   {
     isBlack: false,
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
-    categories: ['Website Design', 'Website Design', 'Website Design'],
+    categories: ['Website Design', 'Funnel', 'Branding'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"Their service delivery and attention to detail were top-notch."',
-    clientName: 'Jessica Epley',
-    clientInfo: null,
+    text: '"Awesome to work with. Communication was great and the job was done to perfection. 5 stars"',
+    clientName: 'Justin Wright',
+    clientInfo: 'Verified Upwork Client',
     results: [
-      { title: '4X', text: 'Increase in design capacity' },
-      { title: '60%', text: 'Reduction in time to market' },
-      { title: '40+', text: 'Number of brands' }
+      { title: '5.0', text: null, isStar: true },
+      { title: 'Perfect', text: 'Job completion' },
+      { title: '100%', text: 'Job success' }
     ],
     project: null,
     navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830add8dae04e23aa0742_Mask%20group%20(4).svg'
@@ -90,15 +86,15 @@ const tabsData = [
   {
     isBlack: true,
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
-    categories: ['Website Design', 'Website Design', 'Website Design'],
+    categories: ['Website Design', 'Branding', 'Strategy'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"The expertise of the designer and developer assigned to the project was clear."',
-    clientName: 'Robel Yemane',
-    clientInfo: 'Engineering Leader, Privilee',
+    text: '"Absolutely one of the best people I have worked with in the outsourcing world. Rasheed was fast and efficient and beat my deadline by numerous days. I will rehire him again."',
+    clientName: 'Brinley Barton',
+    clientInfo: 'Verified Upwork Client',
     results: [
-      { title: '4X', text: 'Increase in design capacity' },
-      { title: '60%', text: 'Reduction in time to market' },
-      { title: '40+', text: 'Number of brands' }
+      { title: '5.0', text: null, isStar: true },
+      { title: 'Days', text: 'Ahead of deadline' },
+      { title: '100%', text: 'Job success' }
     ],
     project: null,
     navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830ad357af7c68557c20f_Layer_1.svg'
@@ -106,15 +102,15 @@ const tabsData = [
   {
     isBlack: false,
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
-    categories: ['Website Design', 'Website Design', 'Website Design'],
+    categories: ['Website Design', 'Funnel', 'Strategy'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"They\'re a multidimensional team that enables us to share and work with the team successfully."',
-    clientName: 'Laura Kornhauser',
-    clientInfo: null,
+    text: '"Rasheed works really hard to make you happy!! He is very quick to respond and his turnaround time is great too!! I will continue to hire Rasheed for many more projects."',
+    clientName: 'Barb Cristina',
+    clientInfo: 'Verified Upwork Client',
     results: [
       { title: '5.0', text: null, isStar: true },
-      { title: '60%', text: 'Reduction in time to market' },
-      { title: '38+', text: 'Number of brands' }
+      { title: 'Fast', text: 'Response time' },
+      { title: '100%', text: 'Job success' }
     ],
     project: null,
     navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699830adadfd9845374b5403_Mask%20group%20(5).svg'
@@ -122,15 +118,15 @@ const tabsData = [
   {
     isBlack: true,
     logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
-    categories: ['Website Design', 'Website Design', 'Website Design'],
+    categories: ['Website Design', 'Branding', 'Strategy'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"The team was very solution-oriented, proactive, engaged, and came up with intelligent workarounds for our specific requirements."',
-    clientName: 'Carlos Baltazar',
-    clientInfo: 'Office Operations & HR Manager, Provida Family Medicine',
+    text: '"Rasheed is amazing to work with, attentive and with genuine focus towards exceeding expectations. Talented and clever in his trade. Highly recommend."',
+    clientName: 'Ed Scott',
+    clientInfo: 'Verified Upwork Client',
     results: [
       { title: '5.0', text: null, isStar: true },
-      { title: '60%', text: 'Reduction in time to market' },
-      { title: '38+', text: 'Number of brands' }
+      { title: 'Top', text: 'Rated freelancer' },
+      { title: '100%', text: 'Job success' }
     ],
     project: null,
     navIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/699bc8763daa3c06f8f18dbf_Frame%20(18).svg'
