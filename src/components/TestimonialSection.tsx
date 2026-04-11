@@ -5,7 +5,7 @@ import './TestimonialSection.css';
 const tabsData = [
   {
     isBlack: false,
-    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
     categories: ['Website Design', 'App Design', 'Branding'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"Orbix Studio has created remarkable work for The Whitney building that helped us define not just this individual building but the new direction in which we are heading as a group"',
@@ -25,7 +25,7 @@ const tabsData = [
   },
   {
     isBlack: true,
-    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
     categories: ['Website Design', 'App Design', 'Branding'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"Understood what I needed and provided a professional and quick service. I would recommend."',
@@ -57,7 +57,7 @@ const tabsData = [
   },
   {
     isBlack: true,
-    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69a80105b218e2913bdda027_ddd%201.svg',
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69da7651dfa5c7.87932243_603459ac924304141037f63c_google-review-removebg-preview.png',
     categories: ['Website Design', 'App Design', 'Branding'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"They were extremely easy to work with."',
@@ -73,7 +73,7 @@ const tabsData = [
   },
   {
     isBlack: false,
-    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
     categories: ['Website Design', 'Website Design', 'Website Design'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"Their service delivery and attention to detail were top-notch."',
@@ -89,7 +89,7 @@ const tabsData = [
   },
   {
     isBlack: true,
-    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
     categories: ['Website Design', 'Website Design', 'Website Design'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"The expertise of the designer and developer assigned to the project was clear."',
@@ -105,7 +105,7 @@ const tabsData = [
   },
   {
     isBlack: false,
-    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
     categories: ['Website Design', 'Website Design', 'Website Design'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"They\'re a multidimensional team that enables us to share and work with the team successfully."',
@@ -121,7 +121,7 @@ const tabsData = [
   },
   {
     isBlack: true,
-    logo: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996ccaa70463fb72bf1633a_Logos.svg',
+    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
     categories: ['Website Design', 'Website Design', 'Website Design'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"The team was very solution-oriented, proactive, engaged, and came up with intelligent workarounds for our specific requirements."',
