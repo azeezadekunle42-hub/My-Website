@@ -167,10 +167,14 @@ const TestimonialSection = () => {
       <div className="max-w-[1200px] mx-auto flex flex-col gap-[92px]">
       
         {/* Heading */}
-        <h2 className="text-[clamp(32px,4vw,52px)] font-medium leading-[1.1] tracking-[-0.64px] capitalize m-0 text-[#000]">
-          Real results. Real stories. See why clients trust{' '}
-          <span className="font-ivyoradisplay">Smart Digital Idea.</span>
-        </h2>
+        <div className="flex flex-col items-center sm:items-start md:items-center text-center">
+          <h2 className="text-[clamp(1.6rem,6.6vw,2rem)] sm:text-[54px] md:text-[68px] font-bold leading-[1.1] tracking-[-0.04em] text-black m-0">
+            Real results. Real stories.
+          </h2>
+          <h2 className="text-[clamp(1.6rem,6.6vw,2rem)] sm:text-[54px] md:text-[68px] font-bold leading-[1.1] tracking-[-0.04em] text-gray-400 m-0">
+            See why clients trust <span className="font-ivyoradisplay text-black ml-1 sm:ml-2">Smart Digital Idea.</span>
+          </h2>
+        </div>
 
         {/* Tabs Wrapper */}
         <div className="w-full max-w-[1080px] mx-auto relative pt-[90px]">
