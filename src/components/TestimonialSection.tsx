@@ -169,7 +169,7 @@ const TestimonialSection = () => {
         {/* Heading */}
         <h2 className="text-[clamp(40px,6vw,78px)] font-medium leading-[1.1] tracking-[-0.64px] capitalize m-0 text-[#000]">
           Real results. Real stories. See why clients trust{' '}
-          <span className="font-ivyoradisplay">Orbix Studio.</span>
+          <span className="font-ivyoradisplay">Smart Digital Idea.</span>
         </h2>
 
         {/* Tabs Wrapper */}
