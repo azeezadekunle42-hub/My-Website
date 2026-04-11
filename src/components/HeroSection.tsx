@@ -67,18 +67,14 @@ const HeroSection = () => {
                 { text: "High-Value ", className: "bg-gradient-to-r from-[#FF6B36] to-[#16181D] bg-clip-text text-transparent" },
                 { text: "Clients With A Website That Does The Selling For You" }
               ]}
-              className="text-[clamp(1rem,6.2vw,1.75rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.3] mb-4 sm:mb-6 tracking-[-0.04em] text-[#111111] font-bold lg:max-w-[1000px] justify-center"
-              style={{
-                fontFamily: "'Plus Jakarta Sans', sans-serif"
-              }}
+              className="text-[clamp(1rem,6.2vw,1.75rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.3] mb-4 sm:mb-6 tracking-[-0.04em] text-foreground font-bold lg:max-w-[1000px] justify-center font-sans"
               mode="word"
             />
 
             <AnimatedText
               as="p"
               text="We help service-based businesses attract clients with strategic branded websites + systems."
-              className="text-[clamp(0.875rem,4vw,1.1rem)] sm:text-[16px] leading-[26px] font-medium text-[#4b5563] mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none text-center"
-              style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
+              className="text-[clamp(0.875rem,4vw,1.1rem)] sm:text-[16px] leading-[26px] font-medium text-muted-foreground mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none text-center font-sans"
               mode="line"
               delay={0.6}
             />

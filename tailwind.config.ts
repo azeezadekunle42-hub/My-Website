@@ -98,7 +98,7 @@ export default {
         "scale-in": "scale-in 0.3s ease-out forwards",
       },
       fontFamily: {
-        sans: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+        sans: ["'Plus Jakarta Sans'", 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
       },
     },
   },
