@@ -167,7 +167,7 @@ const TestimonialSection = () => {
       <div className="max-w-[1200px] mx-auto flex flex-col gap-[92px]">
       
         {/* Heading */}
-        <h2 className="text-[clamp(40px,6vw,78px)] font-medium leading-[1.1] tracking-[-0.64px] capitalize m-0 text-[#000]">
+        <h2 className="text-[clamp(32px,4vw,52px)] font-medium leading-[1.1] tracking-[-0.64px] capitalize m-0 text-[#000]">
           Real results. Real stories. See why clients trust{' '}
           <span className="font-ivyoradisplay">Smart Digital Idea.</span>
         </h2>
