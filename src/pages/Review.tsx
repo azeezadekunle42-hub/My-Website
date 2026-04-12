@@ -214,6 +214,8 @@ const Review = () => {
                     src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHRneXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/GeimqsH0TLDt4tScGw/giphy.gif" 
                     alt="Thank you meme" 
                     className="w-full h-full object-cover"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="flex flex-col gap-4">

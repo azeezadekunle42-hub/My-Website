@@ -39,6 +39,7 @@ const ExpertiseSection = () => {
                 className="w-[200px] md:w-[250px] max-w-full mx-auto" 
                 alt="Logo" 
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <h1 className="text-[32px] md:text-[56px] font-medium leading-[1.05] text-black mb-6" style={{ fontFamily: '"Outfit", sans-serif' }}>

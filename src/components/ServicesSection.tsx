@@ -64,6 +64,8 @@ const ServicesSection = () => {
                       src={tech.image} 
                       alt={tech.name}
                       className="w-8 h-8 object-contain opacity-100 group-hover:scale-110 transition-transform duration-300"
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   
