@@ -159,8 +159,8 @@ const TestimonialSection = () => {
   }, [activeTab]);
 
   return (
-    <section className="w-full bg-transparent py-[80px] px-6 font-sans min-h-[800px]">
-      <div className="max-w-[1200px] mx-auto flex flex-col gap-[92px]">
+    <section className="w-full bg-transparent py-10 sm:py-[80px] px-3 sm:px-6 font-sans">
+      <div className="max-w-[1200px] mx-auto flex flex-col gap-10 sm:gap-[92px]">
       
         {/* Heading */}
         <div className="flex flex-col items-center sm:items-start md:items-center text-center">
@@ -176,7 +176,7 @@ const TestimonialSection = () => {
         <div className="w-full max-w-[1080px] mx-auto relative pt-[90px]">
           
           {/* Fixed-height container prevents layout shift between slides */}
-          <div className="relative overflow-visible" style={{ minHeight: '580px' }}>
+          <div className="relative overflow-visible" style={{ minHeight: 'clamp(420px, 60vw, 580px)' }}>
             <AnimatePresence mode="wait">
               <m.div
                 key={activeTab}
@@ -191,14 +191,14 @@ const TestimonialSection = () => {
                 <div className={`absolute top-[-68px] w-[95%] h-[400px] rounded-[16px] z-[2] shadow-[0_-4px_25px_rgba(0,0,0,0.05)] border border-black/5 transition-colors duration-300 ${tabsData[activeTab].isBlack ? 'bg-[#e6e6e6]' : 'bg-[#010101]'}`}></div>
 
                 {/* Main Card */}
-                <div className={`relative z-[3] flex flex-col gap-6 w-full rounded-[16px] h-[560px] sm:h-[560px] p-[24px_12px_12px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-black/5 transition-colors duration-300 ${
+                <div className={`relative z-[3] flex flex-col gap-3 sm:gap-6 w-full rounded-[16px] h-[420px] sm:h-[560px] p-[16px_8px_8px] sm:p-[24px_12px_12px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-black/5 transition-colors duration-300 ${
                   tabsData[activeTab].isBlack ? 'bg-[#010101]' : 'bg-[#f1f1f1]'
                 }`}>
                   
                   {/* Top Bar */}
                   <div className="flex justify-between items-center px-4">
                     <div className="flex flex-wrap items-center gap-6">
-                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[47px] w-auto object-contain" />
+                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[32px] sm:h-[47px] w-auto object-contain" />
                       <div className="flex flex-wrap items-center gap-3">
                         {tabsData[activeTab].categories.map((cat, i) => (
                           <React.Fragment key={i}>
@@ -220,18 +220,18 @@ const TestimonialSection = () => {
                   </div>
 
                   {/* Bottom Content */}
-                  <div className={`flex flex-col gap-6 rounded-[12px] flex-1 overflow-y-auto p-[24px] md:p-[24px_40px] shadow-sm transition-colors duration-300 ${
+                  <div className={`flex flex-col gap-3 sm:gap-6 rounded-[12px] flex-1 overflow-y-auto p-[12px] sm:p-[24px] md:p-[24px_40px] shadow-sm transition-colors duration-300 ${
                     tabsData[activeTab].isBlack ? 'bg-[#181818]' : 'bg-white'
                   }`}>
                     
                     {/* Text */}
-                    <div className={`text-[clamp(20px,3vw,32px)] leading-[1.4] transition-colors ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
+                    <div className={`text-[15px] sm:text-[clamp(20px,3vw,32px)] leading-[1.4] transition-colors line-clamp-5 sm:line-clamp-none ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
                       {tabsData[activeTab].text}
                     </div>
 
                     {/* Client Info */}
                     <div className="flex flex-wrap items-center gap-[12px]">
-                      <div className={`text-[18px] font-medium transition-colors ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
+                      <div className={`text-[15px] sm:text-[18px] font-medium transition-colors ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
                         {tabsData[activeTab].clientName}
                       </div>
                       {tabsData[activeTab].clientInfo && (
@@ -247,7 +247,7 @@ const TestimonialSection = () => {
                       <div className="flex flex-wrap items-end gap-6 md:gap-[42px]">
                         {tabsData[activeTab].results.map((res, i) => (
                           <div key={i} className="flex flex-col gap-1 md:gap-2.5">
-                            <div className={`font-ivyoradisplay text-[32px] md:text-[40px] font-medium leading-[0.9] transition-colors ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
+                            <div className={`font-ivyoradisplay text-[24px] sm:text-[32px] md:text-[40px] font-medium leading-[0.9] transition-colors ${tabsData[activeTab].isBlack ? 'text-white' : 'text-black'}`}>
                               {res.title}
                             </div>
                             {res.text && (
