@@ -135,7 +135,7 @@ const Navigation = () => {
                             {link.label === 'Shop' ? (
                               <>
                                 <div className="w-full flex-1 relative rounded-[6px] overflow-hidden">
-                                  <img src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" alt="gif" className="w-full h-full object-cover" />
+                                  <img src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" alt="gif" className="w-full h-full object-cover" loading="lazy" decoding="async" />
                                 </div>
                                 <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-1.5 shadow-md z-10 w-9 h-9 flex items-center justify-center">
                                   <ShoppingBag className="w-5 h-5 text-black" strokeWidth={1.5} />

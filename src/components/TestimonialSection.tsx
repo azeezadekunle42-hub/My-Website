@@ -198,7 +198,7 @@ const TestimonialSection = () => {
                   {/* Top Bar */}
                   <div className="flex justify-between items-center px-4">
                     <div className="flex flex-wrap items-center gap-6">
-                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[32px] sm:h-[47px] w-auto object-contain" />
+                      <img src={tabsData[activeTab].logo} alt="Logo" className="h-[32px] sm:h-[47px] w-auto object-contain" loading="lazy" decoding="async" />
                       <div className="flex flex-wrap items-center gap-3">
                         {tabsData[activeTab].categories.map((cat, i) => (
                           <React.Fragment key={i}>
@@ -215,7 +215,9 @@ const TestimonialSection = () => {
                     <img 
                       src={tabsData[activeTab].starIcon} 
                       alt="Stars" 
-                      className={`w-[96px] h-[20px] hidden md:block shrink-0 ${tabsData[activeTab].isBlack ? 'invert' : ''}`} 
+                      className={`w-[96px] h-[20px] hidden md:block shrink-0 ${tabsData[activeTab].isBlack ? 'invert' : ''}`}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
 
@@ -256,7 +258,7 @@ const TestimonialSection = () => {
                               </div>
                             )}
                             {res.isStar && (
-                               <img src="https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69a7f6d239eb830aa7907708_Frame%202147241076.svg" alt="Rating" className="w-[127px] h-[23px] mt-2" />
+                               <img src="https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/69a7f6d239eb830aa7907708_Frame%202147241076.svg" alt="Rating" className="w-[127px] h-[23px] mt-2" loading="lazy" decoding="async" />
                             )}
                           </div>
                         ))}
@@ -266,7 +268,7 @@ const TestimonialSection = () => {
                       {tabsData[activeTab].project && (
                          <div className="flex items-center gap-4 bg-[#f7f7f7] rounded-[12px] p-2.5 w-full max-w-[365px] shrink-0 border border-black/5 shadow-sm">
                             <div className="w-[118px] shrink-0">
-                               <img src={tabsData[activeTab].project.img} alt="Project" className="w-full rounded-[8px] block shadow-sm" />
+                               <img src={tabsData[activeTab].project.img} alt="Project" className="w-full rounded-[8px] block shadow-sm" loading="lazy" decoding="async" />
                             </div>
                             <div className="flex flex-col">
                                <h3 className="text-[#636363] text-[18px] md:text-[20px] font-normal tracking-[-0.2px] m-0 mb-1 opacity-80">
