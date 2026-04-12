@@ -133,12 +133,13 @@
     letter-spacing: -0.03em;
   }
 
-  /* Body paragraphs: Instrument Serif — elegant, readable */
+  /* Body paragraphs: Instrument Serif — elegant, bold editorial look */
   p, li, blockquote, figcaption {
     font-family: 'Instrument Serif', serif;
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    font-weight: 400;
+    font-size: 25px;
+    line-height: normal;
+    font-weight: 500;
+    color: rgb(0, 0, 0);
   }
 }
 

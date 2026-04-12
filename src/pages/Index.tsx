@@ -13,7 +13,6 @@ import AboutSection from '@/components/AboutSection';
 import FAQSection from '@/components/FAQSection';
 import FooterCTASection from '@/components/FooterCTASection';
 import FloatingActions from "@/components/FloatingActions";
-import BottomBlur from "@/components/BottomBlur";
 
 const Index = () => {
   const [isMounted, setIsMounted] = useState(false);
@@ -71,7 +70,6 @@ const Index = () => {
 
       <FooterCTASection />
       <FloatingActions />
-      <BottomBlur />
     </div>
   );
 };

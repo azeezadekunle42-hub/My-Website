@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { LazyMotion, domAnimation } from "framer-motion";
+import BottomBlur from "@/components/BottomBlur";
 
 // Lazy load pages
 const Index = lazy(() => import("./pages/Index"));
@@ -25,19 +26,22 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <Suspense fallback={<div className="bg-background min-h-screen" />}>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/coming-soon" element={<ComingSoon />} />
-              <Route path="/template" element={<Template />} />
-              <Route path="/work" element={<Portfolio />} />
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/review" element={<Review />} />
-              <Route path="/contact" element={<Contact />} />
-              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
+          <div className="relative min-h-screen">
+            <Suspense fallback={<div className="bg-background min-h-screen" />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/coming-soon" element={<ComingSoon />} />
+                <Route path="/template" element={<Template />} />
+                <Route path="/work" element={<Portfolio />} />
+                <Route path="/pricing" element={<Pricing />} />
+                <Route path="/review" element={<Review />} />
+                <Route path="/contact" element={<Contact />} />
+                {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+            <BottomBlur />
+          </div>
         </BrowserRouter>
       </TooltipProvider>
     </LazyMotion>

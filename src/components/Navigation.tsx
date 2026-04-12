@@ -13,7 +13,7 @@ const Navigation = () => {
 
   const navLinks = [
     { href: '/work', label: 'Work' },
-    { href: '/#services', label: 'Services' },
+    { href: '/#services', label: 'Services', hasHover: true },
     { href: '/template', label: 'Shop', hasHover: true },
   ];
 
@@ -125,23 +125,35 @@ const Navigation = () => {
                         }}
                       >
                         {link.label}
-                        {link.hasHover && <ShoppingBag className="w-4 h-4 text-[#828282] group-hover:text-black transition-colors" />}
+                        {link.label === 'Shop' && <ShoppingBag className="w-4 h-4 text-[#828282] group-hover:text-black transition-colors" />}
                       </a>
                       
-                      {/* Shop Hover Card Wrapper */}
+                      {/* Hover Card Wrapper */}
                       {link.hasHover && (
                         <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 z-50">
-                          <div className="w-[230px] h-[250px] bg-[#f0f0f0] rounded-[10px] p-2 pb-[13px] flex flex-col items-center gap-3 shadow-[0px_20px_60px_10px_rgba(181,181,181,0.2)] relative">
-                            <div className="w-full flex-1 relative rounded-[6px] overflow-hidden">
-                              <img src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" alt="gif" className="w-full h-full object-cover" />
-                            </div>
-                            <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-1.5 shadow-md z-10 w-9 h-9 flex items-center justify-center">
-                              <ShoppingBag className="w-5 h-5 text-black" strokeWidth={1.5} />
-                            </div>
-                            <div className="flex flex-col items-center mt-auto whitespace-pre">
-                              <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#292929]" style={{ fontFamily: "'Inter', sans-serif" }}>Kim Jong Un</p>
-                              <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#2d2d2d]" style={{ fontFamily: "'Inter', sans-serif" }}>Shop Coming Soon</p>
-                            </div>
+                          <div className={`w-[230px] rounded-[10px] p-2 flex flex-col items-center gap-3 shadow-[0px_20px_60px_10px_rgba(181,181,181,0.2)] relative ${link.label === 'Services' ? 'bg-black text-white px-4 py-5' : 'bg-[#f0f0f0] h-[250px]'}`}>
+                            {link.label === 'Shop' ? (
+                              <>
+                                <div className="w-full flex-1 relative rounded-[6px] overflow-hidden">
+                                  <img src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" alt="gif" className="w-full h-full object-cover" />
+                                </div>
+                                <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-1.5 shadow-md z-10 w-9 h-9 flex items-center justify-center">
+                                  <ShoppingBag className="w-5 h-5 text-black" strokeWidth={1.5} />
+                                </div>
+                                <div className="flex flex-col items-center mt-auto whitespace-pre">
+                                  <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#292929]" style={{ fontFamily: "'Inter', sans-serif" }}>Kim Jong Un</p>
+                                  <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#2d2d2d]" style={{ fontFamily: "'Inter', sans-serif" }}>Shop Coming Soon</p>
+                                </div>
+                              </>
+                            ) : (
+                              <div className="flex flex-col gap-3 text-center">
+                                <p className="text-[15px] font-medium leading-relaxed tracking-tight" style={{ fontFamily: "'Inter', sans-serif" }}>
+                                  The same systems that run our business are the ones we implement for clients.
+                                </p>
+                                <div className="w-full h-px bg-white/10 mt-1" />
+                                <p className="text-[11px] font-bold uppercase tracking-widest text-[#828282]">Proven Frameworks</p>
+                              </div>
+                            )}
                           </div>
                         </div>
                       )}

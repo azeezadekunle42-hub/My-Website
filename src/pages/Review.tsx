@@ -5,7 +5,7 @@ import Navigation from '@/components/Navigation';
 import AnimatedBackground from '@/components/AnimatedBackground';
 import FooterCTASection from '@/components/FooterCTASection';
 import FloatingActions from "@/components/FloatingActions";
-import BottomBlur from "@/components/BottomBlur";
+
 
 const Review = () => {
   const [rating, setRating] = useState<number | null>(null);
@@ -39,8 +39,8 @@ const Review = () => {
     if (!feedback.trim()) return;
 
     try {
-      // Sending notification to smartdigitalidea@gmail.com via Formspree
-      await fetch("https://formspree.io/f/mqaejebg", {
+      // Integration with your real Formspree form ID
+      await fetch("https://formspree.io/f/xwvaeqdb", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -209,8 +209,12 @@ const Review = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex flex-col items-center gap-8 py-20"
               >
-                <div className="w-20 h-20 bg-gray-50 rounded-full flex items-center justify-center border border-gray-100 shadow-sm">
-                  <Star fill="black" className="text-black w-10 h-10" />
+                <div className="w-32 h-32 rounded-2xl overflow-hidden shadow-2xl mb-4">
+                  <img 
+                    src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJmcHdwZWNueXN0MGU5N3l6eXN0eXN0eXN0eXN0eXN0eXN0eXN0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/osjgQPWRx3vdxqC6OQ/giphy.gif" 
+                    alt="Thank you meme" 
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div className="flex flex-col gap-4">
                   <h2 className="text-3xl font-bold text-black">Thank you for helping us be better.</h2>
@@ -232,7 +236,6 @@ const Review = () => {
 
       <FooterCTASection />
       <FloatingActions />
-      <BottomBlur />
     </div>
   );
 };

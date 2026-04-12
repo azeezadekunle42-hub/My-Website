@@ -5,7 +5,6 @@ import PricingSection from '@/components/PricingSection';
 import FAQSection from '@/components/FAQSection';
 import FooterCTASection from '@/components/FooterCTASection';
 import FloatingActions from "@/components/FloatingActions";
-import BottomBlur from "@/components/BottomBlur";
 
 const Pricing = () => {
   const [isMounted, setIsMounted] = useState(false);
@@ -33,7 +32,6 @@ const Pricing = () => {
 
       <FooterCTASection />
       <FloatingActions />
-      <BottomBlur />
     </div>
   );
 };

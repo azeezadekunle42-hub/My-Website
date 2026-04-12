@@ -4,7 +4,6 @@ import AnimatedBackground from '@/components/AnimatedBackground';
 import ContactSection from '@/components/ContactSection';
 import FooterCTASection from '@/components/FooterCTASection';
 import FloatingActions from '@/components/FloatingActions';
-import BottomBlur from '@/components/BottomBlur';
 
 const Contact = () => {
     const [isMounted, setIsMounted] = useState(false);
@@ -27,7 +26,6 @@ const Contact = () => {
 
             <FooterCTASection />
             <FloatingActions />
-            <BottomBlur />
         </div>
     );
 };

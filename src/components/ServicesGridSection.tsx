@@ -38,7 +38,7 @@ const Card = ({ title, img, tag }: { title: string; img: string; tag: string }) 
 
 const ServicesGridSection = () => {
   return (
-    <section className="relative w-full py-16 md:py-24 bg-white overflow-hidden">
+    <section id="services" className="relative w-full py-16 md:py-24 bg-white overflow-hidden">
       {/* Background Ambient Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[40%] bg-[#FF6B36]/5 blur-[120px] rounded-full pointer-events-none" />
 

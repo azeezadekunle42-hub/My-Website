@@ -26,7 +26,7 @@ const ServicesSection = () => {
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
   return (
-    <section id="services" className="relative w-full py-16 md:py-24 bg-white border-t border-[#dedede] z-10 overflow-hidden">
+    <section className="relative w-full py-16 md:py-24 bg-white border-t border-[#dedede] z-10 overflow-hidden">
       <div className="max-w-[1080px] mx-auto px-4 sm:px-12 md:px-11 flex flex-col md:flex-row items-start gap-16 md:gap-24 relative">
         
         {/* Left Column: Heading & Techstack */}

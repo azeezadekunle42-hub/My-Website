@@ -28,7 +28,7 @@ const ExpertiseSection = () => {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   return (
-    <section className="expertise-section bg-[#F1F4F8] py-[40px] px-5 overflow-x-hidden">
+    <section className="expertise-section bg-[#F1F4F8] py-[40px] px-5 overflow-x-hidden" style={{ contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
       <div className="containerInner mx-auto max-w-[1380px]">
         {/* Header Row */}
         <div className="row flex flex-col items-center text-center mb-10 w-full md:w-[60%] mx-auto">
@@ -38,6 +38,7 @@ const ExpertiseSection = () => {
                 src="https://www.conversionstudio.co/hosted/images/46/1ad1f52b534eb6b9ce9d4c54887e72/Group-770977.svg" 
                 className="w-[200px] md:w-[250px] max-w-full mx-auto" 
                 alt="Logo" 
+                loading="lazy"
               />
             </div>
             <h1 className="text-[32px] md:text-[56px] font-medium leading-[1.05] text-black mb-6" style={{ fontFamily: '"Outfit", sans-serif' }}>
@@ -63,13 +64,13 @@ const ExpertiseSection = () => {
               <div className="col-inner">
                 {/* Mockup Frame */}
                 <div 
-                  className={`elImageWrapper relative h-[400px] md:h-[612px] rounded-[10px] bg-cover bg-no-repeat bg-top transition-all cursor-pointer overflow-hidden mb-6 ${activeIdx === idx ? 'scrolling' : ''}`}
+                  className={`elImageWrapper relative h-[400px] md:h-[612px] rounded-[10px] bg-cover bg-no-repeat bg-top cursor-pointer overflow-hidden mb-6 ${activeIdx === idx ? 'scrolling' : ''}`}
                   style={{ 
                     backgroundImage: `url(${mockup.image})`,
-                    transitionDuration: activeIdx === idx ? (idx === 0 ? '15s' : '60s') : '15s'
+                    transitionDuration: activeIdx === idx ? (idx === 0 ? '15s' : '60s') : '5s',
+                    willChange: 'background-position'
                   }}
                 >
-                  <img src={mockup.image} className="hidden" alt={mockup.title} />
                 </div>
 
                 {/* Heading and Button Row - Perfectly Centered Vertically */}
@@ -97,8 +98,6 @@ const ExpertiseSection = () => {
       </div>
 
       <style dangerouslySetInnerHTML={{ __html: `
-        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
-        
         .expertise-section {
           background-color: #ffffff;
           padding-top: 100px !important;
@@ -111,6 +110,7 @@ const ExpertiseSection = () => {
 
         .elImageWrapper {
           background-position: top center;
+          transition-property: background-position;
           transition-timing-function: ease-in-out;
           border: 1px solid #E5E7EB;
         }
@@ -119,11 +119,8 @@ const ExpertiseSection = () => {
           background-position: bottom center !important;
         }
 
-        /* Essential design colors from the white theme */
         .expertise-section h1 { color: #000000 !important; }
         .expertise-section h2 { color: #000000 !important; }
-        .expertise-section .project-title { color: #000000 !important; }
-        .expertise-section .project-desc { color: #666666 !important; }
         .expertise-section .project-title { color: #000000 !important; }
         .expertise-section .project-desc { color: #666666 !important; }
 
