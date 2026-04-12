@@ -211,7 +211,7 @@ const Review = () => {
               >
                 <div className="w-32 h-32 rounded-2xl overflow-hidden shadow-2xl mb-4">
                   <img 
-                    src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJmcHdwZWNueXN0MGU5N3l6eXN0eXN0eXN0eXN0eXN0eXN0eXN0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/osjgQPWRx3vdxqC6OQ/giphy.gif" 
+                    src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHRneXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0eXN0JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/GeimqsH0TLDt4tScGw/giphy.gif" 
                     alt="Thank you meme" 
                     className="w-full h-full object-cover"
                   />

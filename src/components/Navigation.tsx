@@ -232,6 +232,7 @@ const Navigation = () => {
           {/* Home */}
           <a 
             href="/" 
+            aria-label="Home"
             onClick={() => setActiveTab('/')} 
             className={`relative flex items-center justify-center transition-all ${activeTab === '/' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
           >
@@ -244,6 +245,7 @@ const Navigation = () => {
           {/* Portfolio */}
           <a 
             href="/work" 
+            aria-label="Work Portfolio"
             onClick={() => setActiveTab('/work')} 
             className={`relative flex items-center justify-center transition-all ${activeTab === '/work' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
           >
@@ -256,6 +258,7 @@ const Navigation = () => {
           {/* Shop */}
           <a 
             href="/template" 
+            aria-label="Shop Templates"
             onClick={() => setActiveTab('/template')} 
             className={`relative flex items-center justify-center transition-all ${activeTab === '/template' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
           >
@@ -268,6 +271,7 @@ const Navigation = () => {
           {/* Contact */}
           <a 
             href="/contact" 
+            aria-label="Contact Me"
             onClick={() => setActiveTab('/contact')} 
             className={`relative flex items-center justify-center transition-all ${activeTab === '/contact' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
           >
@@ -280,6 +284,7 @@ const Navigation = () => {
           {/* Profile Image */}
           <a 
             href="/" 
+            aria-label="Profile Page"
             onClick={() => setActiveTab('profile')} 
             className="relative flex items-center justify-center transition-all"
           >
@@ -287,7 +292,7 @@ const Navigation = () => {
                <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
             )}
             <div className={`w-7 h-7 rounded-full overflow-hidden flex-shrink-0 transition-all ${activeTab === 'profile' ? 'border-2 border-black' : 'border-2 border-transparent'}`}>
-              <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Profile" className="w-full h-full object-cover" />
+              <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Profile" className="w-full h-full object-cover" width="28" height="28" decoding="async" loading="lazy" />
             </div>
           </a>
         </div>

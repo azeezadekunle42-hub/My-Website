@@ -99,6 +99,7 @@ const AboutSection = () => {
                   {socialLinks.map((social, idx) => (
                     <button
                       key={idx}
+                      aria-label={`Visit my ${social.label}`}
                       className="flex items-center gap-1.5 sm:gap-2 bg-black/80 backdrop-blur-sm text-white px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-full hover:bg-black transition-all shadow-lg hover:scale-105 text-xs sm:text-sm"
                     >
                       {social.icon === 'tiktok' && (
@@ -226,7 +227,7 @@ const AboutSection = () => {
           <div className="space-y-6 sm:space-y-8">
             <div>
               <AnimatedText
-                as="h4"
+                as="h3"
                 text="I love turning ideas into something real through design."
                 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4"
                 mode="word"
@@ -242,7 +243,7 @@ const AboutSection = () => {
 
             <div>
               <AnimatedText
-                as="h4"
+                as="h3"
                 text="I focus on creating user interfaces that serve a real purpose"
                 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4"
                 mode="word"
@@ -254,7 +255,7 @@ const AboutSection = () => {
 
             <div>
               <AnimatedText
-                as="h4"
+                as="h3"
                 text="I'm a bit of a perfectionist when it comes to the small stuff,"
                 className="text-xl sm:text-2xl font-semibold mb-3 sm:mb-4"
                 mode="word"
