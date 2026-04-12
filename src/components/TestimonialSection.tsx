@@ -175,7 +175,8 @@ const TestimonialSection = () => {
         {/* Tabs Wrapper */}
         <div className="w-full max-w-[1080px] mx-auto relative pt-[90px]">
           
-          <div className="relative overflow-visible">
+          {/* Fixed-height container prevents layout shift between slides */}
+          <div className="relative overflow-visible" style={{ minHeight: '580px' }}>
             <AnimatePresence mode="wait">
               <m.div
                 key={activeTab}
@@ -190,7 +191,7 @@ const TestimonialSection = () => {
                 <div className={`absolute top-[-68px] w-[95%] h-[400px] rounded-[16px] z-[2] shadow-[0_-4px_25px_rgba(0,0,0,0.05)] border border-black/5 transition-colors duration-300 ${tabsData[activeTab].isBlack ? 'bg-[#e6e6e6]' : 'bg-[#010101]'}`}></div>
 
                 {/* Main Card */}
-                <div className={`relative z-[3] flex flex-col gap-6 w-full rounded-[16px] min-h-[485px] p-[24px_12px_12px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-black/5 transition-colors duration-300 ${
+                <div className={`relative z-[3] flex flex-col gap-6 w-full rounded-[16px] h-[560px] sm:h-[560px] p-[24px_12px_12px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.08)] border border-black/5 transition-colors duration-300 ${
                   tabsData[activeTab].isBlack ? 'bg-[#010101]' : 'bg-[#f1f1f1]'
                 }`}>
                   
@@ -219,7 +220,7 @@ const TestimonialSection = () => {
                   </div>
 
                   {/* Bottom Content */}
-                  <div className={`flex flex-col gap-10 rounded-[12px] h-full min-h-[400px] p-[24px] md:p-[24px_40px] flex-1 shadow-sm transition-colors duration-300 ${
+                  <div className={`flex flex-col gap-6 rounded-[12px] flex-1 overflow-y-auto p-[24px] md:p-[24px_40px] shadow-sm transition-colors duration-300 ${
                     tabsData[activeTab].isBlack ? 'bg-[#181818]' : 'bg-white'
                   }`}>
                     
