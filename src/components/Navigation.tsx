@@ -14,7 +14,6 @@ const Navigation = () => {
   const navLinks = [
     { href: '/work', label: 'Work' },
     { href: '/#services', label: 'Services' },
-    { href: '/#pricing', label: 'Pricing' },
     { href: '/template', label: 'Shop', hasHover: true },
   ];
 

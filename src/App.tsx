@@ -12,6 +12,8 @@ const ComingSoon = lazy(() => import("./pages/ComingSoon"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Template = lazy(() => import("./pages/Template"));
 const Portfolio = lazy(() => import("./pages/Portfolio"));
+const Pricing = lazy(() => import("./pages/Pricing"));
+const Review = lazy(() => import("./pages/Review"));
 const Contact = lazy(() => import("./pages/Contact"));
 
 const queryClient = new QueryClient();
@@ -29,6 +31,8 @@ const App = () => (
               <Route path="/coming-soon" element={<ComingSoon />} />
               <Route path="/template" element={<Template />} />
               <Route path="/work" element={<Portfolio />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/review" element={<Review />} />
               <Route path="/contact" element={<Contact />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
