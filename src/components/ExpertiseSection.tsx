@@ -18,7 +18,7 @@ const mockups = [
   {
     title: 'GARRETT J WHITE',
     description: "Garrett's Warrior encourages men to overcome mediocrity and live a life of purpose and power.",
-    image: 'https://www.conversionstudio.co/hosted/images/30/a72b7bc0ee4fef8833ef6bd51fe5b8/3.png',
+    image: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69dc0b73f39d53.25317419_cca7f717-1592-4cb6-bf4f-99c72384e046.png',
     id: 'tmp_image-21059',
     titleData: 'mockup3'
   }
@@ -66,7 +66,7 @@ const ExpertiseSection = () => {
                   className={`elImageWrapper relative h-[400px] md:h-[612px] rounded-[10px] bg-cover bg-no-repeat bg-top cursor-pointer overflow-hidden mb-6 ${activeIdx === idx ? 'scrolling' : ''}`}
                   style={{ 
                     backgroundImage: `url(${mockup.image})`,
-                    transitionDuration: activeIdx === idx ? (idx === 0 ? '15s' : '60s') : '5s',
+                    transitionDuration: activeIdx === idx ? '15s' : '5s',
                     willChange: 'background-position'
                   }}
                 >

@@ -194,16 +194,12 @@ const FooterCTASection = () => {
         style={{ marginTop: '0px', marginBottom: '-60px' }}
       >
         <div 
-          className="flex justify-between items-center w-full font-black tracking-tighter md:tracking-tight leading-none text-white whitespace-nowrap opacity-100"
+          className="flex justify-center items-center w-full font-black tracking-tighter md:tracking-tight leading-none text-white whitespace-nowrap opacity-100"
           style={{
-            fontSize: 'clamp(100px, 25vw, 380px)',
+            fontSize: 'clamp(100px, 20vw, 380px)',
           }}
         >
-          <span>L</span>
-          <span>E</span>
-          <span>K</span>
-          <span>A</span>
-          <span>N</span>
+          LEKAN
         </div>
       </div>
 
