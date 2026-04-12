@@ -108,8 +108,8 @@ const FooterCTASection = () => {
             <AnimatedText
               as="p"
               text="incredible work together."
-              className="font-medium tracking-[-0.03em] leading-[95%] mt-1"
-              style={{ fontSize: 'clamp(48px, 7vw, 72px)', color: 'rgb(130,130,130)' }}
+              className="font-medium tracking-[-0.03em] leading-[95%] mt-1 whitespace-nowrap"
+              style={{ fontSize: 'clamp(28px, 7vw, 72px)', color: 'rgb(130,130,130)' }}
               mode="word"
               delay={0.4}
             />
@@ -189,14 +189,14 @@ const FooterCTASection = () => {
 
       {/* ── LARGE WATERMARK TEXT ── */}
       <div
-        className="relative z-10 mx-auto w-full max-w-[1080px] px-6 md:px-11 pointer-events-none select-none"
+        className="relative z-0 mx-auto w-full max-w-[1080px] px-6 md:px-11 pointer-events-none select-none"
         aria-hidden="true"
-        style={{ marginTop: '48px', marginBottom: '-54px' }}
+        style={{ marginTop: '0px', marginBottom: '-60px' }}
       >
         <div 
-          className="flex justify-between items-center w-full font-black tracking-tight leading-none text-white whitespace-nowrap"
+          className="flex justify-between items-center w-full font-black tracking-tighter md:tracking-tight leading-none text-white whitespace-nowrap opacity-100"
           style={{
-            fontSize: 'clamp(100px, 22vw, 380px)',
+            fontSize: 'clamp(100px, 25vw, 380px)',
           }}
         >
           <span>L</span>
@@ -208,7 +208,7 @@ const FooterCTASection = () => {
       </div>
 
       {/* Bottom mobile nav spacer */}
-      <div className="h-20 md:h-0" />
+      <div className="h-10 md:h-0" />
     </footer>
   );
 };

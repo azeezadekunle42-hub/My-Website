@@ -28,7 +28,7 @@ const ExpertiseSection = () => {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   return (
-    <section className="expertise-section bg-[#F1F4F8] py-[40px] px-5 overflow-x-hidden" style={{ contentVisibility: 'auto', containIntrinsicSize: '0 800px' }}>
+    <section className="expertise-section bg-[#F1F4F8] py-[40px] px-5 overflow-x-hidden">
       <div className="containerInner mx-auto max-w-[1380px]">
         {/* Header Row */}
         <div className="row flex flex-col items-center text-center mb-10 w-full md:w-[60%] mx-auto">
@@ -38,8 +38,6 @@ const ExpertiseSection = () => {
                 src="https://www.conversionstudio.co/hosted/images/46/1ad1f52b534eb6b9ce9d4c54887e72/Group-770977.svg" 
                 className="w-[200px] md:w-[250px] max-w-full mx-auto" 
                 alt="Logo" 
-                loading="lazy"
-                decoding="async"
               />
             </div>
             <h1 className="text-[32px] md:text-[56px] font-medium leading-[1.05] text-black mb-6" style={{ fontFamily: '"Outfit", sans-serif' }}>

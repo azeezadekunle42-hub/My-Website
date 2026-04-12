@@ -20,6 +20,8 @@ const ContactSection = () => {
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const validate = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.fullName.trim()) newErrors.fullName = 'Required';
@@ -30,14 +32,31 @@ const ContactSection = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
+    setIsSubmitting(true);
 
-    // Build mailto or WhatsApp link with form data
-    const message = `Name: ${formData.fullName}%0ABusiness: ${formData.business}%0APhone: ${formData.phone}%0ARevenue: ${formData.revenue}`;
-    window.open(`mailto:contact@smartdigitalidea.com?subject=New Inquiry from ${encodeURIComponent(formData.fullName)}&body=${message}`, '_blank');
-    setSubmitted(true);
+    try {
+      const response = await fetch('https://formspree.io/f/mrerzobo', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        alert("Oops! There was a problem submitting your form. Please try again.");
+      }
+    } catch (error) {
+      alert("Oops! There was a problem submitting your form. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const inputClasses = (field: string) =>
@@ -77,7 +96,7 @@ const ContactSection = () => {
                   'https://framerusercontent.com/images/W7oQ4BScxWhGC5oVOzKGxVGAD4.jpg',
                   'https://framerusercontent.com/images/UqrSyX3j0KDY0YY2JZCQuc7Wzzg.jpg'].map((url, i) => (
                   <div key={i} className="w-8 h-8 rounded-full border-2 border-background overflow-hidden">
-                    <img src={url} alt="" className="w-full h-full object-cover" loading="lazy" />
+                    <img src={url} alt="" className="w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
@@ -199,10 +218,11 @@ const ContactSection = () => {
                   {/* Submit */}
                   <button
                     type="submit"
-                    className="group w-full mt-2 bg-white text-black font-bold text-[15px] tracking-tight rounded-2xl px-8 py-4 flex items-center justify-center gap-2.5 hover:bg-[#e5e5e5] active:scale-[0.98] transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.08)]"
+                    disabled={isSubmitting}
+                    className={`group w-full mt-2 bg-white text-black font-bold text-[15px] tracking-tight rounded-2xl px-8 py-4 flex items-center justify-center gap-2.5 hover:bg-[#e5e5e5] active:scale-[0.98] transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.08)] ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}
                   >
-                    Submit
-                    <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    {isSubmitting ? 'Sending...' : 'Submit'}
+                    {!isSubmitting && <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />}
                   </button>
                 </m.form>
               )}

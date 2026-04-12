@@ -21,6 +21,11 @@ const Navigation = () => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
+      // Collapse mobile menu on scroll
+      if (Math.abs(currentScrollY - lastScrollY.current) > 10) {
+        setIsMenuOpen(false);
+      }
+
       if (currentScrollY > lastScrollY.current && currentScrollY > 100) {
         // Scrolling down - collapse
         if (!isCollapsed) {
@@ -50,6 +55,7 @@ const Navigation = () => {
 
       if (nearFooter) {
         setMobileVisible(false);
+        setIsMenuOpen(false); // Also close menu when near footer
       } else {
         setMobileVisible(true);
       }
@@ -204,12 +210,11 @@ const Navigation = () => {
       </nav>
 
 
-      {/* Mobile Pill Navigation — Slides from top to bottom on load */}
       <m.nav
-        initial={{ y: -100, x: '-50%', opacity: 0 }}
+        initial={{ y: -100, x: 0, opacity: 0 }}
         animate={{ 
           y: 0, 
-          x: '-50%', 
+          x: 0, 
           opacity: mobileVisible ? 1 : 0,
         }}
         transition={{ 
@@ -218,88 +223,102 @@ const Navigation = () => {
           damping: 20,
           delay: 0.5
         }}
-        className="md:hidden fixed z-50 w-[90%] max-w-[380px] left-1/2 pointer-events-auto"
-        style={{
-          bottom: '24px',
-          pointerEvents: mobileVisible ? 'auto' : 'none',
-        }}
+        className="md:hidden fixed top-6 right-6 z-50 pointer-events-auto flex flex-col items-end gap-3"
       >
-        <div
-          className="flex items-center justify-between px-6 py-4 rounded-[48px] border border-[#DEDEDE] shadow-sm"
-          style={{ backdropFilter: 'blur(5px)', backgroundColor: 'rgba(255, 255, 255, 0.5)' }}
-        >
-          
-          {/* Home */}
-          <a 
-            href="/" 
-            aria-label="Home"
-            onClick={() => setActiveTab('/')} 
-            className={`relative flex items-center justify-center transition-all ${activeTab === '/' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
-          >
-            {activeTab === '/' && (
-               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-            )}
-            <Home fill={activeTab === '/' ? "currentColor" : "none"} strokeWidth={activeTab === '/' ? 2.5 : 2} className="w-6 h-6" />
-          </a>
+        <AnimatePresence mode="wait">
+          {!isMenuOpen ? (
+            /* Hamburger Toggle */
+            <m.button
+              key="hamburger"
+              initial={{ scale: 0, rotate: -90 }}
+              animate={{ scale: 1, rotate: 0 }}
+              exit={{ scale: 0, rotate: 90 }}
+              aria-label="Toggle Menu"
+              onClick={() => setIsMenuOpen(true)}
+              className="w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.3)] border border-white/10"
+            >
+              <div className="flex flex-col gap-[3.5px] w-5 items-end">
+                <div className="w-5 h-[2px] bg-white rounded-full" />
+                <div className="w-2.5 h-[2px] bg-white rounded-full" />
+                <div className="w-4 h-[2px] bg-white rounded-full" />
+              </div>
+            </m.button>
+          ) : (
+            /* Full Menu Container */
+            <m.div
+              key="menu"
+              initial={{ scale: 0.8, opacity: 0, y: -20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.8, opacity: 0, y: -20 }}
+              className="w-[90vw] max-w-[340px] bg-white/50 backdrop-blur-[20px] rounded-[32px] border border-[#DEDEDE] shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-4 flex items-center justify-between"
+            >
+              {/* Home */}
+              <a 
+                href="/" 
+                aria-label="Home"
+                onClick={() => { setActiveTab('/'); setIsMenuOpen(false); }} 
+                className={`relative flex items-center justify-center transition-all ${activeTab === '/' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
+              >
+                {activeTab === '/' && (
+                  <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
+                )}
+                <Home fill={activeTab === '/' ? "currentColor" : "none"} strokeWidth={activeTab === '/' ? 2.5 : 2} className="w-6 h-6" />
+              </a>
 
-          {/* Portfolio */}
-          <a 
-            href="/work" 
-            aria-label="Work Portfolio"
-            onClick={() => setActiveTab('/work')} 
-            className={`relative flex items-center justify-center transition-all ${activeTab === '/work' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
-          >
-            {activeTab === '/work' && (
-               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-            )}
-             <MonitorSmartphone className="w-6 h-6" strokeWidth={activeTab === '/work' ? 2.5 : 2} />
-          </a>
+              {/* Portfolio */}
+              <a 
+                href="/work" 
+                aria-label="Work Portfolio"
+                onClick={() => { setActiveTab('/work'); setIsMenuOpen(false); }} 
+                className={`relative flex items-center justify-center transition-all ${activeTab === '/work' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
+              >
+                {activeTab === '/work' && (
+                  <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
+                )}
+                <MonitorSmartphone className="w-6 h-6" strokeWidth={activeTab === '/work' ? 2.5 : 2} />
+              </a>
 
-          {/* Shop */}
-          <a 
-            href="/template" 
-            aria-label="Shop Templates"
-            onClick={() => setActiveTab('/template')} 
-            className={`relative flex items-center justify-center transition-all ${activeTab === '/template' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
-          >
-            {activeTab === '/template' && (
-               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-            )}
-             <LayoutTemplate className="w-6 h-6" strokeWidth={activeTab === '/template' ? 2.5 : 2} />
-          </a>
+              {/* Shop */}
+              <a 
+                href="/template" 
+                aria-label="Shop Templates"
+                onClick={() => { setActiveTab('/template'); setIsMenuOpen(false); }} 
+                className={`relative flex items-center justify-center transition-all ${activeTab === '/template' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
+              >
+                {activeTab === '/template' && (
+                  <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
+                )}
+                <LayoutTemplate className="w-6 h-6" strokeWidth={activeTab === '/template' ? 2.5 : 2} />
+              </a>
 
-          {/* Contact */}
-          <a 
-            href="/contact" 
-            aria-label="Contact Me"
-            onClick={() => setActiveTab('/contact')} 
-            className={`relative flex items-center justify-center transition-all ${activeTab === '/contact' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
-          >
-            {activeTab === '/contact' && (
-               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-            )}
-             <MessageCircle className="w-6 h-6" strokeWidth={activeTab === '/contact' ? 2.5 : 2} />
-          </a>
+              {/* Contact */}
+              <a 
+                href="/contact" 
+                aria-label="Contact Me"
+                onClick={() => { setActiveTab('/contact'); setIsMenuOpen(false); }} 
+                className={`relative flex items-center justify-center transition-all ${activeTab === '/contact' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
+              >
+                {activeTab === '/contact' && (
+                  <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
+                )}
+                <MessageCircle className="w-6 h-6" strokeWidth={activeTab === '/contact' ? 2.5 : 2} />
+              </a>
 
-          {/* Profile Image */}
-          <a 
-            href="/" 
-            aria-label="Profile Page"
-            onClick={() => setActiveTab('profile')} 
-            className="relative flex items-center justify-center transition-all"
-          >
-            {activeTab === 'profile' && (
-               <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-            )}
-            <div className={`w-7 h-7 rounded-full overflow-hidden flex-shrink-0 transition-all ${activeTab === 'profile' ? 'border-2 border-black' : 'border-2 border-transparent'}`}>
-              <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Profile" className="w-full h-full object-cover" width="28" height="28" decoding="async" loading="lazy" />
-            </div>
-          </a>
-        </div>
+              {/* Close / Profile */}
+              <button 
+                aria-label="Close Menu"
+                onClick={() => setIsMenuOpen(false)} 
+                className="relative flex items-center justify-center transition-all"
+              >
+                <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border-2 border-black/10">
+                  <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Profile" className="w-full h-full object-cover" width="28" height="28" decoding="async" />
+                </div>
+              </button>
+            </m.div>
+          )}
+        </AnimatePresence>
       </m.nav>
     </>
-
-
   );
 };
 
