@@ -12,15 +12,15 @@ const Contact = () => {
         setIsMounted(true);
     }, []);
 
-    if (!isMounted) return <div className="bg-background min-h-screen" />;
+    if (!isMounted) return <div className="bg-black min-h-screen" />;
 
     return (
-        <div className="relative bg-background overflow-x-hidden min-h-screen">
+        <div className="relative bg-black overflow-x-hidden min-h-screen">
             <AnimatedBackground />
             <Navigation />
 
-            {/* Main Container with vertical lines */}
-            <div className="w-[96%] sm:w-[94%] md:w-[92%] lg:w-[88%] max-w-[1600px] mx-auto border-l border-r border-[#E5E7EB] bg-background relative shadow-[0_0_50px_rgba(0,0,0,0.02)] pt-[100px] md:pt-[120px]">
+            {/* Main Container */}
+            <div className="w-full relative pt-[40px]">
                 <ContactSection />
             </div>
 
