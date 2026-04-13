@@ -12,10 +12,10 @@ const Contact = () => {
         setIsMounted(true);
     }, []);
 
-    if (!isMounted) return <div className="bg-black min-h-screen" />;
+    if (!isMounted) return <div className="bg-white min-h-screen" />;
 
     return (
-        <div className="relative bg-black overflow-x-hidden min-h-screen">
+        <div className="relative bg-white overflow-x-hidden min-h-screen">
             <AnimatedBackground />
             <Navigation />
 

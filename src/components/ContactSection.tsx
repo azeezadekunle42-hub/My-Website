@@ -59,36 +59,35 @@ const ContactSection = () => {
   };
 
   const inputClasses = (field: string) =>
-    `w-full bg-white/5 border-2 ${errors[field] ? 'border-red-500/80' : 'border-white/10'} rounded-2xl px-6 py-5 text-white text-[16px] font-medium placeholder:text-white/30 focus:outline-none focus:border-white focus:ring-0 transition-all duration-300 backdrop-blur-sm`;
+    `w-full bg-[#f8f9fa] border-2 ${errors[field] ? 'border-red-500/50' : 'border-[#e0e2e5]'} rounded-2xl px-6 py-4 text-black text-[16px] font-medium placeholder:text-black/30 focus:outline-none focus:border-black focus:ring-0 transition-all duration-300`;
 
-  const labelClasses = "text-white/60 font-semibold text-[14px] uppercase tracking-widest flex items-center gap-2 mb-3 ml-1";
+  const labelClasses = "text-black/40 font-semibold text-[13px] uppercase tracking-widest flex items-center gap-2 mb-2 ml-1";
 
   return (
-    <section id="contact" className="w-full py-24 md:py-32 bg-black relative overflow-hidden">
-      {/* Background Accents */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] -mr-64 -mt-64" />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-[100px] -ml-48 -mb-48" />
-
+    <section id="contact" className="w-full py-20 md:py-28 bg-white relative overflow-hidden">
+      {/* Background Subtle Gradient */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-sky-50 rounded-full blur-[140px] -mr-80 -mt-80 opacity-60" />
+      
       <div className="w-full max-w-[1240px] mx-auto px-6 md:px-12 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
           
           {/* Left - Copy (span 5) */}
-          <div className="lg:col-span-5 flex flex-col gap-8 lg:sticky lg:top-36">
-            <div className="flex flex-col gap-4">
+          <div className="lg:col-span-6 flex flex-col gap-8 lg:sticky lg:top-36">
+            <div className="flex flex-col gap-5">
               <m.div
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 w-fit"
+                className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 w-fit"
               >
-                <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span className="text-white/80 text-[11px] font-bold uppercase tracking-widest">Available for new projects</span>
+                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-emerald-700 text-[11px] font-bold uppercase tracking-widest">Available for new projects</span>
               </m.div>
               
               <AnimatedText
                 as="h2"
                 text="Let's build your next incredible project together."
-                className="text-4xl sm:text-5xl md:text-6xl lg:text-[72px] font-bold leading-[0.95] tracking-[-0.04em] text-white"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold leading-[1.1] tracking-[-0.03em] text-black max-w-[500px]"
                 mode="word"
               />
             </div>
@@ -98,13 +97,13 @@ const ContactSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-white/50 text-[18px] md:text-[20px] leading-[1.6] max-w-sm font-medium"
+              className="text-black/60 text-[20px] md:text-[22px] leading-[1.5] max-w-sm font-medium"
               style={{ fontFamily: '"Instrument Serif", serif' }}
             >
               Ready to scale your business? Share your vision and let's craft a strategic funnel that converts visitors into loyal customers.
             </m.p>
 
-            <div className="flex flex-col gap-6 mt-4">
+            <div className="flex flex-col gap-5 mt-2">
               <m.div 
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -112,12 +111,12 @@ const ContactSection = () => {
                 transition={{ duration: 0.6, delay: 0.4 }}
                 className="flex items-center gap-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white">
+                <div className="w-11 h-11 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center text-black/60">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-white/40 text-[12px] uppercase font-bold tracking-wider">Email Me</span>
-                  <a href="mailto:contact@smartdigitalidea.com" className="text-white font-bold hover:text-white/70 transition-colors">contact@smartdigitalidea.com</a>
+                  <span className="text-black/40 text-[11px] uppercase font-bold tracking-wider">Email Me</span>
+                  <a href="mailto:contact@smartdigitalidea.com" className="text-black font-bold hover:text-black/60 transition-colors">contact@smartdigitalidea.com</a>
                 </div>
               </m.div>
 
@@ -128,12 +127,12 @@ const ContactSection = () => {
                 transition={{ duration: 0.6, delay: 0.5 }}
                 className="flex items-center gap-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-white">
+                <div className="w-11 h-11 rounded-xl bg-zinc-50 border border-zinc-100 flex items-center justify-center text-black/60">
                   <MessageSquare className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-white/40 text-[12px] uppercase font-bold tracking-wider">Follow Me</span>
-                  <span className="text-white font-bold">@smartdigitalidea</span>
+                  <span className="text-black/40 text-[11px] uppercase font-bold tracking-wider">Follow Me</span>
+                  <span className="text-black font-bold">@smartdigitalidea</span>
                 </div>
               </m.div>
             </div>
@@ -143,19 +142,19 @@ const ContactSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="flex items-center gap-4 pt-10 border-t border-white/10 mt-4"
+              className="flex items-center gap-4 pt-10 border-t border-zinc-100 mt-2"
             >
               <div className="flex -space-x-3">
                 {['https://framerusercontent.com/images/ARmQOa71EvidN3oYWq9jWzn9OE.jpg',
                   'https://framerusercontent.com/images/W7oQ4BScxWhGC5oVOzKGxVGAD4.jpg',
                   'https://framerusercontent.com/images/UqrSyX3j0KDY0YY2JZCQuc7Wzzg.jpg'].map((url, i) => (
-                  <div key={i} className="w-10 h-10 rounded-full border-2 border-black overflow-hidden bg-zinc-800 shadow-xl">
+                  <div key={i} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden bg-zinc-100 shadow-sm">
                     <img src={url} alt="" className="w-full h-full object-cover" />
                   </div>
                 ))}
               </div>
               <div className="flex flex-col">
-                <span className="text-sm text-white font-bold tracking-tight">Trusted by 99+ experts</span>
+                <span className="text-sm text-black font-bold tracking-tight">Trusted by 99+ experts</span>
                 <div className="flex gap-0.5">
                   {[...Array(5)].map((_, i) => (
                     <div key={i} className="text-yellow-400 w-3 h-3 fill-yellow-400">★</div>
@@ -165,36 +164,36 @@ const ContactSection = () => {
             </m.div>
           </div>
 
-          {/* Right - Form (span 7) */}
+          {/* Right - Form (span 6) */}
           <m.div
-            className="lg:col-span-7"
-            initial={{ opacity: 0, y: 30 }}
+            className="lg:col-span-6"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
+            transition={{ duration: 0.7, delay: 0.2 }}
           >
             <AnimatePresence mode="wait">
               {submitted ? (
                 <m.div
                   key="success"
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-white rounded-[40px] p-12 md:p-16 flex flex-col items-center justify-center text-center min-h-[600px] gap-8 shadow-[0_40px_100px_rgba(255,255,255,0.05)]"
+                  className="bg-black rounded-[32px] p-12 flex flex-col items-center justify-center text-center min-h-[500px] gap-8 shadow-2xl"
                 >
-                  <div className="w-24 h-24 rounded-full bg-emerald-50 flex items-center justify-center">
-                    <CheckCircle2 className="w-12 h-12 text-emerald-500" />
+                  <div className="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center">
+                    <CheckCircle2 className="w-10 h-10 text-white" />
                   </div>
-                  <div className="flex flex-col gap-4">
-                    <h3 className="text-black text-4xl md:text-5xl font-bold tracking-tight">Project inquiry received!</h3>
-                    <p className="text-black/50 text-[18px] md:text-[20px] max-w-sm mx-auto leading-relaxed font-medium">
-                      Thanks for reaching out! I've received your details and will get back to you within 24 hours with a plan.
+                  <div className="flex flex-col gap-3">
+                    <h3 className="text-white text-3xl md:text-4xl font-bold tracking-tight">Thank you!</h3>
+                    <p className="text-white/60 text-[18px] max-w-xs mx-auto leading-relaxed font-medium" style={{ fontFamily: '"Instrument Serif", serif' }}>
+                      Your inquiry has been received. I'll get back to you within 24 hours.
                     </p>
                   </div>
                   <button
                     onClick={() => { setSubmitted(false); setFormData({ fullName: '', business: '', phone: '', revenue: '' }); }}
-                    className="group px-10 py-5 bg-black text-white rounded-2xl font-bold text-[16px] hover:scale-105 transition-all duration-300 flex items-center gap-2"
+                    className="group px-8 py-4 bg-white text-black rounded-xl font-bold text-[15px] hover:scale-105 transition-all duration-300 flex items-center gap-2"
                   >
-                    Back to Form
+                    Send Another
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </m.div>
@@ -202,65 +201,65 @@ const ContactSection = () => {
                 <m.form
                   key="form"
                   onSubmit={handleSubmit}
-                  className="bg-zinc-900/50 backdrop-blur-xl rounded-[40px] border border-white/10 p-10 md:p-14 flex flex-col gap-10 shadow-2xl"
+                  className="bg-white rounded-[32px] border border-zinc-100 p-8 md:p-12 flex flex-col gap-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)]"
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {/* Full Name */}
                     <div className="flex flex-col">
                       <label className={labelClasses}>
-                        <User className="w-3.5 h-3.5 text-white/40" />
-                        What's your name?
+                        <User className="w-3.5 h-3.5" />
+                        Full Name
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Isaac Newton"
+                        placeholder="John Smith"
                         value={formData.fullName}
                         onChange={(e) => { setFormData({ ...formData, fullName: e.target.value }); setErrors({ ...errors, fullName: '' }); }}
                         className={inputClasses('fullName')}
                       />
-                      {errors.fullName && <m.span initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="text-red-400 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.fullName}</m.span>}
+                      {errors.fullName && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.fullName}</span>}
                     </div>
 
                     {/* Business */}
                     <div className="flex flex-col">
                       <label className={labelClasses}>
-                        <Building2 className="w-3.5 h-3.5 text-white/40" />
-                        What's your business?
+                        <Building2 className="w-3.5 h-3.5" />
+                        Business
                       </label>
                       <input
                         type="text"
-                        placeholder="e.g. Apple Inc / Tech"
+                        placeholder="Company Name"
                         value={formData.business}
                         onChange={(e) => { setFormData({ ...formData, business: e.target.value }); setErrors({ ...errors, business: '' }); }}
                         className={inputClasses('business')}
                       />
-                      {errors.business && <m.span initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="text-red-400 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.business}</m.span>}
+                      {errors.business && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.business}</span>}
                     </div>
                   </div>
 
                   {/* Phone */}
                   <div className="flex flex-col">
                     <label className={labelClasses}>
-                      <Phone className="w-3.5 h-3.5 text-white/40" />
-                      What's your phone number?
+                      <Phone className="w-3.5 h-3.5" />
+                      Phone Number
                     </label>
                     <input
                       type="tel"
-                      placeholder="e.g. +1 (555) 000-0000"
+                      placeholder="+1 (555) 000-0000"
                       value={formData.phone}
                       onChange={(e) => { setFormData({ ...formData, phone: e.target.value }); setErrors({ ...errors, phone: '' }); }}
                       className={inputClasses('phone')}
                     />
-                    {errors.phone && <m.span initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="text-red-400 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.phone}</m.span>}
+                    {errors.phone && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.phone}</span>}
                   </div>
 
                   {/* Revenue */}
                   <div className="flex flex-col">
                     <label className={labelClasses}>
-                      <DollarSign className="w-3.5 h-3.5 text-white/40" />
-                      Current monthly revenue?
+                      <DollarSign className="w-3.5 h-3.5" />
+                      Monthly Revenue
                     </label>
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="grid grid-cols-2 gap-4">
                       {revenueOptions.map((opt) => (
                         <button
                           key={opt.value}
@@ -268,29 +267,27 @@ const ContactSection = () => {
                           onClick={() => { setFormData({ ...formData, revenue: opt.value }); setErrors({ ...errors, revenue: '' }); }}
                           className={`relative px-4 py-4 rounded-xl border-2 text-[14px] font-bold transition-all duration-300 ${
                             formData.revenue === opt.value
-                              ? 'bg-white text-black border-white'
-                              : 'bg-white/5 text-white/60 border-white/10 hover:border-white/40 hover:text-white'
+                              ? 'bg-black text-white border-black'
+                              : 'bg-zinc-50 text-black/40 border-transparent hover:border-zinc-200 hover:text-black'
                           }`}
                         >
                           {opt.label}
                         </button>
                       ))}
                     </div>
-                    {errors.revenue && <m.span initial={{ opacity: 0, y: -5 }} animate={{ opacity: 1, y: 0 }} className="text-red-400 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.revenue}</m.span>}
+                    {errors.revenue && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.revenue}</span>}
                   </div>
 
                   {/* Submit */}
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="group relative w-full overflow-hidden"
+                    className="group relative w-full"
                   >
-                    <div className={`w-full bg-white text-black font-black text-[18px] uppercase tracking-wider rounded-2xl px-8 py-6 flex items-center justify-center gap-3 transition-all duration-500 hover:scale-[1.02] active:scale-[0.98] ${isSubmitting ? 'opacity-50 cursor-not-allowed' : ''}`}>
-                      {isSubmitting ? 'Processing...' : 'Secure Your Spot'}
-                      {!isSubmitting && <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />}
+                    <div className={`w-full bg-black text-white font-bold text-[16px] uppercase tracking-widest rounded-2xl px-8 py-5 flex items-center justify-center gap-3 transition-all duration-300 hover:bg-zinc-800 active:scale-[0.98] ${isSubmitting ? 'opacity-50' : ''}`}>
+                      {isSubmitting ? 'Sending...' : 'Start Your Journey'}
+                      {!isSubmitting && <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
                     </div>
-                    {/* Glow effect on hover */}
-                    <div className="absolute inset-0 bg-white/20 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
                   </button>
                 </m.form>
               )}
