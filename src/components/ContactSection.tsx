@@ -11,8 +11,9 @@ const revenueOptions = [
 ];
 
 const ContactSection = () => {
-  const [formData, setFormData] = useState({
+    const [formData, setFormData] = useState({
     fullName: '',
+    email: '',
     business: '',
     phone: '',
     revenue: '',
@@ -24,6 +25,11 @@ const ContactSection = () => {
   const validate = () => {
     const newErrors: Record<string, string> = {};
     if (!formData.fullName.trim()) newErrors.fullName = 'Required';
+    if (!formData.email.trim()) {
+      newErrors.email = 'Required';
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
+      newErrors.email = 'Invalid email';
+    }
     if (!formData.business.trim()) newErrors.business = 'Required';
     if (!formData.phone.trim()) newErrors.phone = 'Required';
     if (!formData.revenue) newErrors.revenue = 'Please select one';
@@ -59,12 +65,12 @@ const ContactSection = () => {
   };
 
   const inputClasses = (field: string) =>
-    `w-full bg-[#f8f9fa] border-2 ${errors[field] ? 'border-red-500/50' : 'border-[#e0e2e5]'} rounded-2xl px-6 py-4 text-black text-[16px] font-medium placeholder:text-black/30 focus:outline-none focus:border-black focus:ring-0 transition-all duration-300`;
+    `w-full bg-[#fdfdfd] border-2 ${errors[field] ? 'border-red-500/60' : 'border-[#e0e0e0]'} rounded-xl px-6 py-4 text-black text-[16px] font-medium placeholder:text-black/30 focus:outline-none focus:border-black focus:ring-0 transition-all duration-300 shadow-sm`;
 
-  const labelClasses = "text-black/40 font-semibold text-[13px] uppercase tracking-widest flex items-center gap-2 mb-2 ml-1";
+  const labelClasses = "text-black/60 font-bold text-[12px] uppercase tracking-[0.1em] flex items-center gap-2 mb-2 ml-1";
 
   return (
-    <section id="contact" className="w-full py-20 md:py-28 bg-white relative overflow-hidden">
+    <section id="contact" className="w-full pt-12 md:pt-16 pb-20 md:pb-28 bg-white relative overflow-hidden">
       {/* Background Subtle Gradient */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-sky-50 rounded-full blur-[140px] -mr-80 -mt-80 opacity-60" />
       
@@ -72,7 +78,7 @@ const ContactSection = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
           
           {/* Left - Copy (span 5) */}
-          <div className="lg:col-span-6 flex flex-col gap-8 lg:sticky lg:top-36">
+          <div className="lg:col-span-6 flex flex-col gap-8 lg:sticky lg:top-24">
             <div className="flex flex-col gap-5">
               <m.div
                 initial={{ opacity: 0, x: -20 }}
@@ -178,14 +184,18 @@ const ContactSection = () => {
                   key="success"
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-black rounded-[32px] p-12 flex flex-col items-center justify-center text-center min-h-[500px] gap-8 shadow-2xl"
+                  className="bg-black rounded-[32px] p-8 md:p-12 flex flex-col items-center justify-center text-center min-h-[550px] gap-6 shadow-2xl overflow-hidden relative"
                 >
-                  <div className="w-20 h-20 rounded-full bg-white/10 flex items-center justify-center">
-                    <CheckCircle2 className="w-10 h-10 text-white" />
+                  <div className="w-full max-w-[280px] aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-white/10 mb-2">
+                    <img 
+                      src="/assets/success-cat.png" 
+                      alt="Success Cat" 
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                  <div className="flex flex-col gap-3">
-                    <h3 className="text-white text-3xl md:text-4xl font-bold tracking-tight">Thank you!</h3>
-                    <p className="text-white/60 text-[18px] max-w-xs mx-auto leading-relaxed font-medium" style={{ fontFamily: '"Instrument Serif", serif' }}>
+                  <div className="flex flex-col gap-2 relative z-10">
+                    <h3 className="text-white text-3xl md:text-4xl font-bold tracking-tight">Success!</h3>
+                    <p className="text-white/70 text-[18px] max-w-xs mx-auto leading-relaxed font-medium" style={{ fontFamily: '"Instrument Serif", serif' }}>
                       Your inquiry has been received. I'll get back to you within 24 hours.
                     </p>
                   </div>
@@ -218,6 +228,22 @@ const ContactSection = () => {
                         className={inputClasses('fullName')}
                       />
                       {errors.fullName && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.fullName}</span>}
+                    </div>
+
+                    {/* Email */}
+                    <div className="flex flex-col">
+                      <label className={labelClasses}>
+                        <Mail className="w-3.5 h-3.5" />
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        placeholder="john@example.com"
+                        value={formData.email}
+                        onChange={(e) => { setFormData({ ...formData, email: e.target.value }); setErrors({ ...errors, email: '' }); }}
+                        className={inputClasses('email')}
+                      />
+                      {errors.email && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.email}</span>}
                     </div>
 
                     {/* Business */}
