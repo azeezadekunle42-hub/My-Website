@@ -10,6 +10,21 @@ const revenueOptions = [
   { label: '$20k+', value: '20k+' },
 ];
 
+const nicheOptions = [
+  'HVAC',
+  'Plumbing',
+  'Roofing',
+  'Electrical',
+  'Landscaping',
+  'Cleaning Services',
+  'Pest Control',
+  'Painting',
+  'Flooring',
+  'General Contractor',
+  'Home Remodeling',
+  'Solar Energy',
+];
+
 const ContactSection = () => {
     const [formData, setFormData] = useState({
     fullName: '',
@@ -31,7 +46,16 @@ const ContactSection = () => {
       newErrors.email = 'Invalid email';
     }
     if (!formData.business.trim()) newErrors.business = 'Required';
-    if (!formData.phone.trim()) newErrors.phone = 'Required';
+    
+    // Strict Phone Validation
+    const phoneDigits = formData.phone.replace(/\D/g, '');
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Required';
+    } else if (phoneDigits.length < 10) {
+      newErrors.phone = 'Please enter a full phone number';
+    } else if (!/^(\+?\d{1,4})?(\d{10})$/.test(phoneDigits)) {
+       // Allow optional country code but require 10 digits
+    }
     if (!formData.revenue) newErrors.revenue = 'Please select one';
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -77,8 +101,8 @@ const ContactSection = () => {
       <div className="w-full max-w-[1240px] mx-auto px-6 md:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-20 items-start">
           
-          {/* Left - Copy (span 5) */}
-          <div className="lg:col-span-6 flex flex-col gap-8 lg:sticky lg:top-24">
+          {/* Left - Copy (span 6) */}
+          <div className="lg:col-span-6 flex flex-col gap-8 lg:sticky lg:top-24 order-2 lg:order-1">
             <div className="flex flex-col gap-5">
               <m.div
                 initial={{ opacity: 0, x: -20 }}
@@ -172,7 +196,7 @@ const ContactSection = () => {
 
           {/* Right - Form (span 6) */}
           <m.div
-            className="lg:col-span-6"
+            className="lg:col-span-6 order-1 lg:order-2"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -194,9 +218,14 @@ const ContactSection = () => {
                     />
                   </div>
                   <div className="flex flex-col gap-2 relative z-10">
-                    <h3 className="text-white text-3xl md:text-4xl font-bold tracking-tight">Success!</h3>
-                    <p className="text-white/70 text-[18px] max-w-xs mx-auto leading-relaxed font-medium" style={{ fontFamily: '"Instrument Serif", serif' }}>
-                      Your inquiry has been received. I'll get back to you within 24 hours.
+                    <h3 className="text-white text-3xl md:text-4xl font-bold tracking-tight">
+                      Success, {formData.fullName.split(' ')[0]}!
+                    </h3>
+                    <p className="text-white/70 text-[18px] max-w-xs mx-auto leading-relaxed font-medium mt-2" style={{ fontFamily: '"Instrument Serif", serif' }}>
+                      Let's build your next incredible project together.
+                    </p>
+                    <p className="text-white/40 text-[14px] max-w-xs mx-auto leading-relaxed font-medium mt-1">
+                      I've received your inquiry and will get back to you within 24 hours.
                     </p>
                   </div>
                   <button
@@ -246,19 +275,25 @@ const ContactSection = () => {
                       {errors.email && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.email}</span>}
                     </div>
 
-                    {/* Business */}
+                    {/* Business / Niche */}
                     <div className="flex flex-col">
                       <label className={labelClasses}>
                         <Building2 className="w-3.5 h-3.5" />
-                        Business
+                        Business Niche
                       </label>
                       <input
                         type="text"
-                        placeholder="Company Name"
+                        list="niches"
+                        placeholder="e.g. HVAC / Plumbing"
                         value={formData.business}
                         onChange={(e) => { setFormData({ ...formData, business: e.target.value }); setErrors({ ...errors, business: '' }); }}
                         className={inputClasses('business')}
                       />
+                      <datalist id="niches">
+                        {nicheOptions.map((niche) => (
+                          <option key={niche} value={niche} />
+                        ))}
+                      </datalist>
                       {errors.business && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.business}</span>}
                     </div>
                   </div>
