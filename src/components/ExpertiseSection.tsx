@@ -40,13 +40,13 @@ const ExpertiseSection = () => {
                 alt="Logo" 
               />
             </div>
-            <h1 className="text-[32px] md:text-[56px] font-medium leading-[1.05] text-black mb-6" style={{ fontFamily: '"Outfit", sans-serif' }}>
-              Your expertise deserves better than <i className="font-serif italic text-black" style={{ fontFamily: '"Instrument Serif", serif' }}>forgettable.</i>
+            <h1 className="text-[32px] md:text-[56px] font-medium leading-[1.05] text-black mb-6 font-sans">
+              Your expertise deserves better than <span className="italic">forgettable.</span>
             </h1>
-            <h2 className="text-[18px] md:text-[22px] font-normal leading-[1.6] text-black font-serif" style={{ fontFamily: '"Instrument Serif", serif' }}>
+            <p className="mb-6 tracking-tight">
               Your expertise is premium. But the generic template you're using makes you look forgettable and cheap. It's embarrassing when your online presence doesn't reflect the quality of your work, costing you trust and sales before a visitor even scrolls. <br /><br />
               The antidote is a bespoke funnel, strategically designed to position you as the authority you are. See how we've helped other experts escape the template trap and own their category.
-            </h2>
+            </p>
           </div>
         </div>
 

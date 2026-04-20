@@ -26,7 +26,7 @@ const Onboarding = () => {
                         <h1 className="text-4xl md:text-6xl font-black text-black leading-tight tracking-tight mb-6">
                             The Ultimate HVAC Website Onboarding Form
                         </h1>
-                        <p className="text-zinc-500 text-lg md:text-xl font-medium" style={{ fontFamily: '"Instrument Serif", serif' }}>
+                        <p className="text-zinc-500 text-lg md:text-xl font-medium font-sans">
                             By Rasheed Lekan (HVAC Website Expert)
                         </p>
                         <p className="mt-4 text-zinc-400 text-sm font-bold uppercase tracking-widest">

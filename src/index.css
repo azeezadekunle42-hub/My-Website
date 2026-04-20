@@ -133,11 +133,11 @@
     letter-spacing: -0.03em;
   }
 
-  /* Body paragraphs: Instrument Serif — elegant, bold editorial look */
+  /* Body paragraphs: Standardized to Plus Jakarta Sans for a clean, modern look */
   p, li, blockquote, figcaption {
-    font-family: 'Instrument Serif', serif;
-    font-size: 25px;
-    line-height: normal;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    line-height: 26px;
     font-weight: 500;
     color: rgb(0, 0, 0);
   }

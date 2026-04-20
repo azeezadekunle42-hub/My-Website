@@ -127,8 +127,7 @@ const ContactSection = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-black/60 text-[20px] md:text-[22px] leading-[1.5] max-w-sm font-medium"
-              style={{ fontFamily: '"Instrument Serif", serif' }}
+              className="text-black/60 text-[20px] md:text-[22px] leading-[1.5] max-w-sm font-medium font-sans"
             >
               Ready to scale your business? Share your vision and let's craft a strategic funnel that converts visitors into loyal customers.
             </m.p>
@@ -221,7 +220,7 @@ const ContactSection = () => {
                     <h3 className="text-white text-3xl md:text-4xl font-bold tracking-tight">
                       Success, {formData.fullName.split(' ')[0]}!
                     </h3>
-                    <p className="text-white/70 text-[18px] max-w-xs mx-auto leading-relaxed font-medium mt-2" style={{ fontFamily: '"Instrument Serif", serif' }}>
+                    <p className="text-white/70 text-[18px] max-w-xs mx-auto leading-relaxed font-medium mt-2 font-sans">
                       Let's build your next incredible project together.
                     </p>
                     <p className="text-white/40 text-[14px] max-w-xs mx-auto leading-relaxed font-medium mt-1">
