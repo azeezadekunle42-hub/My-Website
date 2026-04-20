@@ -189,17 +189,18 @@ const FooterCTASection = () => {
 
       {/* ── LARGE WATERMARK TEXT ── */}
       <div
-        className="relative z-0 mx-auto w-full max-w-[1080px] px-6 md:px-11 pointer-events-none select-none"
+        className="relative z-0 w-full pointer-events-none select-none overflow-hidden"
         aria-hidden="true"
-        style={{ marginTop: '0px', marginBottom: '-60px' }}
+        style={{ marginTop: '0px', marginBottom: '-40px' }}
       >
         <div 
-          className="flex justify-center items-center w-full font-black tracking-tighter md:tracking-tight leading-none text-white whitespace-nowrap opacity-100"
+          className="flex justify-center items-center w-full font-black tracking-[-0.05em] leading-[0.8] text-white whitespace-nowrap opacity-100"
           style={{
-            fontSize: 'clamp(100px, 20vw, 380px)',
+            fontSize: 'clamp(100px, 28vw, 500px)',
           }}
         >
-          LEKAN
+          {/* Centering wrapper with precise spacing */}
+          <span className="inline-block transform-cpu pt-10">LEKAN</span>
         </div>
       </div>
 
