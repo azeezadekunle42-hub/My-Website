@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, Home, LayoutGrid, MessageCircle, Mail, CalendarDays, MonitorSmartphone, LayoutTemplate } from 'lucide-react';
+import { ShoppingBag, Home, LayoutGrid, MessageCircle, Mail, CalendarDays, MonitorSmartphone, LayoutTemplate, Sparkle, X } from 'lucide-react';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -10,11 +10,12 @@ const Navigation = () => {
   const [mobileVisible, setMobileVisible] = useState(true);
   const lastScrollY = useRef(0);
   const isAnimating = useRef(false);
+  const [showMobileShop, setShowMobileShop] = useState(false);
 
   const navLinks = [
     { href: '/work', label: 'Work' },
-    { href: '/#services', label: 'Services', hasHover: true },
-    { href: '/template', label: 'Shop', hasHover: true },
+    { href: '/#services', label: 'Services' },
+    { href: '#', label: 'Shop', hasHover: true },
   ];
 
   useEffect(() => {
@@ -114,13 +115,13 @@ const Navigation = () => {
               </a>
 
               {/* Desktop Links Container */}
-              <div className="flex items-center overflow-hidden">
+              <div className="flex items-center">
                 <div
-                  className={`hidden md:flex items-center overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${isCollapsed ? 'max-w-0 opacity-0 gap-0' : 'max-w-[600px] opacity-100 gap-8'
+                  className={`hidden md:flex items-center transition-all duration-700 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${isCollapsed ? 'max-w-0 opacity-0 gap-0' : 'max-w-[600px] opacity-100 gap-8'
                     }`}
                 >
                   {navLinks.map((link, index) => (
-                    <div key={link.href} className="relative group flex items-center">
+                    <div key={link.label} className="relative group flex items-center">
                       <a
                         href={link.href}
                         onClick={(e) => e.stopPropagation()}
@@ -130,25 +131,25 @@ const Navigation = () => {
                           transitionDelay: `${index * 50}ms`
                         }}
                       >
+                        {link.label === 'Shop' && <Sparkle className="w-3 h-3 text-[#ff6b00] fill-[#ff6b00]" />}
                         {link.label}
-                        {link.label === 'Shop' && <ShoppingBag className="w-4 h-4 text-[#828282] group-hover:text-black transition-colors" />}
                       </a>
                       
                       {/* Hover Card Wrapper */}
                       {link.hasHover && (
                         <div className="absolute top-full left-1/2 -translate-x-1/2 pt-4 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-300 z-50">
-                          <div className={`w-[230px] rounded-[10px] p-2 flex flex-col items-center gap-3 shadow-[0px_20px_60px_10px_rgba(181,181,181,0.2)] relative ${link.label === 'Services' ? 'bg-black text-white px-4 py-5' : 'bg-[#f0f0f0] h-[250px]'}`}>
+                          <div className={`w-[230px] rounded-[24px] p-2 flex flex-col items-center gap-3 shadow-[0_20px_50px_rgba(0,0,0,0.1)] relative border border-[#E5E7EB] ${link.label === 'Shop' ? 'bg-white' : 'bg-black text-white px-4 py-5'}`}>
+                            {/* Arrow Pointer */}
+                            <div className={`absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rotate-45 border-l border-t ${link.label === 'Shop' ? 'bg-white border-[#E5E7EB]' : 'bg-black border-white/10'}`} />
+                            
                             {link.label === 'Shop' ? (
                               <>
-                                <div className="w-full flex-1 relative rounded-[6px] overflow-hidden">
+                                <div className="w-full flex-1 relative rounded-[12px] overflow-hidden">
                                   <img src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" alt="gif" className="w-full h-full object-cover" loading="lazy" decoding="async" />
                                 </div>
-                                <div className="absolute left-1/2 top-[55%] -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-1.5 shadow-md z-10 w-9 h-9 flex items-center justify-center">
-                                  <ShoppingBag className="w-5 h-5 text-black" strokeWidth={1.5} />
-                                </div>
-                                <div className="flex flex-col items-center mt-auto whitespace-pre">
-                                  <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#292929]" style={{ fontFamily: "'Inter', sans-serif" }}>Kim Jong Un</p>
-                                  <p className="font-bold text-[20px] leading-[25px] tracking-[-0.5px] text-[#2d2d2d]" style={{ fontFamily: "'Inter', sans-serif" }}>Shop Coming Soon</p>
+                                <div className="flex flex-col items-center pb-2 text-center">
+                                  <p className="font-bold text-[18px] leading-tight text-[#292929]" style={{ fontFamily: "'Inter', sans-serif" }}>Kim Jong Un</p>
+                                  <p className="font-bold text-[18px] leading-tight text-[#2d2d2d]" style={{ fontFamily: "'Inter', sans-serif" }}>Shop Coming Soon</p>
                                 </div>
                               </>
                             ) : (
@@ -210,114 +211,161 @@ const Navigation = () => {
       </nav>
 
 
-      <m.nav
-        initial={{ y: -100, x: 0, opacity: 0 }}
-        animate={{ 
-          y: 0, 
-          x: 0, 
-          opacity: mobileVisible ? 1 : 0,
-        }}
-        transition={{ 
-          type: "spring",
-          stiffness: 260,
-          damping: 20,
-          delay: 0.5
-        }}
-        className="md:hidden fixed top-6 right-6 z-50 pointer-events-auto flex flex-col items-end gap-3"
-      >
-        <AnimatePresence mode="wait">
-          {!isMenuOpen ? (
-            /* Hamburger Toggle */
+      {/* Mobile Navigation Interface */}
+      <div className="md:hidden">
+        {/* Mobile Hamburger Toggle (Always visible if not near footer) */}
+        {!isMenuOpen && (
+          <m.nav
+            initial={{ y: -100, opacity: 0 }}
+            animate={{ 
+              y: 0, 
+              opacity: mobileVisible ? 1 : 0,
+            }}
+            transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.5 }}
+            className="fixed top-6 right-6 z-50 pointer-events-auto"
+          >
             <m.button
-              key="hamburger"
-              initial={{ scale: 0, rotate: -90 }}
-              animate={{ scale: 1, rotate: 0 }}
-              exit={{ scale: 0, rotate: 90 }}
-              aria-label="Toggle Menu"
+              aria-label="Open Menu"
               onClick={() => setIsMenuOpen(true)}
               className="w-12 h-12 bg-black rounded-full flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.3)] border border-white/10"
             >
-              <div className="flex flex-col gap-[3.5px] w-5 items-end">
+              <div className="flex flex-col gap-[4px] w-5 items-end">
                 <div className="w-5 h-[2px] bg-white rounded-full" />
                 <div className="w-2.5 h-[2px] bg-white rounded-full" />
                 <div className="w-4 h-[2px] bg-white rounded-full" />
               </div>
             </m.button>
-          ) : (
-            /* Full Menu Container */
-            <m.div
-              key="menu"
-              initial={{ scale: 0.8, opacity: 0, y: -20 }}
-              animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.8, opacity: 0, y: -20 }}
-              className="w-[90vw] max-w-[340px] bg-white/50 backdrop-blur-[20px] rounded-[32px] border border-[#DEDEDE] shadow-[0_20px_50px_rgba(0,0,0,0.1)] p-4 flex items-center justify-between"
-            >
-              {/* Home */}
-              <a 
-                href="/" 
-                aria-label="Home"
-                onClick={() => { setActiveTab('/'); setIsMenuOpen(false); }} 
-                className={`relative flex items-center justify-center transition-all ${activeTab === '/' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
-              >
-                {activeTab === '/' && (
-                  <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-                )}
-                <Home fill={activeTab === '/' ? "currentColor" : "none"} strokeWidth={activeTab === '/' ? 2.5 : 2} className="w-6 h-6" />
-              </a>
+          </m.nav>
+        )}
 
-              {/* Portfolio */}
-              <a 
-                href="/work" 
-                aria-label="Work Portfolio"
-                onClick={() => { setActiveTab('/work'); setIsMenuOpen(false); }} 
-                className={`relative flex items-center justify-center transition-all ${activeTab === '/work' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
-              >
-                {activeTab === '/work' && (
-                  <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-                )}
-                <MonitorSmartphone className="w-6 h-6" strokeWidth={activeTab === '/work' ? 2.5 : 2} />
-              </a>
+        {/* Mobile Menu Modal */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <>
+              {/* Backdrop Overlay */}
+              <m.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                onClick={() => setIsMenuOpen(false)}
+                className="fixed inset-0 bg-black/40 backdrop-blur-[8px] z-[100]"
+              />
 
-              {/* Shop */}
-              <a 
-                href="/template" 
-                aria-label="Shop Templates"
-                onClick={() => { setActiveTab('/template'); setIsMenuOpen(false); }} 
-                className={`relative flex items-center justify-center transition-all ${activeTab === '/template' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
-              >
-                {activeTab === '/template' && (
-                  <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-                )}
-                <LayoutTemplate className="w-6 h-6" strokeWidth={activeTab === '/template' ? 2.5 : 2} />
-              </a>
+              {/* Floating Menu Card */}
+              <div className="fixed inset-0 flex items-start justify-center z-[101] pointer-events-none p-6 pt-16">
+                <m.div
+                  initial={{ scale: 0.9, opacity: 0, y: -20, filter: 'blur(10px)' }}
+                  animate={{ scale: 1, opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  exit={{ scale: 0.9, opacity: 0, y: -20, filter: 'blur(10px)' }}
+                  transition={{ type: "spring", bounce: 0.3, duration: 0.6 }}
+                  className={`w-full max-w-[310px] rounded-[32px] border shadow-[0_30px_60px_-15px_rgba(0,0,0,0.2)] flex flex-col overflow-hidden pointer-events-auto ${showMobileShop ? 'bg-white border-[#E5E7EB]' : 'bg-white/80 backdrop-blur-[25px] border-white/40'}`}
+                >
+                  {/* Header Section */}
+                  <div className="flex items-center justify-between p-6 pb-2">
+                    <a 
+                      href="/" 
+                      onClick={() => setIsMenuOpen(false)}
+                      className="flex items-center gap-3 active:opacity-70 transition-opacity"
+                    >
+                      <div className="w-9 h-9 rounded-full overflow-hidden border border-black/5 shadow-sm">
+                        <img 
+                          src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" 
+                          alt="Smart Digital Idea" 
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span className="font-bold text-black text-[15px] tracking-tight">Smart Digital Idea</span>
+                    </a>
+                    <button 
+                      onClick={() => {
+                        if (showMobileShop) setShowMobileShop(false);
+                        else setIsMenuOpen(false);
+                      }}
+                      className="w-8 h-8 flex items-center justify-center text-black hover:text-black/60 transition-colors"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
 
-              {/* Contact */}
-              <a 
-                href="/contact" 
-                aria-label="Contact Me"
-                onClick={() => { setActiveTab('/contact'); setIsMenuOpen(false); }} 
-                className={`relative flex items-center justify-center transition-all ${activeTab === '/contact' ? 'text-black' : 'text-gray-500 hover:text-black'}`}
-              >
-                {activeTab === '/contact' && (
-                  <div className="absolute w-[180%] h-[150%] bg-black/10 rounded-[12px] -z-10" />
-                )}
-                <MessageCircle className="w-6 h-6" strokeWidth={activeTab === '/contact' ? 2.5 : 2} />
-              </a>
+                  <AnimatePresence mode="wait">
+                    {!showMobileShop ? (
+                      <m.div 
+                        key="links"
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: 20 }}
+                        className="flex flex-col flex-1"
+                      >
+                        {/* Navigation Links */}
+                        <div className="flex flex-col px-6 py-1">
+                          {[
+                            { label: 'Work', href: '/work' },
+                            { label: 'Services', href: '/#services' },
+                            { label: 'Contact', href: '/contact' },
+                          ].map((link, idx) => (
+                            <m.a
+                              key={link.label}
+                              href={link.href}
+                              initial={{ x: -10, opacity: 0 }}
+                              animate={{ x: 0, opacity: 1 }}
+                              transition={{ delay: 0.05 + (idx * 0.04) }}
+                              onClick={() => {
+                                setIsMenuOpen(false);
+                              }}
+                              className="py-4 text-[18px] font-bold text-black border-b border-black/5 last:border-0 hover:text-black/60 transition-colors flex items-center"
+                            >
+                              {link.label}
+                            </m.a>
+                          ))}
+                        </div>
 
-              {/* Close / Profile */}
-              <button 
-                aria-label="Close Menu"
-                onClick={() => setIsMenuOpen(false)} 
-                className="relative flex items-center justify-center transition-all"
-              >
-                <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border-2 border-black/10">
-                  <img src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" alt="Profile" className="w-full h-full object-cover" width="28" height="28" decoding="async" />
-                </div>
-              </button>
-            </m.div>
+                        {/* Shop CTA */}
+                        <div className="p-6 pt-2 pb-8">
+                          <m.button
+                            initial={{ y: 10, opacity: 0 }}
+                            animate={{ y: 0, opacity: 1 }}
+                            transition={{ delay: 0.3 }}
+                            onClick={() => setShowMobileShop(true)}
+                            className="w-full h-18 bg-[#ff4d00] rounded-[24px] flex items-center justify-center font-bold text-white text-[18px] shadow-[0_20px_40px_-10px_rgba(255,77,0,0.35)] active:scale-[0.98] transition-all gap-2.5"
+                          >
+                            <Sparkle className="w-5 h-5 fill-white" /> Shop
+                          </m.button>
+                        </div>
+                      </m.div>
+                    ) : (
+                      <m.div 
+                        key="shop-preview"
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.95 }}
+                        className="flex flex-col p-6 gap-5"
+                      >
+                        <div className="w-full aspect-[4/3] rounded-2xl overflow-hidden relative bg-black/5">
+                          <img 
+                            src="https://framerusercontent.com/images/VcKthoYagMSPVG0qdjqtHd6ohVM.gif" 
+                            alt="Coming Soon" 
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="text-center space-y-1">
+                          <p className="font-bold text-[22px] text-black">Kim Jong Un</p>
+                          <p className="font-bold text-[18px] text-black/40">Shop Coming Soon</p>
+                        </div>
+                        <button 
+                          onClick={() => setShowMobileShop(false)}
+                          className="w-full py-4 text-black font-bold text-[14px] uppercase tracking-widest bg-black/5 rounded-xl hover:bg-black/10 transition-colors"
+                        >
+                          Back to Menu
+                        </button>
+                      </m.div>
+                    )}
+                  </AnimatePresence>
+                </m.div>
+              </div>
+            </>
           )}
         </AnimatePresence>
-      </m.nav>
+      </div>
     </>
   );
 };

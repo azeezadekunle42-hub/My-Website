@@ -61,8 +61,8 @@ const Portfolio = () => {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="w-full flex flex-col items-center pt-36 pb-16 px-6">
-        <div className="w-full max-w-[1080px] px-0 md:px-11 flex flex-col gap-8 items-center">
+      <section className="w-full flex flex-col items-center pt-24 pb-12 px-6">
+        <div className="w-full max-w-[1080px] px-0 md:px-11 flex flex-col gap-6 items-center">
           {/* Back button */}
           <a
             href="/"
@@ -73,12 +73,12 @@ const Portfolio = () => {
           </a>
 
           {/* Heading */}
-          <div className="w-full self-center text-center flex flex-col gap-6">
+          <div className="w-full self-center text-center flex flex-col gap-5">
             <h1
-              className="font-medium leading-[0.95] tracking-[-0.03em] whitespace-nowrap"
+              className="font-medium leading-[0.95] tracking-[-0.03em]"
               style={{ fontSize: 'clamp(32px, 6vw, 72px)', color: 'rgb(0,0,0)' }}
             >
-              My most recent work
+              See Our Previous Work
             </h1>
 
             <p

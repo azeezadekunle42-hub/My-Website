@@ -16,6 +16,7 @@ const Portfolio = lazy(() => import("./pages/Portfolio"));
 const Pricing = lazy(() => import("./pages/Pricing"));
 const Review = lazy(() => import("./pages/Review"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Onboarding = lazy(() => import("./pages/Onboarding"));
 
 const queryClient = new QueryClient();
 
@@ -36,6 +37,7 @@ const App = () => (
                 <Route path="/pricing" element={<Pricing />} />
                 <Route path="/review" element={<Review />} />
                 <Route path="/contact" element={<Contact />} />
+                <Route path="/onboarding" element={<Onboarding />} />
                 {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
