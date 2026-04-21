@@ -13,6 +13,7 @@ import AboutSection from '@/components/AboutSection';
 import FAQSection from '@/components/FAQSection';
 import FooterCTASection from '@/components/FooterCTASection';
 import FloatingActions from "@/components/FloatingActions";
+import GoogleReviews from '@/components/GoogleReviews';
 
 const Index = () => {
   const [isMounted, setIsMounted] = useState(false);
@@ -54,6 +55,7 @@ const Index = () => {
         <HeroSection />
         <LogoSlider />
         <WorkExperienceSection />
+        <GoogleReviews />
         <ExpertiseSection />
         <div className="w-full h-px bg-[#E5E7EB]" />
         <TestimonialSection />
