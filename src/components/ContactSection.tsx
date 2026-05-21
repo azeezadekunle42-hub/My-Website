@@ -26,71 +26,6 @@ const nicheOptions = [
 ];
 
 const ContactSection = () => {
-    const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    business: '',
-    phone: '',
-    revenue: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const validate = () => {
-    const newErrors: Record<string, string> = {};
-    if (!formData.fullName.trim()) newErrors.fullName = 'Required';
-    if (!formData.email.trim()) {
-      newErrors.email = 'Required';
-    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = 'Invalid email';
-    }
-    if (!formData.business.trim()) newErrors.business = 'Required';
-    
-    // Strict Phone Validation
-    const phoneDigits = formData.phone.replace(/\D/g, '');
-    if (!formData.phone.trim()) {
-      newErrors.phone = 'Required';
-    } else if (phoneDigits.length < 10) {
-      newErrors.phone = 'Please enter a full phone number';
-    } else if (!/^(\+?\d{1,4})?(\d{10})$/.test(phoneDigits)) {
-       // Allow optional country code but require 10 digits
-    }
-    if (!formData.revenue) newErrors.revenue = 'Please select one';
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!validate()) return;
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch('https://formspree.io/f/mrerzobo', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
-        },
-        body: JSON.stringify(formData)
-      });
-
-      if (response.ok) {
-        setSubmitted(true);
-      } else {
-        alert("Oops! There was a problem submitting your form. Please try again.");
-      }
-    } catch (error) {
-      alert("Oops! There was a problem submitting your form. Please try again.");
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const inputClasses = (field: string) =>
-    `w-full bg-[#fdfdfd] border-2 ${errors[field] ? 'border-red-500/60' : 'border-[#e0e0e0]'} rounded-xl px-6 py-4 text-black text-[16px] font-medium placeholder:text-black/30 focus:outline-none focus:border-black focus:ring-0 transition-all duration-300 shadow-sm`;
-
   const labelClasses = "text-black/60 font-bold text-[12px] uppercase tracking-[0.1em] flex items-center gap-2 mb-2 ml-1";
 
   return (
@@ -144,8 +79,8 @@ const ContactSection = () => {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-black/40 text-[11px] uppercase font-bold tracking-wider">Email Me</span>
-                  <a href="mailto:contact@smartdigitalidea.com" className="text-black font-bold hover:text-black/60 transition-colors">contact@smartdigitalidea.com</a>
+                  <span className="text-black/40 text-[11px] uppercase font-bold tracking-wider">Fast Response — Email</span>
+                  <a href="mailto:Skydigital4u@gmail.com" className="text-black font-bold hover:text-black/60 transition-colors">Skydigital4u@gmail.com</a>
                 </div>
               </m.div>
 
@@ -160,8 +95,10 @@ const ContactSection = () => {
                   <MessageSquare className="w-5 h-5" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-black/40 text-[11px] uppercase font-bold tracking-wider">Follow Me</span>
-                  <span className="text-black font-bold">@smartdigitalidea</span>
+                  <span className="text-black/40 text-[11px] uppercase font-bold tracking-wider">WhatsApp (Fast Response)</span>
+                  <a href="https://wa.me/2348132997015" target="_blank" rel="noopener noreferrer" className="text-black font-bold hover:text-black/60 transition-colors">
+                    +2348132997015
+                  </a>
                 </div>
               </m.div>
             </div>
@@ -201,157 +138,20 @@ const ContactSection = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            <AnimatePresence mode="wait">
-              {submitted ? (
-                <m.div
-                  key="success"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="bg-black rounded-[32px] p-8 md:p-12 flex flex-col items-center justify-center text-center min-h-[550px] gap-6 shadow-2xl overflow-hidden relative"
-                >
-                  <div className="w-full max-w-[280px] aspect-square rounded-2xl overflow-hidden shadow-lg border-2 border-white/10 mb-2">
-                    <img 
-                      src="/assets/success-cat.png" 
-                      alt="Success Cat" 
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-2 relative z-10">
-                    <h3 className="text-white text-3xl md:text-4xl font-bold tracking-tight">
-                      Success, {formData.fullName.split(' ')[0]}!
-                    </h3>
-                    <p className="text-white/70 text-[18px] max-w-xs mx-auto leading-relaxed font-medium mt-2 font-sans">
-                      Let's build your next incredible project together.
-                    </p>
-                    <p className="text-white/40 text-[14px] max-w-xs mx-auto leading-relaxed font-medium mt-1">
-                      I've received your inquiry and will get back to you within 24 hours.
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => { setSubmitted(false); setFormData({ fullName: '', business: '', phone: '', revenue: '' }); }}
-                    className="group px-8 py-4 bg-white text-black rounded-xl font-bold text-[15px] hover:scale-105 transition-all duration-300 flex items-center gap-2"
-                  >
-                    Send Another
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
-                </m.div>
-              ) : (
-                <m.form
-                  key="form"
-                  onSubmit={handleSubmit}
-                  className="bg-white rounded-[32px] border border-zinc-100 p-8 md:p-12 flex flex-col gap-8 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)]"
-                >
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    {/* Full Name */}
-                    <div className="flex flex-col">
-                      <label className={labelClasses}>
-                        <User className="w-3.5 h-3.5" />
-                        Full Name
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="John Smith"
-                        value={formData.fullName}
-                        onChange={(e) => { setFormData({ ...formData, fullName: e.target.value }); setErrors({ ...errors, fullName: '' }); }}
-                        className={inputClasses('fullName')}
-                      />
-                      {errors.fullName && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.fullName}</span>}
-                    </div>
-
-                    {/* Email */}
-                    <div className="flex flex-col">
-                      <label className={labelClasses}>
-                        <Mail className="w-3.5 h-3.5" />
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="john@example.com"
-                        value={formData.email}
-                        onChange={(e) => { setFormData({ ...formData, email: e.target.value }); setErrors({ ...errors, email: '' }); }}
-                        className={inputClasses('email')}
-                      />
-                      {errors.email && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.email}</span>}
-                    </div>
-
-                    {/* Business / Niche */}
-                    <div className="flex flex-col">
-                      <label className={labelClasses}>
-                        <Building2 className="w-3.5 h-3.5" />
-                        Business Niche
-                      </label>
-                      <input
-                        type="text"
-                        list="niches"
-                        placeholder="e.g. HVAC / Plumbing"
-                        value={formData.business}
-                        onChange={(e) => { setFormData({ ...formData, business: e.target.value }); setErrors({ ...errors, business: '' }); }}
-                        className={inputClasses('business')}
-                      />
-                      <datalist id="niches">
-                        {nicheOptions.map((niche) => (
-                          <option key={niche} value={niche} />
-                        ))}
-                      </datalist>
-                      {errors.business && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.business}</span>}
-                    </div>
-                  </div>
-
-                  {/* Phone */}
-                  <div className="flex flex-col">
-                    <label className={labelClasses}>
-                      <Phone className="w-3.5 h-3.5" />
-                      Phone Number
-                    </label>
-                    <input
-                      type="tel"
-                      placeholder="+1 (555) 000-0000"
-                      value={formData.phone}
-                      onChange={(e) => { setFormData({ ...formData, phone: e.target.value }); setErrors({ ...errors, phone: '' }); }}
-                      className={inputClasses('phone')}
-                    />
-                    {errors.phone && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.phone}</span>}
-                  </div>
-
-                  {/* Revenue */}
-                  <div className="flex flex-col">
-                    <label className={labelClasses}>
-                      <DollarSign className="w-3.5 h-3.5" />
-                      Monthly Revenue
-                    </label>
-                    <div className="grid grid-cols-2 gap-4">
-                      {revenueOptions.map((opt) => (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          onClick={() => { setFormData({ ...formData, revenue: opt.value }); setErrors({ ...errors, revenue: '' }); }}
-                          className={`relative px-4 py-4 rounded-xl border-2 text-[14px] font-bold transition-all duration-300 ${
-                            formData.revenue === opt.value
-                              ? 'bg-black text-white border-black'
-                              : 'bg-zinc-50 text-black/40 border-transparent hover:border-zinc-200 hover:text-black'
-                          }`}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
-                    </div>
-                    {errors.revenue && <span className="text-red-500 text-[11px] font-bold mt-2 ml-1 uppercase tracking-wider">{errors.revenue}</span>}
-                  </div>
-
-                  {/* Submit */}
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="group relative w-full"
-                  >
-                    <div className={`w-full bg-black text-white font-bold text-[16px] uppercase tracking-widest rounded-2xl px-8 py-5 flex items-center justify-center gap-3 transition-all duration-300 hover:bg-zinc-800 active:scale-[0.98] ${isSubmitting ? 'opacity-50' : ''}`}>
-                      {isSubmitting ? 'Sending...' : 'Start Your Journey'}
-                      {!isSubmitting && <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />}
-                    </div>
-                  </button>
-                </m.form>
-              )}
-            </AnimatePresence>
+            <div className="bg-white rounded-[32px] border border-zinc-100 overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)]">
+              <iframe
+                src="https://websiteserviceconatct.lovable.app"
+                title="Project Inquiry Form"
+                style={{
+                  width: '100%',
+                  minHeight: '1400px',
+                  border: 0,
+                  display: 'block',
+                }}
+                loading="lazy"
+                allow="clipboard-write"
+              />
+            </div>
           </m.div>
         </div>
       </div>

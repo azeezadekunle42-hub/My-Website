@@ -61,13 +61,11 @@ const ScheduleCallSection = () => {
         {/* Button & Logo */}
         <div className="flex flex-col items-center gap-4">
           <a
-            href="https://cal.com/smartdigitalidea/call"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/contact"
             className="group relative inline-flex items-center bg-black text-white rounded-full transition-all duration-300 px-8 py-3.5 gap-2 shadow-[inset_0px_2px_4px_0px_rgba(255,255,255,0.4),0px_25px_25px_-3.75px_rgba(0,0,0,0.1125)] hover:bg-zinc-900 border border-black"
           >
             <Calendar className="w-4 h-4 text-white" />
-            <span className="font-bold text-sm tracking-tight antialiased">Schedule Now</span>
+            <span className="font-bold text-sm tracking-tight antialiased">Contact me Now</span>
           </a>
           
           <div className="flex items-center gap-1.5 opacity-40 select-none mt-2">

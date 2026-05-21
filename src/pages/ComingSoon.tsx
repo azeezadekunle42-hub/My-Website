@@ -121,9 +121,9 @@ const ComingSoon = () => {
                             placeholder="Enter your email"
                             className="w-full bg-white/5 border border-white/10 rounded-full px-6 py-4 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-white/20"
                         />
-                        <button className="absolute right-2 top-2 bottom-2 bg-primary hover:bg-primary/90 text-primary-foreground px-6 rounded-full font-bold text-sm flex items-center gap-2 transition-all shadow-lg active:scale-95 group-hover:shadow-primary/20">
+                        <a href="/contact" className="absolute right-2 top-2 bottom-2 bg-primary hover:bg-primary/90 text-primary-foreground px-6 rounded-full font-bold text-sm flex items-center gap-2 transition-all shadow-lg active:scale-95 group-hover:shadow-primary/20">
                             Notify Me <ArrowRight size={16} />
-                        </button>
+                        </a>
                     </div>
                     <p className="mt-4 text-[10px] text-white/30 uppercase tracking-widest font-bold">
                         No spam. Just an invite when we're live.
@@ -139,19 +139,9 @@ const ComingSoon = () => {
                 >
                     <div className="flex flex-col md:flex-row items-center justify-between gap-6">
                         <div className="text-xs text-white/40 tracking-widest uppercase font-bold">
-                            © 2024 Smart Digital Idea
+                            © {new Date().getFullYear()} Azeez Adekunle
                         </div>
-                        <div className="flex items-center gap-8">
-                            {['Twitter', 'Dribbble', 'LinkedIn'].map((platform) => (
-                                <a
-                                    key={platform}
-                                    href="#"
-                                    className="text-xs text-white/40 hover:text-primary transition-colors font-bold uppercase tracking-widest"
-                                >
-                                    {platform}
-                                </a>
-                            ))}
-                        </div>
+
                     </div>
                 </motion.div>
             </div>

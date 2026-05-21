@@ -63,9 +63,9 @@ const HeroSection = () => {
             <AnimatedText
               as="h1"
               segments={[
-                { text: "Book More " },
-                { text: "High-Value ", className: "bg-gradient-to-r from-[#FF6B36] to-[#16181D] bg-clip-text text-transparent" },
-                { text: "Clients With A Website That Does The Selling For You" }
+                { text: "I Build " },
+                { text: "BadAss Websites ", className: "bg-gradient-to-r from-[#FF6B36] to-[#16181D] bg-clip-text text-transparent" },
+                { text: "That Turn Visitors Into Paying Customers" }
               ]}
               className="text-[clamp(1rem,6.2vw,1.75rem)] sm:text-[52px] md:text-[64px] lg:text-[72px] leading-[1.3] mb-4 sm:mb-6 tracking-[-0.04em] text-foreground font-bold lg:max-w-[1000px] justify-center font-sans"
               mode="word"
@@ -73,16 +73,14 @@ const HeroSection = () => {
 
             <AnimatedText
               as="p"
-              text="We help service-based businesses attract clients with strategic branded websites + systems."
+              text="I Help Businesses Attract More Clients With Strategic, Branded Websites + Systems"
               className="text-[clamp(0.875rem,4vw,1.1rem)] sm:text-[16px] leading-[26px] font-medium text-muted-foreground mb-6 sm:mb-8 md:mb-10 max-w-2xl lg:max-w-none text-center font-sans"
               mode="line"
               delay={0.6}
             />
 
             <a 
-              href="https://cal.com/smartdigitalidea/call" 
-              target="_blank" 
-              rel="noopener noreferrer" 
+              href="/contact" 
               className="group relative inline-flex items-center bg-black text-white rounded-[24px] transition-all duration-300 overflow-hidden pr-6 py-2 pl-2 mb-12"
               style={{
                 boxShadow: `
@@ -99,7 +97,7 @@ const HeroSection = () => {
             >
               <div className="w-10 h-10 rounded-full overflow-hidden border border-white/10 flex-shrink-0 shadow-sm relative">
                 <img 
-                  src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" 
+                  src="/logo.png" 
                   alt="Smart Digital Idea" 
                   className="absolute inset-0 w-full h-full object-cover" 
                   decoding="async"
@@ -120,7 +118,7 @@ const HeroSection = () => {
               className="w-full max-w-[640px] aspect-video rounded-[32px] overflow-hidden border border-[#DEDEDE] shadow-2xl relative group bg-black"
             >
               <iframe
-                src="https://www.youtube.com/embed/KdDSsIXVQYY?si=qT3lTj-M_v7vYpXT"
+                src="https://www.youtube.com/embed/_aQhj3cnzPc?si=db4g-jDil5xUhKpm"
                 title="Testimonial Video"
                 className="w-full h-full"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

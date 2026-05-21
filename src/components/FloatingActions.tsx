@@ -62,7 +62,7 @@ const FloatingActions = () => {
                         <div className="flex items-center gap-2">
                             {/* Contact Button */}
                             <m.a
-                                href="mailto:contact@smartdigitalidea.com"
+                                href="/contact"
                                 className="relative flex items-center justify-center gap-2 overflow-hidden bg-black rounded-full transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
                                 style={{
                                     height: '48px',
@@ -103,9 +103,7 @@ const FloatingActions = () => {
 
                             {/* Book a Call Button */}
                             <m.a
-                                href="https://cal.com/smartdigitalidea/call"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                href="/contact"
                                 className="relative flex items-center justify-center gap-2 overflow-hidden bg-black rounded-full transition-all duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
                                 style={{
                                     height: '48px',

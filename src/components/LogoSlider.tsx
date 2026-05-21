@@ -12,6 +12,9 @@ const logos = [
   'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed7596ebe1.74834980_OdunayoAjayi.png',
   'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed81389b98.98349659_OdunayoAjayi2.png',
   'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4eff3889b10.64959079_OdunayoAjayi7.png',
+  'https://d1yei2z3i6k35z.cloudfront.net/2242321/69f873e3f2a4b8.98476596_NewLogo2.jpg',
+  'https://d1yei2z3i6k35z.cloudfront.net/2242321/69f87390059a52.50427701_72535468_2369869759932002_2182106766647492608_n.jpg',
+  'https://d1yei2z3i6k35z.cloudfront.net/2242321/69f873f65f8407.66941728_Capture.PNG',
   'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed8c6e4de0.93344874_OdunayoAjayi4.png',
   'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4efe502ee08.62125173_OdunayoAjayi8.png',
   'https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4ed97643b83.27809996_OdunayoAjayi6.png',
@@ -56,7 +59,7 @@ const LogoSlider = () => {
               ))}
             </div>
             <span className="text-[14px] font-semibold text-[#545454] tracking-tight">
-              99+ Happy clients
+              750+ Happy clients
             </span>
           </div>
         </div>
@@ -85,8 +88,8 @@ const LogoSlider = () => {
                 loading="lazy"
                 decoding="async"
                 className={`h-10 md:h-12 object-contain transition-all duration-300 ${
-                  logoUrl.includes('OdunayoAjayi7.png')
-                    ? 'opacity-60 hover:opacity-100'
+                  logoUrl.includes('OdunayoAjayi7.png') || logoUrl.includes('NewLogo2.jpg') || logoUrl.includes('n.jpg') || logoUrl.includes('Capture.PNG')
+                    ? 'opacity-60 hover:opacity-100 filter grayscale hover:grayscale-0'
                     : 'opacity-60 filter grayscale brightness-0 hover:grayscale-0 hover:brightness-100 hover:opacity-100'
                 }`}
               />

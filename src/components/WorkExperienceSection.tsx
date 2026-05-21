@@ -32,7 +32,7 @@ const WorkExperienceSection = () => {
             className="w-full md:w-[70%] h-[300px] md:h-full rounded-[24px] overflow-hidden border border-[#DEDEDE] shadow-xl bg-black"
           >
             <iframe
-              src="https://www.youtube.com/embed/TP8hBhAJqdM"
+              src="https://www.youtube.com/embed/_aQhj3cnzPc"
               title="Work Experience Video 1"
               className="w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -49,7 +49,7 @@ const WorkExperienceSection = () => {
             className="w-full md:w-[30%] h-[500px] md:h-full rounded-[24px] overflow-hidden border border-[#DEDEDE] shadow-xl bg-black"
           >
             <iframe
-              src="https://www.youtube.com/embed/XvMPLquVQmw"
+              src="https://www.youtube.com/embed/1SavEl_qSD0"
               title="Work Experience Short"
               className="w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

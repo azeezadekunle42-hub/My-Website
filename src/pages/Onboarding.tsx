@@ -27,7 +27,7 @@ const Onboarding = () => {
                             The Ultimate HVAC Website Onboarding Form
                         </h1>
                         <p className="text-zinc-500 text-lg md:text-xl font-medium font-sans">
-                            By Rasheed Lekan (HVAC Website Expert)
+                            By Azeez Adekunle (HVAC Website Expert)
                         </p>
                         <p className="mt-4 text-zinc-400 text-sm font-bold uppercase tracking-widest">
                             Please allocate a good 10 to 20 minutes to complete this.

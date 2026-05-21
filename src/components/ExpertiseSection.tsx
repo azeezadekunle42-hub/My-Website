@@ -2,23 +2,23 @@ import { useState } from 'react';
 
 const mockups = [
   {
-    title: 'BILL BLANKSCHAEN',
-    description: 'Bill Blankschaen helps aspiring authors become published thought leaders.',
+    title: 'BOOK <br /> FUNNEL',
+    description: 'Establish your authority with a premium book funnel designed to turn readers into high-ticket clients and build your legacy.',
     image: 'https://www.conversionstudio.co/hosted/images/63/e0a1e314654ba4b0ef87b85a7aaea7/1.png',
     id: 'img-22164',
     titleData: 'mockup1'
   },
   {
-    title: 'SPIRAL DYNAMICS',
-    description: 'Spiral Dynamics helps organizations understand and navigate tough "people problems."',
+    title: 'SALES <br /> FUNNEL',
+    description: 'Convert visitors into loyal customers with high-converting sales funnels strategically built for lead generation and maximum ROI.',
     image: 'https://www.conversionstudio.co/hosted/images/dd/b01453cdc74865b1d26036a14776aa/2.png',
     id: 'img-26917',
     titleData: 'mockup2'
   },
   {
-    title: 'GARRETT J WHITE',
-    description: "Garrett's Warrior encourages men to overcome mediocrity and live a life of purpose and power.",
-    image: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69dc0b73f39d53.25317419_cca7f717-1592-4cb6-bf4f-99c72384e046.png',
+    title: 'WEBSITE <br /> DESIGN',
+    description: 'Transform your brand with a bespoke, high-end website design that reflects your excellence and positions you as a category leader.',
+    image: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fdb7c63b0a24.35502237_azeezadekunlewebdesignexpert3.png',
     id: 'tmp_image-21059',
     titleData: 'mockup3'
   }
@@ -74,9 +74,11 @@ const ExpertiseSection = () => {
 
                 {/* Heading and Button Row - Perfectly Centered Vertically */}
                 <div className="flex items-center justify-between gap-4 mb-4">
-                  <div className="project-title text-[18px] md:text-[20px] font-bold tracking-[2.5px] text-black uppercase leading-none" style={{ fontFamily: '"Outfit", sans-serif' }}>
-                    {mockup.title}
-                  </div>
+                  <div 
+                    className="project-title text-[18px] md:text-[20px] font-bold tracking-[2.5px] text-black uppercase leading-[1.2]" 
+                    style={{ fontFamily: '"Outfit", sans-serif' }}
+                    dangerouslySetInnerHTML={{ __html: mockup.title }}
+                  />
                   
                   <div className="flex-shrink-0 inline-flex items-center gap-2 bg-[#EAE1C8] text-black text-[12px] md:text-[13px] font-bold py-[8px] md:py-[10px] px-[12px] md:px-[15px] rounded-full cursor-default pointer-events-none" style={{ fontFamily: '"Outfit", sans-serif' }}>
                     <span>Hover to Scroll</span>

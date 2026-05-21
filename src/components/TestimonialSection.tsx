@@ -5,12 +5,12 @@ import './TestimonialSection.css';
 const tabsData = [
   {
     isBlack: false,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb2984f335e8.20129425_azeezadekunle.png',
     categories: ['ClickFunnels', 'Sales Funnel', 'Website Design'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"⚠️⚠️ attention everybody⚠️⚠️ Rasheed is probably one of the best freelancer I EVER worked with⚡⚡💯💯 I am not being dramatic once again this is my second amazing review I have to give to this guy!!! He is truly an expert when it comes to clickfunnels he helped me out a guide me we even did a zoom call!!! He walk me through the process and boy I am so grateful he\'s in my life he\'s helping me out and I\'m going to 100% work with him again if I need any help on clickfunnels!!!💯💯"',
+    text: '"⚠️⚠️ attention everybody⚠️⚠️ Azeez is probably one of the best freelancer I EVER worked with⚡⚡💯💯 I am not being dramatic once again this is my second amazing review I have to give to this guy!!! He is truly an expert when it comes to clickfunnels he helped me out a guide me we even did a zoom call!!! He walk me through the process and boy I am so grateful he\'s in my life he\'s helping me out and I\'m going to 100% work with him again if I need any help on clickfunnels!!!💯💯"',
     clientName: 'Raheen',
-    clientInfo: 'Verified Upwork Client',
+    clientInfo: null,
     results: [
       { title: '5.0', text: null, isStar: true },
       { title: '2nd', text: 'Repeat hire' },
@@ -21,12 +21,12 @@ const tabsData = [
   },
   {
     isBlack: true,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb2984f335e8.20129425_azeezadekunle.png',
     categories: ['Groovekart', 'E-commerce', 'Website Design'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"Rasheed was a pleasure to work with. He built out our Groovekart site quickly and to spec. We will be back to use him again!"',
+    text: '"Azeez was a pleasure to work with. He built out our Groovekart site quickly and to spec. We will be back to use him again!"',
     clientName: 'Steven Sims',
-    clientInfo: 'Verified Upwork Client',
+    clientInfo: null,
     results: [
       { title: '5.0', text: null, isStar: true },
       { title: 'Fast', text: 'Delivery speed' },
@@ -37,8 +37,8 @@ const tabsData = [
   },
   {
     isBlack: false,
-    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69da7651dfa5c7.87932243_603459ac924304141037f63c_google-review-removebg-preview.png',
-    categories: ['Website Design', 'App Design', 'Branding'],
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb2984f335e8.20129425_azeezadekunle.png',
+    categories: ['Website Design', 'Web Design', 'Branding'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"The team was very solution-oriented, proactive, engaged, and came up with intelligent workarounds for our specific requirements."',
     clientName: 'Brynjar Glimsdal',
@@ -53,8 +53,8 @@ const tabsData = [
   },
   {
     isBlack: true,
-    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2480677/69da7651dfa5c7.87932243_603459ac924304141037f63c_google-review-removebg-preview.png',
-    categories: ['Website Design', 'App Design', 'Branding'],
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb2984f335e8.20129425_azeezadekunle.png',
+    categories: ['Website Design', 'Web Design', 'Branding'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"They were extremely easy to work with."',
     clientName: 'Alexander Levit',
@@ -69,12 +69,12 @@ const tabsData = [
   },
   {
     isBlack: false,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb2984f335e8.20129425_azeezadekunle.png',
     categories: ['Website Design', 'Funnel', 'Branding'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
     text: '"Awesome to work with. Communication was great and the job was done to perfection. 5 stars"',
     clientName: 'Justin Wright',
-    clientInfo: 'Verified Upwork Client',
+    clientInfo: null,
     results: [
       { title: '5.0', text: null, isStar: true },
       { title: 'Perfect', text: 'Job completion' },
@@ -85,12 +85,12 @@ const tabsData = [
   },
   {
     isBlack: true,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb2984f335e8.20129425_azeezadekunle.png',
     categories: ['Website Design', 'Branding', 'Strategy'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"Absolutely one of the best people I have worked with in the outsourcing world. Rasheed was fast and efficient and beat my deadline by numerous days. I will rehire him again."',
+    text: '"Absolutely one of the best people I have worked with in the outsourcing world. Azeez was fast and efficient and beat my deadline by numerous days. I will rehire him again."',
     clientName: 'Brinley Barton',
-    clientInfo: 'Verified Upwork Client',
+    clientInfo: null,
     results: [
       { title: '5.0', text: null, isStar: true },
       { title: 'Days', text: 'Ahead of deadline' },
@@ -101,12 +101,12 @@ const tabsData = [
   },
   {
     isBlack: false,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb2984f335e8.20129425_azeezadekunle.png',
     categories: ['Website Design', 'Funnel', 'Strategy'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"Rasheed works really hard to make you happy!! He is very quick to respond and his turnaround time is great too!! I will continue to hire Rasheed for many more projects."',
+    text: '"Azeez works really hard to make you happy!! He is very quick to respond and his turnaround time is great too!! I will continue to hire Azeez for many more projects."',
     clientName: 'Barb Cristina',
-    clientInfo: 'Verified Upwork Client',
+    clientInfo: null,
     results: [
       { title: '5.0', text: null, isStar: true },
       { title: 'Fast', text: 'Response time' },
@@ -117,12 +117,12 @@ const tabsData = [
   },
   {
     isBlack: true,
-    logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Upwork-logo.svg/3840px-Upwork-logo.svg.png',
+    logo: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb2984f335e8.20129425_azeezadekunle.png',
     categories: ['Website Design', 'Branding', 'Strategy'],
     starIcon: 'https://cdn.prod.website-files.com/67449b182ce17a6b86b1d726/6996cc48de09c411d38c0fa9_Frame%202087326486.svg',
-    text: '"Rasheed is amazing to work with, attentive and with genuine focus towards exceeding expectations. Talented and clever in his trade. Highly recommend."',
+    text: '"Azeez is amazing to work with, attentive and with genuine focus towards exceeding expectations. Talented and clever in his trade. Highly recommend."',
     clientName: 'Ed Scott',
-    clientInfo: 'Verified Upwork Client',
+    clientInfo: null,
     results: [
       { title: '5.0', text: null, isStar: true },
       { title: 'Top', text: 'Rated freelancer' },
@@ -168,7 +168,7 @@ const TestimonialSection = () => {
             Real results. Real stories.
           </h2>
           <h2 className="text-[clamp(1.6rem,6.6vw,2rem)] sm:text-[54px] md:text-[68px] font-bold leading-[1.1] tracking-[-0.04em] text-gray-400 m-0">
-            See why clients trust <span className="font-ivyoradisplay text-black ml-1 sm:ml-2">Smart Digital Idea.</span>
+            See why clients trust <span className="font-ivyoradisplay text-black ml-1 sm:ml-2">Azeez Adekunle.</span>
           </h2>
         </div>
 

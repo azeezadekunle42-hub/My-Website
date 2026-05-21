@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { m, AnimatePresence } from 'framer-motion';
-import { ShoppingBag, Home, LayoutGrid, MessageCircle, Mail, CalendarDays, MonitorSmartphone, LayoutTemplate, Sparkle, X } from 'lucide-react';
+import { ShoppingBag, Home, LayoutGrid, MessageCircle, Mail, CalendarDays, MonitorSmartphone, LayoutTemplate, Sparkle, X, LogIn } from 'lucide-react';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -99,8 +99,8 @@ const Navigation = () => {
                   <div className="w-8 h-8 rounded-full overflow-hidden border border-black/5 shadow-inner flex-shrink-0 aspect-square relative">
                     <m.img
                       layoutId="nav-avatar"
-                      src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png"
-                      alt="Smart Digital Idea"
+                      src="/logo.png"
+                      alt="Azeez Adekunle"
                       className="absolute inset-0 w-full h-full object-cover rounded-full"
                       style={{ translateZ: 0 }}
                     />
@@ -109,7 +109,7 @@ const Navigation = () => {
                     layoutId="nav-name"
                     className="font-semibold text-black overflow-hidden whitespace-nowrap text-[14px] tracking-tight opacity-100 ml-1 flex items-center"
                   >
-                    Smart Digital Idea
+                    Azeez Adekunle
                   </m.span>
                 </m.div>
               </a>
@@ -174,6 +174,14 @@ const Navigation = () => {
                     style={{ transitionDelay: `${navLinks.length * 50}ms` }}
                   >
                     Contact
+                  </a>
+                  <a
+                    href="#"
+                    onClick={(e) => e.stopPropagation()}
+                    className={`text-black/40 hover:text-black transition-all duration-300 ${!isCollapsed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[10px]'}`}
+                    style={{ transitionDelay: `${(navLinks.length + 1) * 50}ms` }}
+                  >
+                    <LogIn className="w-5 h-5" />
                   </a>
                 </div>
 
@@ -269,12 +277,12 @@ const Navigation = () => {
                     >
                       <div className="w-9 h-9 rounded-full overflow-hidden border border-black/5 shadow-sm">
                         <img 
-                          src="https://i.ibb.co/QvPkD3Td/Untitled-design-21.png" 
-                          alt="Smart Digital Idea" 
+                          src="/logo.png" 
+                          alt="Azeez Adekunle" 
                           className="w-full h-full object-cover"
                         />
                       </div>
-                      <span className="font-bold text-black text-[15px] tracking-tight">Smart Digital Idea</span>
+                      <span className="font-bold text-black text-[15px] tracking-tight">Azeez Adekunle</span>
                     </a>
                     <button 
                       onClick={() => {
@@ -302,6 +310,7 @@ const Navigation = () => {
                             { label: 'Work', href: '/work' },
                             { label: 'Services', href: '/#services' },
                             { label: 'Contact', href: '/contact' },
+                            { label: 'Login', href: '#' },
                           ].map((link, idx) => (
                             <m.a
                               key={link.label}
@@ -312,9 +321,10 @@ const Navigation = () => {
                               onClick={() => {
                                 setIsMenuOpen(false);
                               }}
-                              className="py-4 text-[18px] font-bold text-black border-b border-black/5 last:border-0 hover:text-black/60 transition-colors flex items-center"
+                              className="py-4 text-[18px] font-bold text-black border-b border-black/5 last:border-0 hover:text-black/60 transition-colors flex items-center justify-between"
                             >
                               {link.label}
+                              {link.label === 'Login' && <LogIn className="w-5 h-5 text-black/20" />}
                             </m.a>
                           ))}
                         </div>

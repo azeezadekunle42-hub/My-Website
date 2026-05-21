@@ -6,7 +6,7 @@ const techStack = [
   { name: 'Gohighlevel', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3edd1171e15.34700345_1.png' },
   { name: 'Antigravity', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3eddcdca105.52811750_2.png' },
   { name: 'ChatGPT', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3ede2a9d863.71907008_3.png' },
-  { name: 'Figma', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3ede8c57538.23558550_4.png' },
+  { name: 'Systeme.io', image: 'https://d1yei2z3i6k35z.cloudfront.net/2242321/69fb345c09e592.88550966_azeezadekunleSysteme.ioexpert.svg' },
   { name: 'Github', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3ededaaded9.43494729_5.png' },
   { name: 'Canva', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3edf1a69da9.15503438_6.png' },
   { name: 'Kajabi', image: 'https://d1yei2z3i6k35z.cloudfront.net/thumb_150/69d3edf5d602d3.11330669_7.png' }

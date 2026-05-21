@@ -161,6 +161,7 @@ const ProjectsSection = () => {
           transition={{ delay: 0.4 }}
           style={{ willChange: "opacity" }}
         >
+        <a href="/contact">
           <button className="group inline-flex items-center gap-2 text-lg font-semibold text-foreground hover:text-muted-foreground hover:gap-4 transition-all">
             <span>View all my projects</span>
             <ArrowUpRight
@@ -168,6 +169,7 @@ const ProjectsSection = () => {
               className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
             />
           </button>
+        </a>
         </m.div>
       </div>
     </section>

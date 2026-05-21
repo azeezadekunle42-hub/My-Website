@@ -76,22 +76,22 @@ const ServicesGridSection = () => {
         <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
             <Card 
               title="Website Development" 
-              img="https://d1yei2z3i6k35z.cloudfront.net/2480677/69d4b7b8dfc885.24557023_IMG_5829.JPG" 
+              img="https://d1yei2z3i6k35z.cloudfront.net/2242321/69fdb7c63b0a24.35502237_azeezadekunlewebdesignexpert3.png" 
               tag="Direct Response"
             />
             <Card 
-              title="Paid Ads" 
-              img="https://framerusercontent.com/images/kQEjOTleRdH9GT0pXUtuNQQlTk.png?width=1600&height=1280" 
+              title="Automation" 
+              img="https://d1yei2z3i6k35z.cloudfront.net/2242321/69fdb8555c7a73.48876837_Capture1.PNG" 
               tag="Scalability"
             />
             <Card 
               title="SEO / Ranking" 
-              img="https://framerusercontent.com/images/6ebpp5jdcJxdwr4SFzyxsQidc4.jpg?width=1536&height=1024" 
+              img="https://d1yei2z3i6k35z.cloudfront.net/2242321/69fdbb5ace3d80.10756545_AzeezAdekunlewebsitedesignexpert2.png" 
               tag="Search Authority"
             />
             <Card 
-              title="Custom Dashboards" 
-              img="https://framerusercontent.com/images/ZsAkA1grrcadmlSqRy56lBVslLo.png?width=1919&height=999" 
+              title="Sales Funnel" 
+              img="https://d1yei2z3i6k35z.cloudfront.net/2242321/69fdbc7ca04152.57238097_azeezadekunlesalesfunnelexpert.PNG" 
               tag="Advanced Tech"
             />
         </div>
